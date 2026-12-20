@@ -1,0 +1,28 @@
+# Decisions
+
+A running log of choices this file's setup brief left open, or where the build departed from it. Newest last within each date.
+
+## 2026-12-20
+
+| Decision | Reason |
+| --- | --- |
+| **No build step.** Plain HTML, CSS and ES modules. `package.json` exists only to run tests and a local server. | GitHub Pages serves it as is. Nothing to break. |
+| **Site root is `src/`; `data/` and `content/` sit at the repo root.** The deploy workflow assembles `_site` from `src/`, `data/` and `content/`. `scripts/serve.mjs` mirrors that for local use. | Keeps the layout in the brief and keeps `seed/` out of the published site by construction. |
+| **`seed/` is git-ignored and not committed.** | The brief says not to commit it to a public repo unless the owner says so. The extracted data in `data/` and `content/` is committed, so the site and tests do not need the seed. Re-run `npm run extract` with the seed in place to regenerate. |
+| **Prose is extracted to HTML fragments in `content/`, not Markdown.** | The seed's prose is tables, an SVG figure and definition lists. Converting to Markdown and back would lose or distort them. Fragments are the seed's own markup, loaded with `fetch`. |
+| **The seed's "How to use this map" and "Where each idea lives" sections were not carried over.** I wrote a short new "How to use the map" page. | Both describe the seed's single-page structure (parts one and two, section numbers) and would be wrong on a multi-page site. |
+| **Option keys follow the seed, not the brief's table.** Population is `one`, `circle` (2\u2013100), `many` (200+), `all`. The brief names them circle/group/crowd/everyone. | The brief says the seed wins for content. |
+| **"Close" count in the regression test uses the seed's rule:** a rule set is "close" when its best story is 75\u201389% and not already flagged done. | That is how the seed's 3,272 is produced. The per-world panel still lists every done story and up to three close ones. |
+| **One page per story is `narratives/story.html?id=\u2026`, not 22 static files.** | Static hosting, no build step. The page is generated from `data/narratives.json`, so adding a story is a one-object edit. |
+| **Story `medium` values are mine; `outcome` text is the seed's.** `notes` (where a story bends its own rules) is empty for now. | The seed has no medium or notes. The page says "No notes yet" rather than inventing any. |
+| **Domain settings key `life` in the seed is `lifeReach` in the world document**, with values `contact` and `sight`. | The brief's document example uses `lifeReach`. |
+| **When the domain system is on, Skill spread is set automatically** from the mastery speed (evens out if Reality takes under one year, otherwise stratified) and set again when the domain settings change. The person can still change it by hand in the Rules step. | The brief says to set it. Showing it in the Rules step keeps it visible. |
+| **Unset rules and the overlap panel.** Only rules the person decided are compared; the panel states how many were left out. The percentage is over the story's specified rules that the world has also set. | Matches the brief's rule; a world with few rules chosen will match more stories, so the count is shown. |
+| **Share code format:** `MM1` plus one base-36 character per rule (12), turning point (3) and domain setting (4, with a 0/1 flag). 0 means unset. Carried in the URL hash as `#w=\u2026`. Never contains text. | Short, fixed length, easy to validate. |
+| **Blocked storage falls back to memory and to `window.name`** so worlds survive moving between pages in one tab. A visible notice says they last only while the tab is open. | A pure in-memory fallback loses everything on every page change on a multi-page site. |
+| **"My worlds" lives on the Build page** (`build/`), with the editor at `build/?id=\u2026&step=n`. A sample world, "The Seven Domains world", can be added from there. | One place for creating, importing and managing worlds. |
+| **The sample world uses the seed's defaults** for belief and ethic turning points (corrected, pragmatic). | Cost is free in the sample, so there is no price turning point. The brief names no choice for the others. |
+| **The "Where does your idea sit?" shortcut** is `narratives/sit.html`: twelve rules with an "Undecided" option, plus the overlap panel. | As briefed. |
+| **System fonts only.** Georgia-style serif headings, a monospace for labels, the platform sans for text. | No external requests at runtime. Keeps the seed's feel without self-hosting font files. |
+| **No licence file yet.** | The brief says default to none until the owner chooses. |
+| **The brief's open design questions** (section 13) are pre-filled as open questions in the sample world and are not decided. | As briefed. |

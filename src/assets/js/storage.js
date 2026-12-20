@@ -10,10 +10,15 @@
 import { uuid } from "./world.js";
 
 const KEY = "magic-mapping:worlds:v1";
+const TAB_PREFIX = "mm1:";
 
 export class LocalStore {
-  /** @param {Storage|null|undefined} backend  defaults to window.localStorage; pass null to force memory */
-  constructor(backend) {
+  /**
+   * @param {Storage|null|undefined} backend  defaults to window.localStorage; pass null to force memory
+   * @param {{name?: string}|null|undefined} tab  object whose `name` survives page loads in one tab (window); used only when storage is blocked
+   */
+  constructor(backend, tab) {
+    this.tab = tab === undefined ? (typeof window !== "undefined" ? window : null) : tab;
     this.memory = new Map();
     this.persistent = false;
     this.notice = "";
@@ -26,8 +31,10 @@ export class LocalStore {
         this.persistent = true;
       } catch { this.backend = null; }
     }
-    if (!this.persistent) this.notice = "Browser storage is blocked, so worlds are kept in memory only. Export a file to keep your work.";
-    else this._load();
+    if (!this.persistent) {
+      this.notice = "Browser storage is blocked, so worlds are kept in memory and last only while this tab stays open. Export a file to keep your work.";
+      this._loadTab();
+    } else this._load();
   }
   _load() {
     try {
@@ -39,12 +46,26 @@ export class LocalStore {
       this.notice = "Saved worlds could not be read, so you are starting empty. Importing a file still works.";
     }
   }
+  _loadTab() {
+    try {
+      const n = this.tab && this.tab.name;
+      if (typeof n === "string" && n.startsWith(TAB_PREFIX)) {
+        const obj = JSON.parse(n.slice(TAB_PREFIX.length));
+        if (obj && typeof obj === "object") for (const [id, w] of Object.entries(obj)) this.memory.set(id, w);
+      }
+    } catch { /* ignore a corrupt tab name */ }
+  }
   _flush() {
-    if (!this.persistent) return;
+    if (!this.persistent) {
+      // Keep worlds across page loads in this tab, without any browser storage.
+      try { if (this.tab) this.tab.name = TAB_PREFIX + JSON.stringify(Object.fromEntries(this.memory)); } catch { /* memory only */ }
+      return;
+    }
     try { this.backend.setItem(KEY, JSON.stringify(Object.fromEntries(this.memory))); }
     catch {
       this.persistent = false;
-      this.notice = "Browser storage failed, so worlds are kept in memory only. Export a file to keep your work.";
+      this.notice = "Browser storage failed, so worlds are kept in memory and last only while this tab stays open. Export a file to keep your work.";
+      this._flush();
     }
   }
   async list() {

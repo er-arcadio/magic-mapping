@@ -73,12 +73,16 @@ test("seeded prompts follow unset rules", () => {
 
 test("storage falls back to memory when storage throws", async () => {
   const broken = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() {} };
-  const store = new LocalStore(broken);
+  const tab = { name: "" };
+  const store = new LocalStore(broken, tab);
   assert.equal(store.persistent, false);
   assert.match(store.notice, /memory/);
   const saved = await store.save(newWorld());
   assert.equal((await store.list()).length, 1);
   assert.equal((await store.get(saved.id)).id, saved.id);
+  // a page load in the same tab sees the world again, with no browser storage involved
+  const reloaded = new LocalStore(broken, tab);
+  assert.equal((await reloaded.get(saved.id)).id, saved.id);
   await store.remove(saved.id);
   assert.equal((await store.list()).length, 0);
 });

@@ -113,7 +113,14 @@ const withoutIntro = (s) => s.replace(/<p class="section-intro">[\s\S]*?<\/p>/, 
 frag("restrictions", withoutIntro(body("restrictions")));
 frag("rules-table", withoutIntro(body("rules")));
 frag("turning", withoutIntro(body("turning")));
-frag("stages", withoutIntro(body("stages")));
+{
+  const st = withoutIntro(body("stages")).split(/(?=<h3 class="sub")/);
+  const find = (re) => { const p = st.find((x) => re.test(x)); if (!p) throw new Error("stages part missing " + re); return p.trim(); };
+  frag("stages-overview", st[0]);
+  frag("stages-arrival", find(/How it starts/));
+  frag("stages-rises", find(/Who rises/));
+  frag("stages-faults", find(/Fault lines in stability/));
+}
 frag("responses", withoutIntro(body("responses")));
 
 /* domains: split on h3 headings so each piece can be placed */
@@ -121,12 +128,13 @@ const dsec = body("domains");
 const parts = dsec.split(/(?=<h3 class="sub")/);
 const domIntro = withoutIntro(parts[0]);
 const pick = (re) => { const p = parts.find((x) => re.test(x)); if (!p) throw new Error("domains part missing " + re); return p.trim(); };
-frag("domains-why", pick(/Why this order/));
-frag("domains-subpowers", pick(/Sub-powers by domain/));
+frag("domains-tune", pick(/id="tune"/));
+frag("domains-why", pick(/<h3[^>]*>Why this order/));
+frag("domains-subpowers", pick(/<h3[^>]*>Sub-powers by domain/));
 frag("domains-mastery", pick(/<h3[^>]*>Mastery</));
 frag("domains-tools", pick(/id="tools"/));
-frag("domains-school", pick(/How a school could be structured/));
-frag("domains-boundary", pick(/Boundary cases and open questions/));
+frag("domains-school", pick(/<h3[^>]*>How a school could be structured/));
+frag("domains-boundary", pick(/<h3[^>]*>Boundary cases and open questions/));
 frag("domains-intro", `<p class="section-intro">${intro("domains")}</p>`);
 frag("domains-applied", withoutIntro(body("applied")).replace(/<div class="preset-row"><button class="solid-btn" id="presetBtn">[\s\S]*?<\/div>/, "<!--preset-->"));
 frag("domains-applied-intro", `<p class="section-intro">${intro("applied")}</p>`);

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore the paths · Magic Mapping</title>
+<meta name="description" content="A way of thinking about magic that produces plot, with famous stories placed on the same rules and a builder for your own world.">
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="explore">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="wide">
+<header class="page"><div class="kicker">Explore</div><h1>Explore the paths</h1><p class="lede">Set the rules on the left and follow the world through five stages on the right. Click a response in Settlement to see every route into it.</p></header>
+<div class="doc"><p>The twelve rules make <strong>9,216</strong> different rule sets. Adding the ways the turning points can bend gives <strong>82,944</strong> complete worlds: 6 endings for each rule set where magic is free, 12 where it has a price. The explorer flags any rule set that matches a well-known book, film or show, so a new world does not rebuild one by accident. <span id="flagStat"></span></p></div>
+<div class="kinds">
+  <div class="kind"><div class="mono-label">Left side</div><h3>Rules are fixed</h3><p>How the magic works, set the moment it arrives. They decide what can happen.</p></div>
+  <div class="kind states"><div class="mono-label">Right side, marked ◆</div><h3>States shift over the story</h3><p>What people know, believe, and accept. Each one changes at a turning point, and you choose which way it bends.</p></div>
+</div>
+<div class="preset-row"><button class="ghost-btn" id="shuffle" type="button">Shuffle a world</button><button class="ghost-btn" id="loadSample" type="button">Load the Seven Domains world</button><button class="solid-btn" id="toBuild" type="button">Turn this into a world</button></div>
+<div class="explorer">
+  <div class="controls" id="controls"></div>
+  <div class="output" id="output">
+    <div class="done-panel" id="donePanel" aria-live="polite"></div>
+    <div class="track-head"><h3>How the states flow</h3><span>◆ marks a turning point</span></div>
+    <div class="track-wrap"><table class="track" id="track"></table></div>
+    <div class="stages">
+      <div class="stage"><div class="mono-label stage-label">Stage 1 · Arrival</div><h3 class="stage-title">How it starts</h3><div class="onsets" id="onsets"></div></div>
+      <div class="stage"><div class="mono-label stage-label">Stage 2 · Scramble</div><h3 class="stage-title">Who moves first</h3><div class="card"><ul class="plain" id="scramble"></ul></div><div id="turns-1"></div></div>
+      <div class="stage"><div class="mono-label stage-label">Stage 3 · Sorting</div><h3 class="stage-title">Who rises</h3><div class="card rises" id="rises"></div><div id="turns-2"></div></div>
+      <div class="stage"><div class="mono-label stage-label">Stage 4 · Settlement</div><h3 class="stage-title">What order forms</h3><p class="fits-line" id="fitsLine"></p><div id="respGroups"></div>
+        <div class="legend"><div class="legend-item"><span class="sw strong"></span>Strong fit</div><div class="legend-item"><span class="sw possible"></span>Possible</div><div class="legend-item"><span class="sw unlikely"></span>Unlikely</div></div>
+        <div class="detail" id="detail" hidden><div class="detail-head"><h4 id="detailTitle"></h4><button class="detail-close" id="detailClose" type="button" aria-label="Close">✕</button></div><p class="desc" id="detailDesc"></p><div class="mono-label">Routes into this response</div><ul class="routes" id="detailRoutes"></ul></div></div>
+      <div class="stage"><div class="mono-label stage-label">Stage 5 · Stability</div><h3 class="stage-title">What holds, and what could break it</h3><div class="card stability" id="stability"></div></div>
+    </div>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="../assets/js/pages/explore.js"></script>
+</body>
+</html>

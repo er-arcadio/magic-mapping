@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Narratives · Magic Mapping</title>
+<meta name="description" content="A way of thinking about magic that produces plot, with famous stories placed on the same rules and a builder for your own world.">
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="narratives">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="wide">
+<header class="page"><div class="kicker">Narratives</div><h1>Famous stories on the same rules</h1><p class="lede">Twenty-two stories placed on the twelve rules, so you can see where your idea sits.</p></header>
+<div class="notice" id="disclaimer"></div>
+<div class="preset-row"><a class="solid-btn" href="sit.html">Where does your idea sit?</a><a class="ghost-btn" id="suggest" href="#" rel="noopener">Suggest a story</a></div>
+<section class="block"><h2 class="sub">Library</h2><ul class="story-list" id="library"></ul></section>
+<section class="block"><h2 class="sub">Compare</h2><p>Pick two stories, or a story and one of your saved worlds, and see which rules match and which differ.</p><div class="compare-pick" id="comparePick"></div><div id="compareOut" aria-live="polite"></div></section>
+<section class="block"><h2 class="sub">All placements</h2><p class="small-note">Blank cells are rules a story leaves unclear or breaks. They are not used to judge a match.</p><div class="tbl"><table class="ref works-table" id="worksTable"></table></div></section>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="../assets/js/pages/narratives.js"></script>
+</body>
+</html>
