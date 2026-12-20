@@ -1,0 +1,442 @@
+{
+  "disclaimer": "Placements are the site owner’s reading, not fact. Titles belong to their owners and this site is unaffiliated. Summaries are short and in our own words.",
+  "stories": [
+    {
+      "id": "harry-potter",
+      "title": "Harry Potter",
+      "medium": "Novels and films",
+      "outcome": "A hidden society run by a Ministry, one gatekeeping school, banned curses, and blood-purity persecution.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "human",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "leaks",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-infinity-stones",
+      "title": "The Infinity Stones (Marvel films)",
+      "medium": "Films",
+      "outcome": "Six world-breaking objects, each one paid for, and an arms race to collect them.",
+      "rules": {
+        "where": "ownable",
+        "supply": "steady",
+        "access": "some",
+        "pop": "circle",
+        "takeable": "yes",
+        "scale": "breaking",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "priced"
+      },
+      "notes": ""
+    },
+    {
+      "id": "avatar-the-last-airbender",
+      "title": "Avatar: The Last Airbender",
+      "medium": "Animated series",
+      "outcome": "Nations sorted by element, bloodbending banned, and one nation's benders wiped out.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "leaks",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "x-men",
+      "title": "X-Men",
+      "medium": "Comics and films",
+      "outcome": "Fear of a visible minority, registration acts, and a private school as refuge.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "marked",
+        "scale": "breaking",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free",
+        "awaken": "leaks"
+      },
+      "notes": ""
+    },
+    {
+      "id": "my-hero-academia",
+      "title": "My Hero Academia",
+      "medium": "Manga and anime",
+      "outcome": "State-licensed heroes, hero schools, and a villain who steals powers.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free",
+        "awaken": "leaks",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "mistborn",
+      "title": "Mistborn",
+      "medium": "Novels",
+      "outcome": "Powers fuelled by metals, a noble class that breeds for them, and power stolen with spikes.",
+      "rules": {
+        "where": "ownable",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "leaks",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "star-wars",
+      "title": "Star Wars (the Force)",
+      "medium": "Films and series",
+      "outcome": "A monastic order of masters, a forbidden dark side, and that order hunted to near-extinction.",
+      "rules": {
+        "where": "person",
+        "supply": "will",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "reach": "open",
+        "branches": "tiered",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "fullmetal-alchemist",
+      "title": "Fullmetal Alchemist",
+      "medium": "Manga and anime",
+      "outcome": "State Alchemists in the military, a known price (equivalent exchange), and a banned branch: human transmutation.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "all",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "human",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "priced",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "doctor-strange",
+      "title": "Doctor Strange (Marvel mystic arts)",
+      "medium": "Comics and films",
+      "outcome": "Anyone can learn, a hidden order of masters, and Time magic kept under guard.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "all",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "breaking",
+        "reach": "open",
+        "branches": "tiered",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "naruto",
+      "title": "Naruto",
+      "medium": "Manga and anime",
+      "outcome": "Military villages, clan bloodlines, forbidden techniques, and tailed beasts held as deterrents.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "all",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "breaking",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-lord-of-the-rings",
+      "title": "The Lord of the Rings",
+      "medium": "Novels and films",
+      "outcome": "A few rings of power, one that corrupts, and a war that ends by giving power up.",
+      "rules": {
+        "where": "ownable",
+        "supply": "steady",
+        "access": "some",
+        "pop": "circle",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "breaking",
+        "reach": "bounded",
+        "branches": "tiered",
+        "cost": "priced"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-wheel-of-time",
+      "title": "The Wheel of Time",
+      "medium": "Novels",
+      "outcome": "One tower controls training, men who channel are hunted, and a price (madness) drives it all.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "breaking",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "priced",
+        "awaken": "leaks",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-kingkiller-chronicle",
+      "title": "The Kingkiller Chronicle",
+      "medium": "Novels",
+      "outcome": "A University gatekeeps study, sympathy has a physical cost, and naming is the rare branch.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "all",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "human",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "priced",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-magicians",
+      "title": "The Magicians",
+      "medium": "Novels and series",
+      "outcome": "A secret college for the gifted, magic hidden from everyone else, and a steep personal cost.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "priced",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "percy-jackson",
+      "title": "Percy Jackson",
+      "medium": "Novels and series",
+      "outcome": "Gods as the source, a camp that trains their children, and power set by parentage.",
+      "rules": {
+        "where": "person",
+        "supply": "will",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free",
+        "awaken": "leaks"
+      },
+      "notes": ""
+    },
+    {
+      "id": "death-note",
+      "title": "Death Note",
+      "medium": "Manga and anime",
+      "outcome": "One object with strict rules, a cult around its user, and a police task force hunting him.",
+      "rules": {
+        "where": "ownable",
+        "supply": "will",
+        "access": "some",
+        "pop": "circle",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "priced",
+        "awaken": "practice",
+        "spread": "even"
+      },
+      "notes": ""
+    },
+    {
+      "id": "the-stormlight-archive",
+      "title": "The Stormlight Archive",
+      "medium": "Novels",
+      "outcome": "Bonds with spren that have their own will, knightly orders by power set, and old oaths.",
+      "rules": {
+        "where": "person",
+        "supply": "will",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "reach": "bounded",
+        "branches": "tiered",
+        "cost": "free",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "encanto",
+      "title": "Encanto",
+      "medium": "Animated film",
+      "outcome": "One family, one gift each, a town built around them, and the magic fading.",
+      "rules": {
+        "where": "person",
+        "supply": "finite",
+        "access": "some",
+        "pop": "circle",
+        "takeable": "no",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free"
+      },
+      "notes": ""
+    },
+    {
+      "id": "shadow-and-bone",
+      "title": "Shadow and Bone (the Grishaverse)",
+      "medium": "Novels and series",
+      "outcome": "Casters drafted into a state army, sorted into orders, and hunted across the border.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "scale": "human",
+        "reach": "bounded",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "heroes",
+      "title": "Heroes",
+      "medium": "Television series",
+      "outcome": "Ordinary people waking up with powers, a secret company recruiting them, and a killer who takes powers.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "yes",
+        "scale": "breaking",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free",
+        "awaken": "leaks"
+      },
+      "notes": ""
+    },
+    {
+      "id": "jujutsu-kaisen",
+      "title": "Jujutsu Kaisen",
+      "medium": "Manga and anime",
+      "outcome": "Hidden sorcerer schools, a ranked hierarchy, and the public kept unaware.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "many",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "breaking",
+        "reach": "open",
+        "branches": "tiered",
+        "cost": "free",
+        "awaken": "taught",
+        "spread": "stratified"
+      },
+      "notes": ""
+    },
+    {
+      "id": "frozen",
+      "title": "Frozen",
+      "medium": "Animated films",
+      "outcome": "One person's power, hidden out of fear, until it breaks loose and has to be accepted.",
+      "rules": {
+        "where": "person",
+        "supply": "steady",
+        "access": "some",
+        "pop": "one",
+        "visibility": "hidden",
+        "takeable": "no",
+        "scale": "breaking",
+        "reach": "bounded",
+        "branches": "flat",
+        "cost": "free",
+        "awaken": "leaks"
+      },
+      "notes": ""
+    }
+  ]
+}

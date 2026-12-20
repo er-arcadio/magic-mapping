@@ -1,0 +1,227 @@
+{
+  "order": [
+    "unnoticed",
+    "uncontrolled",
+    "goldrush",
+    "witchhunt",
+    "shock",
+    "recruitment",
+    "contact"
+  ],
+  "arrivals": [
+    {
+      "id": "unnoticed",
+      "name": "Unnoticed Emergence",
+      "desc": "Nothing happens unless someone knows what to do, so for months or years there's no public event. A few people find it in private. When it surfaces, it shows up first as rumor, then as a viral clip, then as a cover-up.",
+      "rules": [
+        {
+          "when": {
+            "awaken": [
+              "taught"
+            ]
+          },
+          "pts": 3,
+          "reason": "It has to be taught, and nobody knows how to teach it yet."
+        },
+        {
+          "when": {
+            "awaken": [
+              "practice"
+            ],
+            "visibility": [
+              "hidden"
+            ]
+          },
+          "pts": 2,
+          "reason": "It only shows when someone practices, and early practitioners can hide it."
+        },
+        {
+          "when": {
+            "pop": [
+              "one",
+              "circle"
+            ],
+            "visibility": [
+              "hidden"
+            ]
+          },
+          "pts": 1,
+          "reason": "There are only a few people who have it, and they can hide it."
+        }
+      ]
+    },
+    {
+      "id": "uncontrolled",
+      "name": "Uncontrolled Release",
+      "desc": "Magic fires by reflex and people don't know how to hold it back. The first weeks look like a wave of unexplained accidents: fires, collapses, panic deaths. People learn what it is by watching someone fail to control it.",
+      "rules": [
+        {
+          "when": {
+            "awaken": [
+              "leaks"
+            ]
+          },
+          "pts": 3,
+          "reason": "It fires on its own, and nobody knows how to hold it back."
+        },
+        {
+          "when": {
+            "awaken": [
+              "leaks"
+            ],
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 1,
+          "reason": "Everyone is an untrained beginner at the same moment."
+        },
+        {
+          "when": {
+            "awaken": [
+              "leaks"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "When a misfire can tear reality, accidents become disasters."
+        }
+      ]
+    },
+    {
+      "id": "goldrush",
+      "name": "Gold Rush",
+      "desc": "Power lives in a place or an object, so everyone's first move is to reach it. Sites get swarmed, fenced off, or seized by whoever has the most guns nearby.",
+      "rules": [
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ]
+          },
+          "pts": 3,
+          "reason": "Power lives in a place or object, and whoever gets there first gets it."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "supply": [
+              "finite"
+            ]
+          },
+          "pts": 1,
+          "reason": "It's running out, so getting there first matters more."
+        }
+      ]
+    },
+    {
+      "id": "witchhunt",
+      "name": "Witch Hunt",
+      "desc": "The few who have it are visibly marked. The public knows who they are before anyone knows what they can do, and fear fills the gap.",
+      "rules": [
+        {
+          "when": {
+            "visibility": [
+              "marked"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 3,
+          "reason": "People can see who has it before anyone knows what they can do."
+        }
+      ]
+    },
+    {
+      "id": "shock",
+      "name": "Global Shock",
+      "desc": "Everyone gets it at once and nobody needs a teacher. There's no discovery phase. Within weeks, armies, police, and insurers are matched by everyone they used to control.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "awaken": [
+              "practice"
+            ]
+          },
+          "pts": 3,
+          "reason": "Everyone has it at once, and it only takes practice."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "awaken": [
+              "leaks"
+            ]
+          },
+          "pts": 2,
+          "reason": "Everyone has it at once, and it's already firing."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Everyone's potential is world-breaking."
+        }
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": "Quiet Recruitment",
+      "desc": "The few who have it can hide it. Whoever finds them first, whether a government, a corporation, or a cartel, recruits them quietly. The public doesn't find out until something leaks.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "some"
+            ],
+            "visibility": [
+              "hidden"
+            ],
+            "pop": [
+              "one",
+              "circle"
+            ],
+            "awaken": [
+              "leaks",
+              "practice"
+            ]
+          },
+          "pts": 3,
+          "reason": "A hidden few, found by the powerful first."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "First Contact",
+      "desc": "The source announces itself, or starts choosing people. Discovery looks less like a science story and more like a revelation.",
+      "rules": [
+        {
+          "when": {
+            "supply": [
+              "will"
+            ]
+          },
+          "pts": 3,
+          "reason": "The source has a will, and it acts first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "stages": [
+    {
+      "id": "arrival",
+      "name": "Arrival",
+      "question": "How magic first shows up"
+    },
+    {
+      "id": "scramble",
+      "name": "Scramble",
+      "question": "Who moves first"
+    },
+    {
+      "id": "sorting",
+      "name": "Sorting",
+      "question": "Who rises"
+    },
+    {
+      "id": "settlement",
+      "name": "Settlement",
+      "question": "What order forms"
+    },
+    {
+      "id": "stability",
+      "name": "Stability",
+      "question": "What holds, and what could break it"
+    }
+  ]
+}

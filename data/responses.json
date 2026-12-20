@@ -1,0 +1,1007 @@
+{
+  "groups": [
+    {
+      "label": "The state",
+      "ids": [
+        "control",
+        "prohibition",
+        "myth",
+        "persecution"
+      ]
+    },
+    {
+      "label": "Institutions & faith",
+      "ids": [
+        "institutional",
+        "schooling",
+        "religious",
+        "pact"
+      ]
+    },
+    {
+      "label": "The market",
+      "ids": [
+        "corporate",
+        "blackmarket",
+        "scarcity"
+      ]
+    },
+    {
+      "label": "Casters themselves",
+      "ids": [
+        "guild",
+        "priesthood",
+        "castes",
+        "fragmentation"
+      ]
+    },
+    {
+      "label": "Settlement & balance",
+      "ids": [
+        "absorption",
+        "deterrence",
+        "treaty",
+        "restraint"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "control",
+      "name": "State Control",
+      "line": "Whoever runs security moves first.",
+      "desc": "With a small, listable population, this looks like registration and licensing. With everyone holding world-breaking power, it looks like curfews and martial law. The texture differs, but the same actor gets there first.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "circle",
+              "many"
+            ]
+          },
+          "pts": 2,
+          "reason": "A group big enough to matter and small enough to list is the easiest thing for a state to register."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 3,
+          "reason": "Everyone holding world-breaking power is an emergency, and the state answers with force first."
+        },
+        {
+          "when": {
+            "awaken": [
+              "leaks"
+            ]
+          },
+          "pts": 2,
+          "reason": "Untrained power misfiring in public invites emergency powers."
+        },
+        {
+          "when": {
+            "visibility": [
+              "marked"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "Marked casters are easy to find, which makes a registry enforceable."
+        },
+        {
+          "when": {
+            "scale": [
+              "breaking"
+            ],
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "circle",
+              "many"
+            ]
+          },
+          "pts": 1,
+          "reason": "A group of people who can break the world is a national-security problem."
+        }
+      ]
+    },
+    {
+      "id": "prohibition",
+      "name": "Branch Prohibition",
+      "line": "Laws against specific kinds, not magic itself.",
+      "desc": "Everyone may use magic, but necromancy, time, and minds are illegal. The law draws lines between branches. Enforcement is uneven and exceptions get bought, so corruption follows.",
+      "rules": [
+        {
+          "when": {
+            "branches": [
+              "tiered"
+            ]
+          },
+          "pts": 3,
+          "reason": "When a few branches, like time, minds, or death, are rarer and more dangerous, the law targets those instead of magic as a whole."
+        },
+        {
+          "when": {
+            "branches": [
+              "tiered"
+            ],
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 1,
+          "reason": "When everyone can try, banning the worst branches is easier to enforce than banning magic."
+        },
+        {
+          "when": {
+            "cost": [
+              "priced"
+            ],
+            "priceBend": [
+              "public"
+            ],
+            "branches": [
+              "tiered"
+            ]
+          },
+          "pts": 1,
+          "reason": "Once the price is public, the costliest branches get banned first."
+        },
+        {
+          "when": {
+            "reach": [
+              "open"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "If a skilled caster can do anything, the law has to name what they may not do."
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "name": "Managed Myth",
+      "line": "Order through what people believe they can't do.",
+      "desc": "The ceiling is a story. Whoever benefits keeps people convinced they're weaker than they are, or keeps the price quiet. The arc writes itself when someone finds out the limit was never real.",
+      "rules": [
+        {
+          "when": {
+            "beliefBend": [
+              "kept"
+            ],
+            "awaken": [
+              "practice",
+              "taught"
+            ],
+            "visibility": [
+              "hidden"
+            ]
+          },
+          "pts": 3,
+          "reason": "People started out thinking magic was small or fake, and whoever benefits keeps it that way. This is the \"you're not all-powerful\" story."
+        },
+        {
+          "when": {
+            "cost": [
+              "priced"
+            ],
+            "priceBend": [
+              "buried"
+            ]
+          },
+          "pts": 3,
+          "reason": "The few who know the price keep it quiet. That's power, whether they're protecting people or profiting from them."
+        },
+        {
+          "when": {
+            "awaken": [
+              "taught"
+            ],
+            "beliefBend": [
+              "kept"
+            ]
+          },
+          "pts": 1,
+          "reason": "Whoever controls teaching controls what people think is possible."
+        }
+      ]
+    },
+    {
+      "id": "persecution",
+      "name": "Persecution",
+      "line": "Fear finds the visible few.",
+      "desc": "Casters get registered, segregated, or hunted, and the fear doesn't have to be fair. The story engines are hiding, passing as ordinary, underground railroads, and the moment the persecuted decide to fight back.",
+      "rules": [
+        {
+          "when": {
+            "visibility": [
+              "marked"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 3,
+          "reason": "A visible, powerful minority is the classic target of fear."
+        },
+        {
+          "when": {
+            "beliefBend": [
+              "kept"
+            ],
+            "awaken": [
+              "leaks"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 2,
+          "reason": "The early accidents fixed an image of casters as dangerous, and nobody corrected it."
+        },
+        {
+          "when": {
+            "beliefBend": [
+              "kept"
+            ],
+            "visibility": [
+              "marked"
+            ]
+          },
+          "pts": 1,
+          "reason": "Fear of the marked never got corrected."
+        },
+        {
+          "when": {
+            "takeable": [
+              "yes"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "If power can be taken, casters are prey as well as suspects."
+        }
+      ]
+    },
+    {
+      "id": "institutional",
+      "name": "Institutional Capture",
+      "line": "Credentials become the gate.",
+      "desc": "Universities and research bodies own the study of magic. It becomes an elite, credentialed pursuit, and self-taught casters are treated as illegitimate no matter how good they are.",
+      "rules": [
+        {
+          "when": {
+            "awaken": [
+              "taught"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 3,
+          "reason": "When it must be taught and only some can learn, whoever holds the teachers holds the gate."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "circle"
+            ]
+          },
+          "pts": 1,
+          "reason": "A site to study and a classroom-sized population fit a university model."
+        },
+        {
+          "when": {
+            "spread": [
+              "stratified"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "Years of study favor institutions that can pay for years of study."
+        }
+      ]
+    },
+    {
+      "id": "schooling",
+      "name": "Public Schooling",
+      "line": "Train everyone so nobody gets hurt.",
+      "desc": "Magic education becomes universal, like literacy or driver's ed. The chaos fades as a generation learns control. The fight moves to the curriculum: who decides which branches get taught, and to whom.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "awaken": [
+              "leaks"
+            ]
+          },
+          "pts": 3,
+          "reason": "Untrained power hurts people, so teaching control becomes a public-safety measure."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "awaken": [
+              "taught"
+            ]
+          },
+          "pts": 3,
+          "reason": "It has to be taught and anyone can learn, so someone has to teach everyone."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "spread": [
+              "even"
+            ]
+          },
+          "pts": 2,
+          "reason": "Practice brings almost anyone to competence, so mass education pays off."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "reach": [
+              "open"
+            ]
+          },
+          "pts": 1,
+          "reason": "When a skilled caster can do anything, what gets taught becomes a political question."
+        }
+      ]
+    },
+    {
+      "id": "religious",
+      "name": "Religious Reframing",
+      "line": "Doctrine arrives before law.",
+      "desc": "Rare, unearned, or willful power reads as blessing or curse long before it reads as policy. Casters become prophets, saints, or heretics depending on who's doing the interpreting.",
+      "rules": [
+        {
+          "when": {
+            "pop": [
+              "one"
+            ]
+          },
+          "pts": 2,
+          "reason": "One person is easier to mythologize than to legislate."
+        },
+        {
+          "when": {
+            "pop": [
+              "one"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 2,
+          "reason": "A single figure who can break the world invites myth before it invites law."
+        },
+        {
+          "when": {
+            "supply": [
+              "will"
+            ]
+          },
+          "pts": 2,
+          "reason": "To most people, a source with a will looks like a god."
+        },
+        {
+          "when": {
+            "where": [
+              "person"
+            ],
+            "access": [
+              "some"
+            ],
+            "awaken": [
+              "leaks"
+            ]
+          },
+          "pts": 1,
+          "reason": "An unearned gift that shows up on its own reads as a blessing or a curse."
+        }
+      ]
+    },
+    {
+      "id": "pact",
+      "name": "Pact Keepers",
+      "line": "Whoever speaks for the source rules.",
+      "desc": "The source has terms, so someone has to negotiate them. Intermediaries such as priests, diplomats, or chosen families gain power by claiming to know what the source wants, whether or not they do.",
+      "rules": [
+        {
+          "when": {
+            "supply": [
+              "will"
+            ]
+          },
+          "pts": 3,
+          "reason": "A source with its own terms needs negotiators, and whoever speaks for it gains power."
+        },
+        {
+          "when": {
+            "supply": [
+              "will"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "If the source picks who gets access, its intermediaries decide who rises."
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate Enclosure",
+      "line": "Magic becomes property.",
+      "desc": "Someone owns the source and licenses access. Magic becomes property, and a skilled caster with no money is locked out as surely as an unskilled one.",
+      "rules": [
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 3,
+          "reason": "Something extractable and ownable is a market before it's a policy."
+        },
+        {
+          "when": {
+            "takeable": [
+              "yes"
+            ]
+          },
+          "pts": 2,
+          "reason": "If power can be moved, it can be bought and sold."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ]
+          },
+          "pts": 1,
+          "reason": "A place or object can be fenced, mined, and patented."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "supply": [
+              "finite"
+            ]
+          },
+          "pts": 1,
+          "reason": "A shrinking supply raises the price of what's left."
+        }
+      ]
+    },
+    {
+      "id": "blackmarket",
+      "name": "Black Market",
+      "line": "Everything banned gets sold anyway.",
+      "desc": "Forbidden branches, smuggled stones, and stolen power trade in the dark. Wherever law or scarcity draws a line, a shadow economy runs along it, and so does the corruption that protects it.",
+      "rules": [
+        {
+          "when": {
+            "takeable": [
+              "yes"
+            ]
+          },
+          "pts": 3,
+          "reason": "Transferable power creates a trade in taking it from people."
+        },
+        {
+          "when": {
+            "branches": [
+              "tiered"
+            ]
+          },
+          "pts": 2,
+          "reason": "Banned branches get practiced, taught, and sold in the dark."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "Any licensed supply leaks."
+        },
+        {
+          "when": {
+            "supply": [
+              "finite"
+            ]
+          },
+          "pts": 1,
+          "reason": "Rationing breeds smuggling."
+        }
+      ]
+    },
+    {
+      "id": "scarcity",
+      "name": "Scarcity Wars",
+      "line": "A shrinking supply makes every holder a target.",
+      "desc": "The source is running out, so the fight shifts from who may use magic to who gets the last of it. Rationing, sieges, and alliances form around whatever supply is left.",
+      "rules": [
+        {
+          "when": {
+            "supply": [
+              "finite"
+            ]
+          },
+          "pts": 3,
+          "reason": "A shrinking supply turns every holder into a target."
+        },
+        {
+          "when": {
+            "supply": [
+              "finite"
+            ],
+            "where": [
+              "ownable"
+            ]
+          },
+          "pts": 1,
+          "reason": "A fixed site can be besieged."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Sites that grant world-breaking power are strategic assets worth a war."
+        }
+      ]
+    },
+    {
+      "id": "guild",
+      "name": "Guild & Self-Regulation",
+      "line": "Casters make their own rules first.",
+      "desc": "Casters set internal rules before any outside institution catches up. That means a formal guild when the group is tight-knit, or reputation and shunning when powers are modest and widespread.",
+      "rules": [
+        {
+          "when": {
+            "pop": [
+              "circle"
+            ]
+          },
+          "pts": 3,
+          "reason": "Big enough to organize, small enough that no outside authority notices in time."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "scale": [
+              "human"
+            ],
+            "reach": [
+              "bounded"
+            ]
+          },
+          "pts": 2,
+          "reason": "When powers are modest and predictable, communities can police themselves instead of calling in the state."
+        },
+        {
+          "when": {
+            "awaken": [
+              "taught"
+            ],
+            "access": [
+              "some"
+            ]
+          },
+          "pts": 1,
+          "reason": "Master-and-apprentice teaching produces guilds on its own."
+        },
+        {
+          "when": {
+            "ethicBend": [
+              "restraint"
+            ]
+          },
+          "pts": 1,
+          "reason": "Shared norms of restraint make self-policing work."
+        }
+      ]
+    },
+    {
+      "id": "priesthood",
+      "name": "Priesthood of Mastery",
+      "line": "Skill, not access, decides who leads.",
+      "desc": "Everyone can try, but a dedicated few get vastly better. They become the new authority, and power shifts from whoever held office before to whoever put in the years.",
+      "rules": [
+        {
+          "when": {
+            "spread": [
+              "stratified"
+            ],
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 3,
+          "reason": "Anyone can try, a dedicated few get vastly better, and those few become the authority."
+        },
+        {
+          "when": {
+            "spread": [
+              "stratified"
+            ],
+            "reach": [
+              "open"
+            ]
+          },
+          "pts": 2,
+          "reason": "When mastery unlocks anything, the masters are the power."
+        },
+        {
+          "when": {
+            "spread": [
+              "stratified"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Masters of a world-breaking power outrank any office."
+        }
+      ]
+    },
+    {
+      "id": "castes",
+      "name": "Gift Castes",
+      "line": "People become their gift.",
+      "desc": "Each caster can do one predictable thing, so society sorts people by what they can do: healers, burners, finders. Gifts become professions, then castes. If gifts run in families, the castes turn hereditary. That's a creative layer you can add.",
+      "rules": [
+        {
+          "when": {
+            "reach": [
+              "bounded"
+            ],
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "many"
+            ]
+          },
+          "pts": 3,
+          "reason": "Hundreds of people, each with one predictable gift, slot into roles the way professions do."
+        },
+        {
+          "when": {
+            "reach": [
+              "bounded"
+            ],
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 2,
+          "reason": "When everyone has one fixed gift, the gift you're born with decides your work."
+        },
+        {
+          "when": {
+            "reach": [
+              "bounded"
+            ],
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "circle"
+            ]
+          },
+          "pts": 1,
+          "reason": "Even a small group sorts itself by gift."
+        },
+        {
+          "when": {
+            "reach": [
+              "bounded"
+            ],
+            "where": [
+              "person"
+            ]
+          },
+          "pts": 1,
+          "reason": "A gift that lives in the person follows them for life."
+        }
+      ]
+    },
+    {
+      "id": "fragmentation",
+      "name": "Fragmentation",
+      "line": "No center holds.",
+      "desc": "No central authority reasserts control in time. Society splits into zones, each run by whoever's local casters are strongest. There is still order, but it only reaches as far as one warlord's power.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "scale": [
+              "breaking"
+            ],
+            "reach": [
+              "open"
+            ]
+          },
+          "pts": 3,
+          "reason": "World-breaking, open-ended power in everyone's hands leaves no center able to hold the map."
+        },
+        {
+          "when": {
+            "ethicBend": [
+              "unchecked"
+            ]
+          },
+          "pts": 2,
+          "reason": "After the turning point, the argument that won was \"if you can, you should.\" Power sorts by force."
+        },
+        {
+          "when": {
+            "access": [
+              "all"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Too much power, too widely held."
+        },
+        {
+          "when": {
+            "takeable": [
+              "yes"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "If power can be stacked by taking it, warlords grow by conquest."
+        }
+      ]
+    },
+    {
+      "id": "absorption",
+      "name": "Absorption",
+      "line": "Existing law stretches to cover it.",
+      "desc": "Magic does what people could already do with tools, so the old systems adapt. Healing gets medical licensing, fire gets weapons law, and life goes on. The drama is smaller and more personal: the first malpractice case, the first magical murder trial.",
+      "rules": [
+        {
+          "when": {
+            "scale": [
+              "human"
+            ],
+            "reach": [
+              "bounded"
+            ]
+          },
+          "pts": 3,
+          "reason": "Powers are human-scale and predictable, so existing licensing and weapons law can cover them."
+        },
+        {
+          "when": {
+            "scale": [
+              "human"
+            ],
+            "awaken": [
+              "practice",
+              "taught"
+            ]
+          },
+          "pts": 1,
+          "reason": "Nothing misfires on its own, so the law has time to catch up."
+        },
+        {
+          "when": {
+            "scale": [
+              "human"
+            ],
+            "ethicBend": [
+              "pragmatic"
+            ]
+          },
+          "pts": 1,
+          "reason": "A pragmatic public treats it as one more tool to regulate."
+        }
+      ]
+    },
+    {
+      "id": "deterrence",
+      "name": "Deterrence",
+      "line": "A few world-breakers held in balance.",
+      "desc": "A small group can do what nothing could before. Nobody can police them, so they're kept in check by each other: alliances, hostages, mutually assured destruction. Stability holds as long as none of them thinks they can win.",
+      "rules": [
+        {
+          "when": {
+            "scale": [
+              "breaking"
+            ],
+            "access": [
+              "some"
+            ],
+            "pop": [
+              "circle"
+            ]
+          },
+          "pts": 3,
+          "reason": "A small group holding world-breaking power can't be policed, only balanced."
+        },
+        {
+          "when": {
+            "scale": [
+              "breaking"
+            ],
+            "reach": [
+              "bounded"
+            ]
+          },
+          "pts": 1,
+          "reason": "When each world-breaker's power is known, the sides can plan around each other."
+        },
+        {
+          "when": {
+            "where": [
+              "ownable"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Whoever holds the sites holds the deterrent."
+        }
+      ]
+    },
+    {
+      "id": "treaty",
+      "name": "Treaty & Refounding",
+      "line": "Rules written after the damage.",
+      "desc": "Once the dust settles, exhausted survivors negotiate new terms, like a constitutional convention for magic. The rules come from what it already cost, not from foresight.",
+      "rules": [
+        {
+          "when": {
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 2,
+          "reason": "A change this large forces rules to be negotiated after the fact, not planned in advance."
+        },
+        {
+          "when": {
+            "pop": [
+              "many"
+            ]
+          },
+          "pts": 1,
+          "reason": "Enough people are affected that any lasting order has to be agreed, not declared."
+        },
+        {
+          "when": {
+            "awaken": [
+              "leaks"
+            ],
+            "access": [
+              "all"
+            ]
+          },
+          "pts": 1,
+          "reason": "The damage from untrained use is the kind that produces treaties."
+        },
+        {
+          "when": {
+            "ethicBend": [
+              "restraint"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "Shock after a world-breaking catastrophe is when treaties get signed."
+        }
+      ]
+    },
+    {
+      "id": "restraint",
+      "name": "Restraint Culture",
+      "line": "People choose not to.",
+      "desc": "Most people could, but they don't, because it's seen as wrong or because the price is known. Norms do the work laws would otherwise do. The story lives in whoever decides the rule doesn't apply to them.",
+      "rules": [
+        {
+          "when": {
+            "ethicBend": [
+              "restraint"
+            ]
+          },
+          "pts": 3,
+          "reason": "After the turning point, most people decided casual use is wrong. Norms now do the work laws would otherwise have to."
+        },
+        {
+          "when": {
+            "cost": [
+              "priced"
+            ],
+            "priceBend": [
+              "public"
+            ]
+          },
+          "pts": 2,
+          "reason": "A known price makes restraint rational, not just moral."
+        },
+        {
+          "when": {
+            "cost": [
+              "priced"
+            ],
+            "priceBend": [
+              "public"
+            ],
+            "scale": [
+              "breaking"
+            ]
+          },
+          "pts": 1,
+          "reason": "The bigger the spell, the bigger the bill, so the biggest powers go unused."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "groups": [
+    {
+      "id": "source",
+      "label": "The source"
+    },
+    {
+      "id": "who",
+      "label": "Who has it"
+    },
+    {
+      "id": "can",
+      "label": "What it can do"
+    },
+    {
+      "id": "good",
+      "label": "How people get good"
+    }
+  ],
+  "rules": [
+    {
+      "key": "where",
+      "group": "source",
+      "groupLabel": "The source",
+      "label": "Where power lives",
+      "sub": "can it be owned",
+      "effect": "Ownable starts a land grab and a market. In the person makes the caster the target. Ambient magic that is stronger in some places counts as Ownable; ambient magic that is even everywhere counts as In the person.",
+      "options": [
+        {
+          "value": "ownable",
+          "label": "Ownable",
+          "description": "In a thing or a place: stones, a well, a crater, a region. It can be seized, fenced, and sold. Ambient magic that's stronger in some places works like this."
+        },
+        {
+          "value": "person",
+          "label": "In the person",
+          "description": "Carried by the caster. You can't take the magic without taking the person. Ambient magic that's the same everywhere works like this."
+        }
+      ]
+    },
+    {
+      "key": "supply",
+      "group": "source",
+      "groupLabel": "The source",
+      "label": "Supply",
+      "sub": "does the source change over time",
+      "effect": "Running out turns every peace into a countdown. A will makes the source a player and creates intermediaries who speak for it.",
+      "options": [
+        {
+          "value": "steady",
+          "label": "Steady",
+          "description": "The total never changes. Nothing is running out."
+        },
+        {
+          "value": "finite",
+          "label": "Running out",
+          "description": "There's a fixed amount, and every use spends some."
+        },
+        {
+          "value": "will",
+          "label": "Has a will",
+          "description": "The source chooses, bargains, or revokes. It's a player, not a resource."
+        }
+      ]
+    },
+    {
+      "key": "access",
+      "group": "who",
+      "groupLabel": "Who has it",
+      "label": "Access",
+      "sub": "who can use it at all",
+      "effect": "Some people creates a minority to register, recruit or fear. Everyone moves the fight from who has it to how it may be used.",
+      "options": [
+        {
+          "value": "some",
+          "label": "Some people",
+          "description": "Only some people can use it."
+        },
+        {
+          "value": "all",
+          "label": "Everyone",
+          "description": "Anyone can, in theory."
+        }
+      ]
+    },
+    {
+      "key": "pop",
+      "group": "who",
+      "groupLabel": "Who has it",
+      "label": "Population",
+      "sub": "how many, if only some",
+      "effect": "One person invites myth. A small group can organize before anyone notices. Hundreds look like a movement.",
+      "options": [
+        {
+          "value": "one",
+          "label": "1",
+          "description": "One person, ever."
+        },
+        {
+          "value": "circle",
+          "label": "2–100",
+          "description": "A group you could name."
+        },
+        {
+          "value": "many",
+          "label": "200+",
+          "description": "Too many to know by name."
+        },
+        {
+          "value": "all",
+          "label": "Everyone",
+          "description": "Set by Access."
+        }
+      ]
+    },
+    {
+      "key": "visibility",
+      "group": "who",
+      "groupLabel": "Who has it",
+      "label": "Visibility",
+      "sub": "can you tell who has it",
+      "effect": "Marked casters get listed and feared before anyone knows what they can do.",
+      "options": [
+        {
+          "value": "hidden",
+          "label": "Hidden",
+          "description": "Casters look like anyone else."
+        },
+        {
+          "value": "marked",
+          "label": "Marked",
+          "description": "It shows in the eyes, the skin, a glow, or a scar."
+        }
+      ]
+    },
+    {
+      "key": "takeable",
+      "group": "who",
+      "groupLabel": "Who has it",
+      "label": "Can it be taken",
+      "sub": "can power move between people",
+      "effect": "Yes creates a trade in taking power, and warlords who grow by collecting it.",
+      "options": [
+        {
+          "value": "no",
+          "label": "No",
+          "description": "Your power is yours. Killing you doesn't give it to anyone."
+        },
+        {
+          "value": "yes",
+          "label": "Yes",
+          "description": "Power can be given, sold, or stolen, and stacked."
+        }
+      ]
+    },
+    {
+      "key": "scale",
+      "group": "can",
+      "groupLabel": "What it can do",
+      "label": "Scale",
+      "sub": "how world-breaking one person can be",
+      "effect": "Human-scale lets existing law stretch to cover it. World-breaking makes a few people a national-security problem.",
+      "options": [
+        {
+          "value": "human",
+          "label": "Human-scale",
+          "description": "Does what people could already do with tools and weapons: heal, burn, build, kill."
+        },
+        {
+          "value": "breaking",
+          "label": "World-breaking",
+          "description": "Does what nothing could before: alter reality, open portals, bend time."
+        }
+      ]
+    },
+    {
+      "key": "reach",
+      "group": "can",
+      "groupLabel": "What it can do",
+      "label": "Reach",
+      "sub": "can a caster do whatever they want",
+      "effect": "Bounded sorts people by what they can do, like professions. Open makes a specialty a life decision.",
+      "options": [
+        {
+          "value": "bounded",
+          "label": "Bounded",
+          "description": "You know what a caster can do: a single gift, or a reserve that runs dry."
+        },
+        {
+          "value": "open",
+          "label": "Open",
+          "description": "A skilled caster can do anything, again and again."
+        }
+      ]
+    },
+    {
+      "key": "branches",
+      "group": "can",
+      "groupLabel": "What it can do",
+      "label": "Branches",
+      "sub": "are some kinds far harder",
+      "effect": "Tiered invites laws against specific branches and a black market in them.",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat",
+          "description": "Every kind of magic is about as hard as any other."
+        },
+        {
+          "value": "tiered",
+          "label": "Tiered",
+          "description": "A few branches, like time, minds, or death, are far rarer and harder."
+        }
+      ]
+    },
+    {
+      "key": "cost",
+      "group": "can",
+      "groupLabel": "What it can do",
+      "label": "Cost",
+      "sub": "does using it take something",
+      "effect": "A price makes restraint rational and sets up a reveal when people learn what they've been paying.",
+      "options": [
+        {
+          "value": "free",
+          "label": "Free",
+          "description": "Nothing beyond effort."
+        },
+        {
+          "value": "priced",
+          "label": "Priced",
+          "description": "It takes something: life, memory, sanity, years, or something from the world."
+        }
+      ]
+    },
+    {
+      "key": "awaken",
+      "group": "good",
+      "groupLabel": "How people get good",
+      "label": "Awakening",
+      "sub": "what happens before you're trained",
+      "effect": "Leaks out starts with accidents and emergency powers. Must be taught starts quietly and makes teachers the most valuable people alive.",
+      "options": [
+        {
+          "value": "leaks",
+          "label": "Leaks out",
+          "description": "Untrained power fires by reflex: accidents, misfires, panic."
+        },
+        {
+          "value": "practice",
+          "label": "Found by practice",
+          "description": "Nothing happens until you try, but anyone can work it out alone."
+        },
+        {
+          "value": "taught",
+          "label": "Must be taught",
+          "description": "Nothing happens until someone who knows shows you how."
+        }
+      ]
+    },
+    {
+      "key": "spread",
+      "group": "good",
+      "groupLabel": "How people get good",
+      "label": "Skill spread",
+      "sub": "what practice does to the gap",
+      "effect": "Evens out favors mass schooling and treaties. Stratifies produces a priesthood of masters.",
+      "options": [
+        {
+          "value": "even",
+          "label": "Evens out",
+          "description": "Practice brings most people to about the same level."
+        },
+        {
+          "value": "stratified",
+          "label": "Stratifies",
+          "description": "Practice pulls a dedicated few far ahead of everyone else."
+        }
+      ]
+    }
+  ]
+}

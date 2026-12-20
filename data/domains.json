@@ -1,0 +1,179 @@
+{
+  "domains": [
+    {
+      "name": "Reality",
+      "score": 30,
+      "color": "White (prismatic)",
+      "hex": "#FFFFFF",
+      "governs": "What is true, and what could be"
+    },
+    {
+      "name": "Time",
+      "score": 26,
+      "color": "Amber",
+      "hex": "#E8912D",
+      "governs": "Sequence, duration, rate of change"
+    },
+    {
+      "name": "Space",
+      "score": 21,
+      "color": "Deep blue",
+      "hex": "#2F5DA8",
+      "governs": "Position, distance, geometry"
+    },
+    {
+      "name": "Matter",
+      "score": 17,
+      "color": "Stone brown",
+      "hex": "#7A5C3E",
+      "governs": "What things are made of and how it is arranged"
+    },
+    {
+      "name": "Mind",
+      "score": 16,
+      "color": "Violet",
+      "hex": "#7B4FBF",
+      "governs": "Thought, perception, information"
+    },
+    {
+      "name": "Energy",
+      "score": 15,
+      "color": "Red",
+      "hex": "#D93A2B",
+      "governs": "Force and radiation"
+    },
+    {
+      "name": "Life",
+      "score": 14,
+      "color": "Green",
+      "hex": "#3E9B4F",
+      "governs": "Living bodies and their processes"
+    }
+  ],
+  "shares": [
+    0.15,
+    0.4,
+    0.25,
+    0.2
+  ],
+  "base": 60,
+  "startAge": 18,
+  "lifespan": 80,
+  "graduationYears": 4.8,
+  "openDomains": [
+    "Space",
+    "Matter",
+    "Energy",
+    "Mind",
+    "Life"
+  ],
+  "selectedDomains": [
+    "Time",
+    "Reality"
+  ],
+  "rewind": {
+    "back": {
+      "t": "Rewind allowed",
+      "d": 0,
+      "note": "Time can run backward as well as forward, so it can undo any outcome. Time stays at 26 of 30.",
+      "row": "Time can rewind, stop and skip ahead, so it can undo any outcome. Time scores 26 of 30."
+    },
+    "fwd": {
+      "t": "Forward only",
+      "d": -3,
+      "note": "Time can stop and skip ahead but can't undo anything already done. Time drops to 23 of 30.",
+      "row": "Time can stop and skip ahead but can't undo an outcome. Time scores 23 of 30."
+    }
+  },
+  "lifeReach": {
+    "contact": {
+      "t": "Touch required",
+      "d": 0,
+      "note": "Life works only on someone the caster is touching. Life stays at 14 of 30, last.",
+      "row": "Life works only on someone the caster is touching. Life scores 14 of 30."
+    },
+    "sight": {
+      "t": "Line of sight",
+      "d": 2,
+      "note": "Life works on anyone the caster can see. Life rises to 16 of 30, level with Mind.",
+      "row": "Life works on anyone the caster can see. Life scores 16 of 30."
+    }
+  },
+  "speeds": [
+    {
+      "id": "floor",
+      "label": "Near-instant: 1 day to reach Intermediate",
+      "multiplier": 0
+    },
+    {
+      "id": "0.001",
+      "label": "×0.001 (days to weeks)",
+      "multiplier": 0.001
+    },
+    {
+      "id": "0.01",
+      "label": "×0.01 (weeks to months)",
+      "multiplier": 0.01
+    },
+    {
+      "id": "0.1",
+      "label": "×0.1 (a few years)",
+      "multiplier": 0.1
+    },
+    {
+      "id": "0.25",
+      "label": "×0.25",
+      "multiplier": 0.25
+    },
+    {
+      "id": "0.5",
+      "label": "×0.5",
+      "multiplier": 0.5
+    },
+    {
+      "id": "1",
+      "label": "×1 (standard)",
+      "multiplier": 1
+    },
+    {
+      "id": "2",
+      "label": "×2 (Reality past a lifespan)",
+      "multiplier": 2
+    },
+    {
+      "id": "5",
+      "label": "×5",
+      "multiplier": 5
+    },
+    {
+      "id": "10",
+      "label": "×10 (centuries)",
+      "multiplier": 10
+    },
+    {
+      "id": "100",
+      "label": "×100 (millennia)",
+      "multiplier": 100
+    }
+  ],
+  "levels": [
+    "Beginner",
+    "Intermediate",
+    "Advanced",
+    "Expert",
+    "Master"
+  ],
+  "preset": {
+    "where": "ownable",
+    "supply": "steady",
+    "visibility": "marked",
+    "access": "all",
+    "takeable": "yes",
+    "scale": "breaking",
+    "reach": "open",
+    "branches": "tiered",
+    "spread": "stratified",
+    "cost": "free",
+    "awaken": "taught"
+  }
+}
