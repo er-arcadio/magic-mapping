@@ -2,7 +2,7 @@
 
 A static website that teaches a way of thinking about magic: restrictions create friction, and friction creates plot. It shows famous stories on the same rules, and lets anyone build their own world and print or save a filled-out description of it.
 
-**Live site:** _added after the first deploy_
+**Live site:** https://er-arcadio.github.io/magic-mapping/
 
 ## What is in it
 
