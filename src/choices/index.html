@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What a story chooses · Magic Mapping</title>
+<meta name="description" content="Nothing in this tab is a law. Each story sets these for itself, and the defaults are only a starting point.">
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-root="../" data-page="choices">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<div class="doc"><header class="page"><div class="kicker">Choices</div><h1>What a story chooses</h1><p class="lede">Nothing in this tab is a law. Each story sets these for itself, and the defaults are only a starting point.</p></header>
+
+<h3 class="sub">Which version of Life and Time</h3>
+<div data-fragment="choices-versions"></div>
+<h3 class="sub" id="tune">Try the settings</h3>
+<p>The order of the domains is the same at every setting here. What changes is the years, and what a caster reaches.</p>
+<div class="tune">
+  <label><span class="mono-label">Time</span><select id="tRewind"></select><span class="small-note" id="tRewindNote"></span></label>
+  <label><span class="mono-label">Life</span><select id="tLife"></select><span class="small-note" id="tLifeNote"></span></label>
+  <label><span class="mono-label">Learning speed</span><select id="tSpeed"></select><span class="small-note">Multiplies the years. ×1 is the general rate.</span></label>
+  <label><span class="mono-label">Years of practice</span><input id="tYears" type="number" min="0" max="100000" step="0.1" inputmode="decimal"><span class="small-note">73.3 is an average lifetime.</span></label>
+</div>
+<div class="tbl" tabindex="0"><table class="ref mid" id="yearsTable"><thead><tr><th>Domain</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th><th>After that practice</th></tr></thead><tbody></tbody></table></div>
+<p class="small-note" id="tuneSummary" aria-live="polite"></p>
+<div class="preset-row"><a class="solid-btn" id="useInBuilder" href="../build/">Use this in the builder</a><button class="ghost-btn" id="tuneReset" type="button">Reset to defaults</button></div>
+<h3 class="sub">More choices</h3>
+<ul class="doc-list" id="sectionList"></ul>
+<nav class="pager" id="pager" aria-label="More pages"></nav></div>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="../assets/js/pages/choices.js"></script>
+</body>
+</html>

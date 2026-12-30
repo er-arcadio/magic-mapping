@@ -1,14 +1,8 @@
-import { boot, fillFragments, h, $, url, LEARN } from "../ui.js";
+import { boot, fillFragments, h, mountPager, $, url, LEARN } from "../ui.js";
 import { ruleOf, optLabel } from "../components.js";
 
 boot(async (data) => {
   await fillFragments();
-  const here = location.pathname.split("/").pop() || "index.html";
-  const idx = LEARN.findIndex(([href]) => (href.split("/").pop() || "index.html") === here);
-
-  const list = $("#learnList");
-  if (list) LEARN.slice(1).forEach(([href, label]) => list.append(h("li", {}, h("a", { href: url(href) }, label))));
-
   const rd = $("#ruleDetails");
   if (rd) {
     for (const rule of data.rules.rules) {
@@ -29,10 +23,5 @@ boot(async (data) => {
     }
   }
 
-  const pager = $("#pager");
-  if (pager && idx >= 0) {
-    if (idx > 0) pager.append(h("a", { class: "ghost-btn", href: url(LEARN[idx - 1][0]) }, "\u2190 " + LEARN[idx - 1][1]));
-    if (idx < LEARN.length - 1) pager.append(h("a", { class: "solid-btn", href: url(LEARN[idx + 1][0]) }, LEARN[idx + 1][1] + " \u2192"));
-    else pager.append(h("a", { class: "solid-btn", href: url("build/") }, "Build a world \u2192"));
-  }
+  mountPager(LEARN, ["build/", "Build a world"]);
 });

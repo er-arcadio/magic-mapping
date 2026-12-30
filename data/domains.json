@@ -2,49 +2,57 @@
   "domains": [
     {
       "name": "Reality",
-      "score": 30,
+      "yearsToMaster": 214.1,
       "color": "White (prismatic)",
       "hex": "#FFFFFF",
       "governs": "What is true, and what could be"
     },
     {
       "name": "Time",
-      "score": 26,
+      "yearsToMaster": {
+        "by": "rewind",
+        "fwd": 115.3,
+        "back": 136.3
+      },
       "color": "Amber",
       "hex": "#E8912D",
       "governs": "Sequence, duration, rate of change"
     },
     {
-      "name": "Space",
-      "score": 21,
-      "color": "Deep blue",
-      "hex": "#2F5DA8",
-      "governs": "Position, distance, geometry"
-    },
-    {
-      "name": "Matter",
-      "score": 17,
-      "color": "Stone brown",
-      "hex": "#7A5C3E",
-      "governs": "What things are made of and how it is arranged"
-    },
-    {
       "name": "Mind",
-      "score": 16,
+      "yearsToMaster": 99.93,
       "color": "Violet",
       "hex": "#7B4FBF",
       "governs": "Thought, perception, information"
     },
     {
+      "name": "Space",
+      "yearsToMaster": 87.1,
+      "color": "Deep blue",
+      "hex": "#2F5DA8",
+      "governs": "Position, distance, geometry"
+    },
+    {
       "name": "Energy",
-      "score": 15,
+      "yearsToMaster": 81.5,
       "color": "Red",
       "hex": "#D93A2B",
       "governs": "Force and radiation"
     },
     {
+      "name": "Matter",
+      "yearsToMaster": 76.5,
+      "color": "Stone brown",
+      "hex": "#7A5C3E",
+      "governs": "What things are made of and how it is arranged"
+    },
+    {
       "name": "Life",
-      "score": 14,
+      "yearsToMaster": {
+        "by": "lifeReach",
+        "contact": 56.4,
+        "sight": 74.9
+      },
       "color": "Green",
       "hex": "#3E9B4F",
       "governs": "Living bodies and their processes"
@@ -56,9 +64,7 @@
     0.25,
     0.2
   ],
-  "base": 60,
-  "startAge": 18,
-  "lifespan": 80,
+  "averageLifetime": 73.3,
   "graduationYears": 4.8,
   "openDomains": [
     "Space",
@@ -73,30 +79,26 @@
   ],
   "rewind": {
     "back": {
-      "t": "Rewind allowed",
-      "d": 0,
-      "note": "Time can run backward as well as forward, so it can undo any outcome. Time stays at 26 of 30.",
-      "row": "Time can rewind, stop and skip ahead, so it can undo any outcome. Time scores 26 of 30."
+      "t": "All directions (default)",
+      "note": "Time can rewind, stop, skip ahead and loop, so it can undo an outcome. 136.3 years to Master at ×1.",
+      "row": "Time can rewind, stop and skip ahead, so it can undo any outcome."
     },
     "fwd": {
-      "t": "Forward only",
-      "d": -3,
-      "note": "Time can stop and skip ahead but can't undo anything already done. Time drops to 23 of 30.",
-      "row": "Time can stop and skip ahead but can't undo an outcome. Time scores 23 of 30."
+      "t": "Forward and stop",
+      "note": "Time can stop, slow, speed up and skip ahead but can’t undo anything already done. 115.3 years to Master at ×1.",
+      "row": "Time can stop and skip ahead but can’t undo an outcome."
     }
   },
   "lifeReach": {
     "contact": {
-      "t": "Touch required",
-      "d": 0,
-      "note": "Life works only on someone the caster is touching. Life stays at 14 of 30, last.",
-      "row": "Life works only on someone the caster is touching. Life scores 14 of 30."
+      "t": "Touch (default)",
+      "note": "Life works only on what the caster is touching. 56.4 years to Master at ×1.",
+      "row": "Life works only on someone the caster is touching."
     },
     "sight": {
-      "t": "Line of sight",
-      "d": 2,
-      "note": "Life works on anyone the caster can see. Life rises to 16 of 30, level with Mind.",
-      "row": "Life works on anyone the caster can see. Life scores 16 of 30."
+      "t": "Line of sight or sense",
+      "note": "Life works on any living thing the caster can sense, so it has reach. 74.9 years to Master at ×1.",
+      "row": "Life works on anyone the caster can sense."
     }
   },
   "speeds": [
@@ -107,17 +109,17 @@
     },
     {
       "id": "0.001",
-      "label": "×0.001 (days to weeks)",
+      "label": "×0.001 (weeks to months)",
       "multiplier": 0.001
     },
     {
       "id": "0.01",
-      "label": "×0.01 (weeks to months)",
+      "label": "×0.01 (months to two years)",
       "multiplier": 0.01
     },
     {
       "id": "0.1",
-      "label": "×0.1 (a few years)",
+      "label": "×0.1 (years to two decades)",
       "multiplier": 0.1
     },
     {
@@ -137,7 +139,7 @@
     },
     {
       "id": "2",
-      "label": "×2 (Reality past a lifespan)",
+      "label": "×2",
       "multiplier": 2
     },
     {
@@ -147,13 +149,18 @@
     },
     {
       "id": "10",
-      "label": "×10 (centuries)",
+      "label": "×10 (centuries to millennia)",
       "multiplier": 10
     },
     {
       "id": "100",
       "label": "×100 (millennia)",
       "multiplier": 100
+    },
+    {
+      "id": "0.11",
+      "label": "×0.11 (the example school)",
+      "multiplier": 0.11
     }
   ],
   "levels": [
