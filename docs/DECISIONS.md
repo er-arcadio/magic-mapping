@@ -53,3 +53,4 @@ The general laws document ("Power balance across the domains", `seed/laws.md`) i
 | **Mind can copy another caster's power in theory.** Reading times are 2.5 petabytes divided by the bandwidth ladder. Mind's place in the chain is unchanged. | Owner's answer. Its place is still being discussed. |
 | **An Expert in Reality can try to overwrite a Master, who usually holds.** | Owner's answer. |
 | **Characters live under Narratives,** in `data/characters.json`. Levels are guesses. | Owner's answer: not in a law tab. |
+| **Mind stays third, and its page says why copying could move it up.** At tier 4 the reading may take 0.2 seconds, but learning still runs at the speed of the brain. | Owner's answer, with the condition that no tier breaks physics in a new way. |

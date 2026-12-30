@@ -308,12 +308,20 @@ const EXTRA = {
 ${note("Freezing someone at the moment of death is a race worth writing: the faster and cleaner the freeze, the more of the person comes back.")}`,
   mind: `
 <h3 class="sub">Copying another caster</h3>
-<p>Mind can copy anything a mind controls or understands. In theory that includes another caster\u2019s power, as far as that person has learned it. In practice three things hold it back.</p>
+<p>Mind can copy anything a mind controls or understands. In theory that includes another caster\u2019s power, as far as that person has learned it. In practice four things hold it back.</p>
 <ul class="doc-list">
-<li><strong>Time.</strong> A lifetime of memory is about 2.5 petabytes. At the start of each level, reading all of it takes about 6,300 years at Advanced, about 230 days at Expert and about 33 minutes at Master. A fight is decided in about a second. Only at tier 4, long after Master, does it drop to about 0.2 seconds.</li>
+<li><strong>Time.</strong> A lifetime of memory is about 2.5 petabytes. At the start of each level, reading all of it takes about 6,300 years at Advanced, about 230 days at Expert and about 33 minutes at Master. A fight is decided in about a second. Only at tier 4, long after Master, could the reading drop to about 0.2 seconds.</li>
+<li><strong>Biology.</strong> Reading a mind is not the same as learning it. The caster\u2019s own brain has to form the new connections, and those take seconds to minutes to change and longer to settle. No tier speeds that up, because Mind works only as fast as neurons do.</li>
 <li><strong>Practice.</strong> A copied skill starts weak and sloppy. Copying saves the first stage of learning, not the whole climb.</li>
 <li><strong>Identity.</strong> True knowledge of a skill is a web of memories, failures and trained movement. Taking it in shifts who the caster is, so a wise one thinks twice.</li>
 </ul>
+<h3 class="sub">Could Mind rank higher?</h3>
+<p>Mind sits third, below Time and Reality. The speed of copying is the best case for moving it up: a caster who could take any power in an instant would answer every domain. That case runs into physics.</p>
+<ul class="doc-list">
+<li><strong>What physics allows.</strong> Reading a lifetime of memory in 0.2 seconds breaks no known limit on energy or information.</li>
+<li><strong>What it doesn\u2019t.</strong> Using that memory just as fast would need a brain to rewire quicker than its cells can. Copying a distant mind in an instant would also need a signal faster than light.</li>
+</ul>
+<p>So Mind stays third. A story that ignores these limits could place it higher.</p>
 ${note("Is magic already in everyone, or does it come from outside? If it comes from outside, copying a mind copies the skill and not the source. That is your call, and it changes how tempting this is.")}`,
 };
 for (const [id, name, lede] of [
