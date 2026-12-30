@@ -41,3 +41,15 @@ The general laws document ("Power balance across the domains", `seed/laws.md`) i
 | **Saved worlds and share links still open, but show the new years.** | The settings keep their names; only the numbers behind them changed. |
 | **Figures that disagreed inside the document were corrected to its formulas or its later rule:** Reality's reach after 73.3 years (15 m to about 440 m) and its place at the Life-Master moment (Intermediate 50% to 28%, reach 170 m); Time's span after 73.3 years (11 seconds to about 5 hours); the effect of moving Matter's anchor (20% to about 9%); Life's shapeshifting (animal traits at Advanced, any creature at Expert); and "at every level" to "from Advanced up" for the chain. | The edits are listed at the top of `scripts/extract-laws.mjs`, and a changed source makes them fail loudly. |
 | **Notes about sources and earlier drafts are left out of the published pages.** | They are working notes, not laws. |
+
+### Owner's answers, same day
+
+| Decision | Reason |
+| --- | --- |
+| **The chain is ordered by what each domain can do at Master.** This replaces "from Advanced up". | Owner's answer. Lower levels may line up differently. |
+| **Timing, focus and fatigue moved from Choices to Laws,** with a creator's note that they can be changed but shouldn't be. | Owner leans toward law where a value rests on physics. |
+| **Creator's notes** mark advice inside a page. They are never law. | Owner's request. |
+| **Revival restores life and brain health, not lost memories.** The table states findings; its last column is an estimate. | Owner's answer, plus published studies linked on the Life page. |
+| **Mind can copy another caster's power in theory.** Reading times are 2.5 petabytes divided by the bandwidth ladder. Mind's place in the chain is unchanged. | Owner's answer. Its place is still being discussed. |
+| **An Expert in Reality can try to overwrite a Master, who usually holds.** | Owner's answer. |
+| **Characters live under Narratives,** in `data/characters.json`. Levels are guesses. | Owner's answer: not in a law tab. |

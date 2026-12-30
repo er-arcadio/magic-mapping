@@ -27,7 +27,7 @@ export const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChil
 let dataPromise;
 export function loadData() {
   if (!dataPromise) {
-    const names = { rules: "rules", turning: "turning-points", stages: "stages", arrivals: "arrivals", responses: "responses", narratives: "narratives", domains: "domains" };
+    const names = { rules: "rules", turning: "turning-points", stages: "stages", arrivals: "arrivals", responses: "responses", narratives: "narratives", characters: "characters", domains: "domains" };
     dataPromise = Promise.all(Object.entries(names).map(async ([k, f]) => {
       const r = await fetch(url(`data/${f}.json`));
       if (!r.ok) throw new Error(`Could not load data/${f}.json (${r.status}).`);
@@ -81,10 +81,10 @@ export const LEARN = [
 export const LAWS = [
   ["laws/", "The seven domains"], ["laws/skill.html", "Skill and power"], ["laws/chain.html", "The chain"], ["laws/timelines.html", "Timelines"],
   ["laws/life.html", "Life"], ["laws/matter.html", "Matter"], ["laws/energy.html", "Energy"], ["laws/space.html", "Space"], ["laws/mind.html", "Mind"],
-  ["laws/time.html", "Time"], ["laws/reality.html", "Reality"], ["laws/teaching.html", "Teaching and learning"],
+  ["laws/time.html", "Time"], ["laws/reality.html", "Reality"], ["laws/timing.html", "Timing, focus and fatigue"], ["laws/teaching.html", "Teaching and learning"],
 ];
 export const CHOICES = [
-  ["choices/", "What a story chooses"], ["choices/timing.html", "Timing and focus"], ["choices/variables.html", "Other variables"],
+  ["choices/", "What a story chooses"], ["choices/variables.html", "Other variables"],
   ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/tools.html", "Tools: wands, potions, items"],
   ["choices/example-world.html", "Example: the Seven Domains school"], ["choices/open-questions.html", "Open questions"],
 ];

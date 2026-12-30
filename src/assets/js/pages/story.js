@@ -1,5 +1,5 @@
 import { boot, h, $, url, suggestStoryUrl } from "../ui.js";
-import { placementTable, ruleOf, optLabel } from "../components.js";
+import { characterTable, placementTable, ruleOf, optLabel } from "../components.js";
 import { RULE_KEYS } from "../engine.js";
 
 boot(async (data) => {
@@ -15,12 +15,16 @@ boot(async (data) => {
   const unclear = RULE_KEYS.filter((k) => s.rules[k] === undefined).map((k) => ruleOf(data, k).label);
   const i = data.narratives.stories.indexOf(s);
   const prev = data.narratives.stories[i - 1], next = data.narratives.stories[i + 1];
+  const cast = data.characters.characters.filter((c) => c.storyId === s.id);
   root.append(
     h("header", { class: "page" }, h("div", { class: "kicker" }, "Narratives \u00b7 " + s.medium), h("h1", {}, s.title), h("p", { class: "lede" }, s.outcome)),
     h("div", { class: "notice" }, data.narratives.disclaimer),
     h("h2", { class: "sub" }, "Rule placement"),
     placementTable(data, s),
     unclear.length ? h("p", { class: "small-note" }, "Left out because the story leaves it unclear: " + unclear.join(", ") + ".") : null,
+    cast.length ? h("h2", { class: "sub" }, "Characters on the seven domains") : null,
+    cast.length ? characterTable(cast) : null,
+    cast.length ? h("p", { class: "small-note" }, data.characters.disclaimer) : null,
     h("h2", { class: "sub" }, "Where the story bends its own rules"),
     h("p", {}, s.notes || "No notes yet. If you know a place where this story breaks its own rules, suggest one."),
     h("div", { class: "preset-row" },

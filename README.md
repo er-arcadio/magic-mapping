@@ -7,7 +7,7 @@ A static website that teaches a way of thinking about magic: restrictions create
 ## What is in it
 
 - **Learn:** the twelve rules, three turning points, five stages, nineteen responses and fault lines.
-- **Narratives:** 22 stories placed on the same rules, a compare view, and "Where does your idea sit?"
+- **Narratives:** 22 stories placed on the same rules, a compare view, famous characters matched to the seven domains, and "Where does your idea sit?"
 - **Explore:** the interactive explorer, with the "Has this been done?" panel.
 - **Build:** a seven-step survey, saved in the browser, with import and export, a share link, and a printable sheet (Print, Save as PDF, Download Markdown).
 - **Laws:** the seven domains and what holds in any story: their order, limits, power ladders, years to master, and teaching.

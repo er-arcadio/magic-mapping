@@ -156,7 +156,7 @@ shell({
   path: "narratives/index.html", title: "Narratives", page: "narratives", script: "narratives", wide: true,
   main: `${head("Narratives", "Famous stories on the same rules", "Twenty-two stories placed on the twelve rules, so you can see where your idea sits.")}
 <div class="notice" id="disclaimer"></div>
-<div class="preset-row"><a class="solid-btn" href="sit.html">Where does your idea sit?</a><a class="ghost-btn" id="suggest" href="#" rel="noopener">Suggest a story</a></div>
+<div class="preset-row"><a class="solid-btn" href="sit.html">Where does your idea sit?</a><a class="ghost-btn" href="characters.html">Famous characters on the seven domains</a><a class="ghost-btn" id="suggest" href="#" rel="noopener">Suggest a story</a></div>
 <section class="block"><h2 class="sub">Library</h2><ul class="story-list" id="library"></ul></section>
 <section class="block"><h2 class="sub">Compare</h2><p>Pick two stories, or a story and one of your saved worlds, and see which rules match and which differ.</p><div class="compare-pick" id="comparePick"></div><div id="compareOut" aria-live="polite"></div></section>
 <section class="block"><h2 class="sub">All placements</h2><p class="small-note">Blank cells are rules a story leaves unclear or breaks. They are not used to judge a match.</p><div class="tbl"><table class="ref works-table" id="worksTable"></table></div></section>`,
@@ -169,6 +169,15 @@ shell({
   path: "narratives/sit.html", title: "Where does your idea sit?", page: "narratives", script: "sit", wide: true,
   main: `${head("Narratives", "Where does your idea sit?", "Answer the twelve rules, and see how close your idea is to the stories on the shelf. Leave a rule undecided and it is left out of the comparison.")}
 <div class="explorer"><div class="controls" id="controls"></div><div class="output"><div class="done-panel" id="donePanel" aria-live="polite"></div><div class="preset-row"><button class="solid-btn" id="toBuild" type="button">Turn this into a world</button><button class="ghost-btn" id="reset" type="button">Clear all</button></div><p class="small-note">Same rules do not mean the same plot. Use a flag as a prompt to change one rule the story depends on.</p></div></div>`,
+});
+
+shell({
+  path: "narratives/characters.html", title: "Characters on the seven domains", page: "narratives", script: "characters", wide: true,
+  main: `${head('<a href="./">Narratives</a>', "Characters on the seven domains", "Heroes and villains matched to the domains they use, and roughly how far along they are.")}
+<div class="notice"><strong>One reader\u2019s judgment, not law.</strong> <span id="disclaimer"></span></div>
+<div class="tune"><label><span class="mono-label">Show users of</span><select id="domainPick"></select><span class="small-note" id="count" aria-live="polite"></span></label></div>
+<div id="cast"></div>
+<p class="small-note">Levels compare what a character does with the <a href="../laws/">domain tables</a>. Tools count: when an object holds the power, the note says so.</p>`,
 });
 
 /* ---------- explore ---------- */
@@ -213,6 +222,7 @@ shell({
 });
 
 /* ---------- laws and choices ---------- */
+const note = (html) => `<aside class="creator-note"><span class="mono-label">Creator’s note</span><p>${html}</p></aside>`;
 const frags = (...names) => names.map((n) => `<div data-fragment="${n}"></div>`).join("\n");
 const page = (dir, kicker, file, title, lede, main) => shell({
   path: `${dir}/${file}`, title, page: dir, script: dir, desc: lede,
@@ -226,7 +236,10 @@ law("index.html", "The seven domains", "Seven domains make up most, if not all, 
 <p class="section-intro">These are general laws: they hold for magic in any story, whatever its society, schools or tools. Anything a storyteller decides is kept apart, under <a href="../choices/">Choices</a>.</p>
 <h3 class="sub">The domains, highest to lowest</h3>
 <div class="tbl" tabindex="0"><table class="ref" id="domainTable"><thead><tr><th class="n">Place</th><th>Domain</th><th>Governs</th></tr></thead><tbody></tbody></table></div>
-<p>At equal skill, from Advanced up, a higher domain wins more often than not. <a href="chain.html">The chain</a> gives the reasons.</p>
+<p>The order compares what each domain can do at Master. Lower down, two domains may draw level or trade places. <a href="chain.html">The chain</a> gives the reasons.</p>
+<h3 class="sub">Casters start weak and get better</h3>
+<p>Every caster begins inconsistent and grows more reliable with practice. The stronger the domain, the longer it takes to master. How people practise is up to the story.</p>
+<p>To see known heroes and villains on the domains, go to <a href="../narratives/characters.html">Characters</a>.</p>
 <h3 class="sub">Where the numbers come from</h3>
 <ul class="doc-list">
 <li><strong>Definition.</strong> What each domain is and does. Everything else follows from this.</li>
@@ -250,9 +263,9 @@ ${frags("laws-overlaps")}
 <ul class="doc-list">
 <li><strong>Gravity</strong> is not a Space power. Space bypasses it. Changing gravity in a place is Reality, from Advanced.</li>
 <li><strong>Magnetism</strong> is Energy, because electricity and magnetism are one field. Moving stone, wood or a body with no field is Matter.</li>
-<li><strong>Conjuring from nothing</strong> is Reality. Matter and Energy only rearrange what already exists.</li>
+<li><strong>Conjuring from nothing</strong> is Reality, with one exception: Life creates living things from nothing. Matter and Energy only rearrange what already exists.</li>
 <li><strong>Undoing an event</strong> by rewinding is Time. Making it never have happened is Reality.</li>
-<li><strong>Raising the dead and giving a soul</strong> are Life. Reading or changing what a mind holds is Mind.</li>
+<li><strong>Raising the dead and giving a soul</strong> are Life. Reading or changing what a mind holds is Mind. Life can heal a brain without bringing back the memories it lost.</li>
 </ul>
 <h3 class="sub">All the laws</h3>
 <ol class="doc-list" id="sectionList" start="2"></ol>`);
@@ -278,6 +291,31 @@ ${frags("laws-anchor")}`);
 law("timelines.html", "Timelines", "How long each domain takes to master at the general rate, and what one lifetime can reach.", `${ESTIMATE}
 <p>To see the years at another learning speed, use <a href="../choices/">Choices</a>.</p>
 ${frags("laws-timelines")}`);
+const EXTRA = {
+  life: `
+<h3 class="sub">Bringing back the dead</h3>
+<p>Life, a brain and memories are three separate things. An Expert or Master can return life to a body even years after death, and can rebuild its brain to full health, including one damaged by Alzheimer\u2019s disease. What Life can\u2019t do is restore memories that are gone. Memories are held in how brain cells connect, so they last only as long as that structure does.</p>
+<div class="tbl" tabindex="0"><table class="ref mid"><thead><tr><th>State of the brain</th><th>What the science shows</th><th>What a revived person is likely to keep</th></tr></thead><tbody>
+<tr><td><strong>Minutes, warm</strong></td><td>Damage starts within minutes of blood flow stopping, and some of it appears only days later.</td><td>Most or all of their memory</td></tr>
+<tr><td><strong>Hours, warm</strong></td><td>Some cell activity was restored in pig brains four hours after death. Awareness never returned.</td><td>Uncertain, with gaps</td></tr>
+<tr><td><strong>Chilled before damage</strong></td><td>Surgeons stop circulation for about 25 to 30 minutes in deeply cooled patients, because cold slows the brain\u2019s needs.</td><td>Most or all, for longer</td></tr>
+<tr><td><strong>Frozen the ordinary way</strong></td><td>Ice crystals tear cells and their connections.</td><td>Little, unless the structure survives</td></tr>
+<tr><td><strong>Cooled to glass, with no ice</strong></td><td>Mouse brains kept this way for days regained memory-related signalling in the hippocampus. No whole animal or person has been revived.</td><td>Possibly most of it, for as long as it stays frozen</td></tr>
+<tr><td><strong>Years, unpreserved</strong></td><td>The structure is gone.</td><td>None. The body lives, but the person starts again.</td></tr>
+</tbody></table></div>
+<p class="small-note">The last column is a reasoned estimate. Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/30996318/" rel="noopener">pig brains after death (2019)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12974479" rel="noopener">mouse hippocampus after vitrification (2026)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5940289" rel="noopener">cooled circulatory arrest (2018)</a>.</p>
+<p>Lost memories need another domain. Time can rewind the body to before the loss, and Reality can make the loss never have happened. A Mind caster who copied the memories earlier could put them back.</p>
+${note("Freezing someone at the moment of death is a race worth writing: the faster and cleaner the freeze, the more of the person comes back.")}`,
+  mind: `
+<h3 class="sub">Copying another caster</h3>
+<p>Mind can copy anything a mind controls or understands. In theory that includes another caster\u2019s power, as far as that person has learned it. In practice three things hold it back.</p>
+<ul class="doc-list">
+<li><strong>Time.</strong> A lifetime of memory is about 2.5 petabytes. At the start of each level, reading all of it takes about 6,300 years at Advanced, about 230 days at Expert and about 33 minutes at Master. A fight is decided in about a second. Only at tier 4, long after Master, does it drop to about 0.2 seconds.</li>
+<li><strong>Practice.</strong> A copied skill starts weak and sloppy. Copying saves the first stage of learning, not the whole climb.</li>
+<li><strong>Identity.</strong> True knowledge of a skill is a web of memories, failures and trained movement. Taking it in shifts who the caster is, so a wise one thinks twice.</li>
+</ul>
+${note("Is magic already in everyone, or does it come from outside? If it comes from outside, copying a mind copies the skill and not the source. That is your call, and it changes how tempting this is.")}`,
+};
 for (const [id, name, lede] of [
   ["life", "Life", "Living bodies and their processes: harm, healing, growth and life itself."],
   ["matter", "Matter", "What things are made of and how it is arranged."],
@@ -286,7 +324,8 @@ for (const [id, name, lede] of [
   ["mind", "Mind", "Thought, perception and memory in anything with a mind."],
   ["time", "Time", "Sequence, duration and rate of change."],
   ["reality", "Reality", "The rules themselves: what is true, and what the other domains are allowed to do."],
-]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}`);
+]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}${EXTRA[id] || ""}`);
+law("timing.html", "Timing, focus and fatigue", "How fast effects land, what focus costs, and why casters tire. Most of this follows from physics.", `${note("You can change these numbers to serve the story. We don\u2019t recommend it, because it breaks the physics and gets unrealistic fast. But hey, it is sci-fi after all.")}\n${frags("laws-timing")}`);
 law("teaching.html", "Teaching and learning", "Who can teach whom, how long each step takes, and what a caster can reach alone.", frags("laws-teaching"));
 
 const YEARS = (extra = "") => `<div class="tbl" tabindex="0"><table class="ref mid" id="yearsTable"><thead><tr><th>Domain</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th>${extra}</tr></thead><tbody></tbody></table></div>`;
@@ -304,13 +343,15 @@ ${frags("choices-versions")}
 ${YEARS("<th>After that practice</th>")}
 <p class="small-note" id="tuneSummary" aria-live="polite"></p>
 <div class="preset-row"><a class="solid-btn" id="useInBuilder" href="../build/">Use this in the builder</a><button class="ghost-btn" id="tuneReset" type="button">Reset to defaults</button></div>
+<h3 class="sub">Where power comes from</h3>
+<p>The laws don\u2019t say whether magic is already in everyone, in the body, in a soul, or in something outside. You decide. It shapes who can become a caster, whether power can be taken, and what a Mind caster gets by copying someone.</p>
 <h3 class="sub">More choices</h3>
 <ul class="doc-list" id="sectionList"></ul>`);
-choice("timing.html", "Timing and focus", "How fast effects land, what focus costs, fatigue and reaction. The end points are fixed. The values between them are defaults a storyteller can change.", frags("choices-timing"));
 choice("variables.html", "Other variables", "Hold time, knowledge, environment, learning speed and effect time, each with a default.", frags("choices-variables"));
 choice("tendencies.html", "Tendencies and reflexes", "Habits, blind spots and costs a story can lean on. None of them is a rule.", frags("choices-tendencies"));
-choice("tools.html", "Tools: wands, potions, items", "One world\u2019s answer to how people cast before they are ready. Your story may have none of these.", frags("choices-tools"));
+choice("tools.html", "Tools: wands, potions, items", "One world\u2019s answer to how people cast before they are ready. Your story may have none of these.", note("A focus tool gives a beginner something to practise on while they learn to feel a domain\u2019s energy. It is one good idea, never a requirement.") + frags("choices-tools"));
 choice("example-world.html", "Example: the Seven Domains school", "One world built on the laws, with its own school, wardens, colors and learning speed.", `
+${note("A school is only one way to train. Yours could be a cult in a forest, a society on Mars or a class held underground. It might take four to eight years in place of high school or college, or work in some other way entirely.")}
 <h3 class="sub">Years at the school speed (×0.11)</h3>
 ${YEARS()}
 <h3 class="sub">Colors</h3>

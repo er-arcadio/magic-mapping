@@ -15,11 +15,11 @@ const EDITS = [
   ["Reach of about 15 m.", "Reach of about 440 m."],
   ["Span of about 11 seconds, resolution about 30 ms.", "Span of about 5 hours, resolution about 70 µs."],
   ["Reality is at Intermediate 50% (coordinate 1.5, tier 0.56), so its reach is about 487 m and its depth is just past cosmetic.", "Reality is at Intermediate 28% (coordinate 1.28, tier 0.41), so its reach is about 170 m and its depth is still local property overrides."],
-  ["| Higher | Lower | At every level, the higher beats the lower because |", "| Higher | Lower | From Advanced up, the higher beats the lower because |"],
+  ["| Higher | Lower | At every level, the higher beats the lower because |", "| Higher | Lower | At Master, the higher beats the lower because |"],
   // Life's shapeshifting follows the document's stated correction
-  ["**Shapeshift and grow:** simple growth only, like speeding a plant or regrowing a nail.", "**Shapeshift:** animal traits on their own body, such as claws, gills or wings. **Grow:** simple growth, like speeding a plant or regrowing a nail."],
+  ["**Shapeshift and grow:** simple growth only, like speeding a plant or regrowing a nail.", "**Shapeshift:** animal traits on their own body, such as claws, gills or wings. **Grow:** plain growth in bulk, from a nail to a whole forest."],
   ["**Shapeshift:** partial changes to themselves, such as face or build.", "**Shapeshift:** into any living creature."],
-  ["Missing master-level sensing, creating and reshaping. Can't change into another form entirely. How long after death a revival still works is open.", "Missing master-level sensing, creating and reshaping. Can't take a form that survives vacuum and radiation."],
+  ["Missing master-level sensing, creating and reshaping. Can't change into another form entirely. How long after death a revival still works is open.", "Missing master-level sensing, creating and reshaping. Can't take a form that survives vacuum and radiation. A revival restores life, not lost memories."],
   ["regrows a limb, partial shapeshift, revives", "regrows a limb, shapeshifts into other creatures, revives"],
   ["into loyal thinking golems", "into thinking golems"],
   ["and it changes the years by up to 20% either way", "and it changes the years by up to about 9% either way"],
@@ -51,10 +51,15 @@ const EDITS = [
   ["distant targets (the source's lag, which this file doesn't use because distance adds no delay)", "distant targets, although by the laws distance adds no delay"],
   ["Two of these line up with rules already in this file.", "Two of these line up with the general laws."],
   ["targeting limits and backlash costs may be preferences and not general constraints, so they are recorded here as tendencies a story can use.", "targeting limits and backlash costs are preferences, not general constraints. They are tendencies a story can use."],
-  ["Default: general tendency.", "Default: general tendency, listed under Choices."],
-  ["The Wand column in section 7 comes from one world's tool rules. Does it stay", "A wand through Intermediate comes from one world's tool rules. Does it stay"],
-  ["the default is that it needs to be at the level", "the current reading is that it needs to be at the level"],
-  ["Whether power can be copied depends on whether power lives in the mind. That is still open.", "Whether power can be copied depends on whether power lives in the mind."],
+  ["- The Wand column in section 7 comes from one world's tool rules. Does it stay as a general tendency (beginners need a focus tool) or move to world settings? Default: general tendency.\n", ""],
+  // Settled by the owner after the document was written
+  ["- **Higher in the chain:** from Advanced up, where casters act on purpose and reliably, the higher domain wins more often than not at equal level,", "- **Higher in the chain:** the order compares what each domain can do at Master, where the higher domain wins more often than not,"],
+  [" Below Advanced every domain is weak and sloppy, so Beginner and Intermediate don't decide the order.", " Lower levels don't decide the order. Two domains may draw level or trade places on the way up, and that is good material for a story."],
+  ["Higher means what section 2 says: from Advanced up, the higher domain wins more often than not at equal level, at the default effect time of 1 second.", "Higher means what section 2 says: the order is set by what each domain can do at Master."],
+  ["Whether it overwrites a Master of another domain at every level is open (section 12): the default is that it", "An Expert can try to overwrite a Master, but the Master senses it and is usually strong enough to hold. Think of a brown belt facing a black belt: the black belt very likely wins, though the brown belt holds their own and may land a good move or two. To affect another domain at all, Reality"],
+  ["- Does Reality overwrite a Master of another domain at every level? Default: only at the level where its own verb works, Advanced for one effect and Expert for a whole domain.\n", ""],
+  ["- How long after death does revival work at Expert and at Master?\n", ""],
+  ["- Mind copying: does power live in the mind, and how much can a caster hold before it crowds out their identity? See section 8.\n", ""],  ["Whether power can be copied depends on whether power lives in the mind. That is still open.", ""],
 ];
 for (const [a, b] of EDITS) {
   const n = md.split(a).length - 1;
@@ -90,7 +95,7 @@ function under(text, { shallow = false, nth = 0 } = {}) {
   return lines.slice(at.line + 1, next ? next.line : lines.length);
 }
 
-const PAGES = { 1: ["laws/timelines.html", "Timelines"], "10V": ["choices/variables.html", "Variables"], 2: ["laws/skill.html", "Skill and power"], 3: ["laws/chain.html", "The chain"], 4: ["laws/chain.html#anchor", "Where each domain stands"], 5: ["laws/timelines.html", "Timelines"], 6: ["choices/example-world.html", "the example world"], 7: ["laws/", "The seven domains"], 8: ["laws/", "The seven domains"], 9: ["choices/tendencies.html", "Tendencies"], 10: ["choices/timing.html", "Timing and focus"], 11: ["laws/teaching.html", "Teaching"], 12: ["choices/open-questions.html", "Open questions"] };
+const PAGES = { 1: ["laws/timelines.html", "Timelines"], "10V": ["choices/variables.html", "Variables"], 2: ["laws/skill.html", "Skill and power"], 3: ["laws/chain.html", "The chain"], 4: ["laws/chain.html#anchor", "Where each domain stands"], 5: ["laws/timelines.html", "Timelines"], 6: ["choices/example-world.html", "the example world"], 7: ["laws/", "The seven domains"], 8: ["laws/", "The seven domains"], 9: ["choices/tendencies.html", "Tendencies"], 10: ["laws/timing.html", "Timing, focus and fatigue"], 11: ["laws/teaching.html", "Teaching"], 12: ["choices/open-questions.html", "Open questions"] };
 const link = (n) => `<a href="../${PAGES[n][0]}">${PAGES[n][1]}</a>`;
 const escape = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function inline(t) {
@@ -160,7 +165,7 @@ for (const [id, name] of [["matter", "Matter"], ["energy", "Energy"], ["space", 
   const all = both("Time (all directions)"), fwd = both("Time (forward and stop)");
   dom("time", h3("All directions, the default form"), ...all.slice(0, 1), h3("Forward and stop, the form without rewind"), fwd[0], h3("What else the same power does: forward and stop"), fwd[2], h3("What else the same power does: all directions"), all[2]);
 }
-write("choices-timing", ...["Speeds and timing", "Reaction, instinct and focus", "Effect rate by domain", "Matter, Energy, Mind and Life", "Life's speed", "Worked example: shape-shifting", "Fatigue", "Sensing time travel", "Reaction time"].map((t) => h3(t) + "\n" + render(under(t))));
+write("laws-timing", ...["Speeds and timing", "Reaction, instinct and focus", "Effect rate by domain", "Matter, Energy, Mind and Life", "Life's speed", "Worked example: shape-shifting", "Fatigue", "Sensing time travel", "Reaction time"].map((t) => h3(t) + "\n" + render(under(t))));
 write("laws-teaching", render(under("11. Teaching and learning")));
 
 /* ---------- choices ---------- */
