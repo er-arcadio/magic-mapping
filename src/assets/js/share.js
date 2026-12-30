@@ -4,7 +4,7 @@ import { RULE_KEYS, BEND_KEYS } from "./engine.js";
 const PREFIX = "MM1";
 const ch = (n) => n.toString(36);
 
-/** world -> short code, e.g. MM1 + 19 chars. `data` needs rules, turning, domains. */
+/** world -> short code, e.g. MM1 + 20 chars. `data` needs rules, turning, domains. */
 export function encodeShare(world, data) {
   let out = PREFIX;
   for (const k of RULE_KEYS) {
@@ -21,6 +21,7 @@ export function encodeShare(world, data) {
   out += ch(Object.keys(data.domains.rewind).indexOf(d.rewind) + 1);
   out += ch(Object.keys(data.domains.lifeReach).indexOf(d.lifeReach) + 1);
   out += ch(speedIdx + 1);
+  out += d.reality === "keep" ? "1" : "0"; // added later; codes without it mean reality suspended
   return out;
 }
 
@@ -29,7 +30,8 @@ export function decodeShare(code, data) {
   const bad = () => new Error("That share code is not valid.");
   if (typeof code !== "string" || !code.startsWith(PREFIX)) throw bad();
   const body = code.slice(PREFIX.length);
-  if (body.length !== RULE_KEYS.length + BEND_KEYS.length + 4 || !/^[0-9a-z]+$/.test(body)) throw bad();
+  const size = RULE_KEYS.length + BEND_KEYS.length + 4;
+  if ((body.length !== size && !(body.length === size + 1 && /[01]$/.test(body))) || !/^[0-9a-z]+$/.test(body)) throw bad();
   let i = 0;
   const next = (list) => {
     const n = parseInt(body[i++], 36);
@@ -51,7 +53,7 @@ export function decodeShare(code, data) {
   const rewind = next(Object.keys(data.domains.rewind));
   const lifeReach = next(Object.keys(data.domains.lifeReach));
   const speed = next(data.domains.speeds.map((s) => s.id));
-  return { rules, turning, domains: { enabled: enabledChar === "1", rewind: rewind || "back", lifeReach: lifeReach || "contact", speed: speed || "1" } };
+  return { rules, turning, domains: { enabled: enabledChar === "1", reality: body[size] === "1" ? "keep" : "suspend", rewind: rewind || "back", lifeReach: lifeReach || "contact", speed: speed || "1" } };
 }
 
 export const shareHash = (code) => "#w=" + code;

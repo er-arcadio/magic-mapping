@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DUAL, dualRows, dualYears, keptLifetime, mark, toSpans } from "./reality.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let md = readFileSync(join(root, "seed/laws.md"), "utf8");
@@ -23,6 +24,16 @@ const EDITS = [
   ["regrows a limb, partial shapeshift, revives", "regrows a limb, shapeshifts into other creatures, revives"],
   ["into loyal thinking golems", "into thinking golems"],
   ["and it changes the years by up to 20% either way", "and it changes the years by up to about 9% either way"],
+  // Forward-only Time predicts; seeing real futures needs all directions
+  ["Kit:** stop, slow, speed up, skip ahead, preserve and sense forward.", "Kit:** stop, slow, speed up, skip ahead, preserve and predict forward."],
+  ["**Sense:** feel the next few seconds of a place.", "**Sense:** predict the next few seconds of a place."],
+  ["age things to dust. **Sense:** see future branches.", "age things to dust. **Sense:** predict how things are likely to unfold."],
+  ["build accelerated chambers, and read how things will unfold.", "build accelerated chambers, and predict far ahead with great accuracy."],
+  ["| Instant teaching | The caster hands a skill or memory to a student, which could shortcut years of study. | Expert |", "| Fast teaching | The caster hands a skill or memory to a student, which could shortcut years of study. It takes minutes to settle and still needs practice. | Expert |"],
+  // No tier rewires a brain faster than its cells can change
+  ["Monitor and rewrite all 100 trillion synapses in a brain at once, pause motor control,", "Start rewriting all 100 trillion synapses in a brain at once (they take minutes to settle), pause motor control,"],
+  ["and distant targets (the source's lag, which this file doesn't use because distance adds no delay)", "and distant targets, although on one planet the delay is too small to notice"],
+  ["- Life creates life from nothing and Reality rewrites what is real. Does Life create only life? Default: yes, with no separate mass limit beyond the Life power ladder's scope.\n", ""],
   // Page order and wording
   ["The sense version above reaches", "The sense version below reaches"],
   ["Exactly the same as Life (touch) below", "Exactly the same as Life (touch) above"],
@@ -48,7 +59,6 @@ const EDITS = [
   ["Mind's cost matches the copying rule in section 8", "Mind's cost matches the copying rule in section 8M"],
   ["the same reflex behind the copying rule in section 8.", "the same reflex behind the copying rule in section 8M."],
   ["Several domains can reach the same result. A guess for the rule: the domain", "Several domains can reach the same result. The working rule: the domain"],
-  ["distant targets (the source's lag, which this file doesn't use because distance adds no delay)", "distant targets, although by the laws distance adds no delay"],
   ["Two of these line up with rules already in this file.", "Two of these line up with the general laws."],
   ["targeting limits and backlash costs may be preferences and not general constraints, so they are recorded here as tendencies a story can use.", "targeting limits and backlash costs are preferences, not general constraints. They are tendencies a story can use."],
   ["- The Wand column in section 7 comes from one world's tool rules. Does it stay as a general tendency (beginners need a focus tool) or move to world settings? Default: general tendency.\n", ""],
@@ -70,6 +80,13 @@ for (const [a, b] of EDITS) {
 // Section 10 is split across two pages. 10V marks references that belong to the Variables page.
 md = md.replace(/(formula in |default effect time of 1 second \(|variables in |the next 4 ×, and so on \(|Master follows the rule in )section 10\b/g, "$1section 10V")
   .replace("in the defaults table)", "in section 10V)");
+
+for (const [s, k] of DUAL) {
+  const n = md.split(s).length - 1;
+  if (n !== 1) throw new Error(`Reality wording matched ${n} times, expected 1: ${s.slice(0, 70)}`);
+  const cells = (t) => t.replace(/^\| | \|$/g, "").split(" | ");
+  md = md.replace(s, () => (s.startsWith("| ") ? `| ${cells(s).map((c, i) => (c === cells(k)[i] ? c : mark(c, cells(k)[i]))).join(" | ")} |` : mark(s, k)));
+}
 
 /* Paragraphs that are working notes, or that belong on another page */
 const DROP = [
@@ -99,7 +116,7 @@ const PAGES = { 1: ["laws/timelines.html", "Timelines"], "10V": ["choices/variab
 const link = (n) => `<a href="../${PAGES[n][0]}">${PAGES[n][1]}</a>`;
 const escape = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function inline(t) {
-  return escape(t)
+  return toSpans(escape(t)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/section 8M/g, '<a href="../laws/mind.html">Mind</a>')
     .replace(/sections 3 and 4/g, link(3)).replace(/\bthe section (\d+) (tables?|method|times|formula)/g, (_, n, w) => `the ${w} in ${link(n)}`)
@@ -107,14 +124,15 @@ function inline(t) {
     .replace(/\((the [^()]*?), section (\d+)\)/g, (_, a, n) => `(${a}, ${link(n)})`)
     .replace(/\b[Ss]ection (\d+V?)('s)?/g, (_, n) => link(n))
     .replace(/\(section above\)/g, "(above)")
-    .replace(/\b(in|of) this file\b/g, "$1 the laws").replace(/\bthis file\b/g, "the laws").replace(/\bthis document\b/g, "these laws");
+    .replace(/\b(in|of) this file\b/g, "$1 the laws").replace(/\bthis file\b/g, "the laws").replace(/\bthis document\b/g, "these laws"));
 }
 function table(rows) {
   const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
   let head = cells(rows[0]), body = rows.slice(2).map(cells);
   const w = head.indexOf("Wand");
   if (w >= 0) { head = head.filter((_, i) => i !== w); body = body.map((r) => r.filter((_, i) => i !== w)); }
-  const num = head.map((_, i) => i > 0 && body.every((r) => /^[\d.,×%\s]*(s|yrs|AU)?$/.test(r[i])));
+  body = dualRows(head, body);
+  const num = head.map((_, i) => i > 0 && body.every((r) => /^[\d.,×%\s]*(s|yrs|AU)?$/.test(r[i].replace(/⟦.⟧/g, ""))));
   const words = body.reduce((n, r) => Math.max(n, r.join(" ").length), 0);
   const size = words > 260 || head.length > 5 ? "wide" : head.length > 2 ? "mid" : "";
   const c = (tag, i, t) => `<${tag}${num[i] ? ' class="n"' : ""}>${inline(t)}</${tag}>`;
@@ -153,11 +171,14 @@ write("laws-skill", render(under("2. Definitions")));
 write("laws-chain", render(under("3. The chain, lowest to highest")));
 write("laws-anchor", render(under("4. Where each domain stands when Life (touch) reaches Master")));
 write("laws-overlaps", render(under("Overlaps to settle")));
-write("laws-timelines", render(under("5. Timelines that follow (x1 speed)", { shallow: true })), h3("What a lifetime reaches"), render(under("What a lifetime reaches", { shallow: true })),
-  h3("Ages at Advanced"), render(under("Ages at Advanced")), h3("What a caster can do after 73.3 years of practice"), render(under("What a caster can do after 73.3 years of practice")));
+const suspended = (html) => `<div class="if-suspend">\n${html}\n</div>`;
+write("laws-timelines", render(under("5. Timelines that follow (x1 speed)", { shallow: true })), h3("What a lifetime reaches"),
+  render(under("What a lifetime reaches", { shallow: true })).replace(/<p><strong>What it looks like[\s\S]*$|<p>What it looks like[\s\S]*$/, (m) => suspended(m) + "\n" + keptLifetime()),
+  suspended(h3("What a caster can do after 73.3 years of practice") + "\n" + render(under("What a caster can do after 73.3 years of practice"))),
+  h3("Ages at Advanced"), render(under("Ages at Advanced")));
 
 const tail = "Ranges and knock-on effects";
-const dom = (id, ...parts) => write("laws-domain-" + id, ...parts);
+const dom = (id, ...parts) => write("laws-domain-" + id, ...parts.map(dualYears));
 const both = (name) => [render(under(name, { nth: 0 })), h3("What else the same power does"), render(under(name, { nth: 1 }))];
 dom("life", h3("Touch, the default form"), render(under("Life (touch)")), h3("Sense, the form with reach"), render(under("Life (line of sight)")), h3("Power ladder"), render(under("Life power ladder")), h3("What else the same power does"), render(under("Life (line of sight and touch)")));
 for (const [id, name] of [["matter", "Matter"], ["energy", "Energy"], ["space", "Space"], ["mind", "Mind"], ["reality", "Reality"]]) dom(id, ...both(name));
@@ -173,4 +194,38 @@ write("choices-versions", render(versions));
 write("choices-tendencies", render(under("9. Soft tendencies and reflexes")));
 write("choices-variables", ...["Other variables and defaults", "Experience multiplier", "Effect time and how much it separates domains"].map((t) => h3(t) + "\n" + render(under(t))));
 write("choices-open-questions", render(under("12. Open questions")).replace(/<p><strong>(.+?)<\/strong><\/p>/g, '<h3 class="sub">$1</h3>'));
+/* Creative uses, from seed/uses.md. Newer than the laws, except where the owner has since settled a point. */
+{
+  let u = readFileSync(join(root, "seed/uses.md"), "utf8");
+  const only = " " + mark("", "(Needs reality suspended.)");
+  const USES = [
+    ["Energy only redistributes what exists, and Matter only rearranges it.", "Energy only redistributes what exists, and Matter only rearranges it. " + mark("", "Life builds from the caster's own body or from material nearby.")],
+    ["(section 10 of `correction.md`)", "(section 10)"],
+    ["A copy follows this document's laws", "A copy follows the general laws"],
+    ["- Revive someone who has just died.", "- Revive the dead. Memories the brain has lost don't come back."],
+    ["because it creates and removes the tissue as the size changes.", "because it " + mark("creates", "builds") + " and removes the tissue as the size changes."],
+    ["A caster who shrinks to a fly's size loses the mass, and a giant gains it.", mark("A caster who shrinks to a fly's size loses the mass, and a giant gains it.", "A caster who shrinks to a fly's size has to shed the mass somewhere, and a giant has to take it in.")],
+    ["- Speed follows the Life growth table in `correction.md`: a 30 m tree takes 1.25 s at Master and 8 s at Beginner.", "- Speed follows the Life growth table (section 10): a 30 m tree takes 1.25 s at Master and 8 s at Beginner" + mark(".", ", if material, energy and heat allow.")],
+    ["- Sprout a forest from a bare floor in seconds, so the street turns to trunks and branches.", "- Sprout a forest from a bare floor in seconds, so the street turns to trunks and branches." + only],
+    ["but not their powers unless power lives in the mind (open question in `correction.md`).", "and in theory their powers as far as the target has learned them. It is slow, starts sloppy and strains the caster's identity."],
+    ["- Hand a skill or memory to a student at once (Expert).", "- Hand a skill or memory to a student (Expert). It takes minutes to settle and still needs practice."],
+    ["- Teleport anywhere the caster can sense, with the same cost across a room or across a planet.", "- Teleport anywhere the caster can sense" + mark(", with the same cost across a room or across a planet.", ". No jump beats light, and climbing costs energy.")],
+    ["so a Nightcrawler-like power is a jump with no light delay.", "so a Nightcrawler-like power is " + mark("a jump with no light delay.", "a jump at the speed of light, too quick to notice on Earth.")],
+    ["- Make a moment repeat for them until the caster is ready.", "- Make a moment repeat for them until the caster is ready (all directions only)."],
+    ["- Rewind a shattered vase into the whole piece.", "- Rewind a shattered vase into the whole piece (all directions only)."],
+    [", and it still needs a wand early on.", "." + mark("", " All of it steps outside physics.")],
+    ["- Create from nothing, which Matter, Energy and Life can't do alone.", "- Create from nothing, which Matter, Energy and Life can't do alone" + mark(" unless the story allows it for every domain.", ".")],
+    ["- **Time stop:** Time isolates an area and holds it, which copies a time-stopper.", "- **Time stop:** Time isolates an area and holds it" + mark("", " almost still") + ", which copies a time-stopper."],
+  ];
+  for (const [a, b] of USES) { if (u.split(a).length !== 2) throw new Error("Uses edit: " + a.slice(0, 60)); u = u.replace(a, () => b); }
+  u = u.replaceAll("(all directions only)", "(all directions only" + mark("", ", outside physics") + ")");
+  const parts = u.split(/^## /m), names = parts.slice(1).map((x) => x.split("\n")[0].trim());
+  const body = parts.slice(1).map((x, i) => {
+    const ls = x.split("\n").slice(1).map((l) => l.replace(/^### /, "#### ").replace(/^\*\*(Self|Others|Objects and world|Showpieces)\*\*$/, "#### $1"));
+    const id = names[i].toLowerCase();
+    return `<section id="${id}"><h2 class="sub">${names[i]}</h2>\n${render(ls)}\n<p class="small-note"><a href="../laws/${id}.html">The laws of ${names[i]}</a></p></section>`;
+  });
+  const intro = parts[0].split("\n").slice(1);
+  write("choices-uses", render(intro), `<nav class="preset-row" aria-label="Domains">${names.map((n) => `<a class="ghost-btn" href="#${n.toLowerCase()}">${n}</a>`).join("")}</nav>`, ...body);
+}
 console.log("laws extracted");

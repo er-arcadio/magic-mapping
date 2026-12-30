@@ -1,5 +1,5 @@
 // Choices pages: prose fragments, the settings calculator, the example school and the pager.
-import { boot, fillFragments, getStore, h, mountPager, $, esc, url, CHOICES } from "../ui.js";
+import { boot, fillFragments, getStore, h, mountPager, realityMode, $, esc, url, CHOICES } from "../ui.js";
 import { analyze, defaultSettings, fmt } from "../domains.js";
 import { levelAt } from "../laws.js";
 import { sampleWorld } from "../world.js";
@@ -25,14 +25,16 @@ function calculator(D) {
     $("#tRewind").value = st.rewind; $("#tLife").value = st.lifeReach; $("#tSpeed").value = st.speed; practice.value = D.averageLifetime;
     render();
   });
+  document.addEventListener("mm-reality", render);
   function render() {
+    st.reality = realityMode();
     const a = analyze(D, st);
     const y = Math.max(0, Number(practice.value) || 0);
-    $("#yearsTable tbody").innerHTML = a.rankRows.map((d) => `<tr><td><strong>${esc(d.n)}</strong></td>${d.c.map((x) => cell(fmt(x))).join("")}<td>${esc(levelAt(y, d.tot))}</td></tr>`).join("");
+    $("#yearsTable tbody").innerHTML = a.rankRows.map((d) => `<tr><td><strong>${esc(d.n)}</strong>${d.outside ? " (outside physics)" : ""}</td>${d.c.map((x) => cell(fmt(x))).join("")}<td>${esc(levelAt(y, d.tot))}</td></tr>`).join("");
     $("#tRewindNote").textContent = D.rewind[st.rewind].note;
     $("#tLifeNote").textContent = D.lifeReach[st.lifeReach].note;
     $("#tuneSummary").textContent = [a.summary, ...a.notes].join(" ");
-    $("#useInBuilder").href = url(`build/?new=domains&rewind=${st.rewind}&life=${st.lifeReach}&speed=${encodeURIComponent(st.speed)}`);
+    $("#useInBuilder").href = url(`build/?new=domains&reality=${st.reality}&rewind=${st.rewind}&life=${st.lifeReach}&speed=${encodeURIComponent(st.speed)}`);
   }
   render();
 }

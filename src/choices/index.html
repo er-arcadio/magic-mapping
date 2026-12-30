@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What a story chooses · Magic Mapping</title>
 <meta name="description" content="Nothing in this tab is a law. Each story sets these for itself, and the defaults are only a starting point.">
-<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mm-reality")==="suspend")document.documentElement.dataset.reality="suspend"}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body data-root="../" data-page="choices">
@@ -17,7 +17,7 @@
 <h3 class="sub">Which version of Life and Time</h3>
 <div data-fragment="choices-versions"></div>
 <h3 class="sub" id="tune">Try the settings</h3>
-<p>The order of the domains is the same at every setting here. What changes is the years, and what a caster reaches.</p>
+<p>The order of the domains is the same at every setting here, with reality kept or suspended. What changes is the years, and what a caster reaches.</p>
 <div class="tune">
   <label><span class="mono-label">Time</span><select id="tRewind"></select><span class="small-note" id="tRewindNote"></span></label>
   <label><span class="mono-label">Life</span><select id="tLife"></select><span class="small-note" id="tLifeNote"></span></label>

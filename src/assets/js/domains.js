@@ -1,7 +1,7 @@
 // The seven domains at one world's settings: versions of Life and Time, and mastery speed. Pure functions, no DOM.
 import { levelAt } from "./laws.js";
 
-export const defaultSettings = () => ({ rewind: "back", lifeReach: "contact", speed: "1" });
+export const defaultSettings = () => ({ reality: "keep", rewind: "back", lifeReach: "contact", speed: "1" });
 
 export const r1 = (x) => Math.round(x * 10 + 1e-9) / 10;
 
@@ -26,12 +26,12 @@ const speedOf = (D, id) => D.speeds.find((x) => x.id === id) || D.speeds.find((x
 export function build(D, settings) {
   const m = speedOf(D, settings.speed).multiplier;
   return D.domains.map((d, i) => {
-    const y = d.yearsToMaster;
-    const base = typeof y === "number" ? y : y[settings[y.by]];
+    const y = d.yearsToMaster[settings.reality];
+    const base = typeof y === "number" ? y : y[settings[d.by]];
     const tot = Math.max(floorYears(), base * m);
     let sum = 0;
     const c = D.shares.map((s) => (sum += s) * tot);
-    return { n: d.name, rank: i + 1, tot, c, col: d.color, hex: d.hex, gov: d.governs };
+    return { n: d.name, rank: i + 1, outside: settings.reality === "keep" && (d.name === "Reality" || (d.name === "Time" && settings.rewind === "back")), tot, c, col: d.color, hex: d.hex, gov: d.governs };
   });
 }
 export const byName = (list, n) => list.find((d) => d.n === n);
@@ -78,7 +78,11 @@ export function analyze(D, settings) {
   const rw = D.rewind[settings.rewind], lf = D.lifeReach[settings.lifeReach];
   return {
     rankRows: L, lifetime, schoolRestricted, gradWand, schoolRows, schoolGap, spread,
-    notes: settings.speed === "floor" ? ["At this speed every domain takes the same time, because the one-day minimum for the first step sets the total."] : [],
+    notes: [
+      settings.speed === "floor" ? "At this speed every domain takes the same time, because the one-day minimum for the first step sets the total." : null,
+      settings.reality === "keep" ? `${settings.rewind === "back" ? "Rewinding time and Reality step" : "Reality steps"} outside physics. To stay realistic, leave ${settings.rewind === "back" ? "both" : "it"} out of this world.` : null,
+    ].filter(Boolean),
+    reality: { title: D.realityModes[settings.reality].t, note: D.realityModes[settings.reality].note },
     brYears: row,
     spreadYears: `Mastery takes ${fmt(LF.tot)} to ${fmt(R.tot)}.`,
     rewind: { title: rw.t, row: rw.row }, life: { title: lf.t, row: lf.row }, speed: { title: sp.label, row },

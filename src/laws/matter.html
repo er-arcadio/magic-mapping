@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matter · Magic Mapping</title>
 <meta name="description" content="What things are made of and how it is arranged.">
-<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mm-reality")==="suspend")document.documentElement.dataset.reality="suspend"}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body data-root="../" data-page="laws">
@@ -14,7 +14,18 @@
 <main id="main">
 <div class="doc"><header class="page"><div class="kicker"><a href="./">General laws</a></div><h1>Matter</h1><p class="lede">What things are made of and how it is arranged.</p></header>
 <div class="notice">Years are at the general rate (×1), with a suitable teacher, give or take 20%.</div>
-<div data-fragment="laws-domain-matter"></div>
+<div data-fragment="laws-domain-matter"></div><div class="if-keep">
+<h3 class="sub">Limits when reality is kept</h3>
+<p>Matter already obeys conservation: it only rearranges. Two costs become strict. The energy to move something has to come from a source in reach, and every push needs something to push against.</p>
+<div class="tbl" tabindex="0"><table class="ref mid"><thead><tr><th>Power tier</th><th>Heaviest mass</th><th>Energy to lift it 1 m on Earth</th></tr></thead><tbody>
+<tr><td><strong>0</strong></td><td>45 kg</td><td>440 J, one strong lift</td></tr>
+<tr><td><strong>1</strong></td><td>6.6 × 10^8 kg</td><td>6.5 × 10^9 J, about 1.5 tonnes of TNT</td></tr>
+<tr><td><strong>2</strong></td><td>9.5 × 10^15 kg</td><td>9 × 10^16 J, about 22 megatons of TNT</td></tr>
+<tr><td><strong>3 and 4</strong></td><td>Moons, then a star</td><td>Nothing on Earth could supply it</td></tr>
+</tbody></table></div>
+<p>Above Advanced, a Matter caster is limited by supply, not skill. That is why an Energy caster, who controls the supply, pulls further ahead.</p>
+</div>
+<p>For things to do with Matter, see <a href="../choices/uses.html#matter">Creative uses</a>.</p>
 <nav class="pager" id="pager" aria-label="More pages"></nav></div>
 </main>
 <div id="site-footer"></div>

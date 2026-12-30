@@ -17,7 +17,7 @@ boot(async (data) => {
   /* a world started from the Domains page */
   if (params.get("new") === "domains") {
     const w = newWorld();
-    w.domains = { enabled: true, rewind: params.get("rewind") === "fwd" ? "fwd" : "back", lifeReach: params.get("life") === "sight" ? "sight" : "contact", speed: params.get("speed") || "1" };
+    w.domains = { enabled: true, reality: params.get("reality") === "suspend" ? "suspend" : "keep", rewind: params.get("rewind") === "fwd" ? "fwd" : "back", lifeReach: params.get("life") === "sight" ? "sight" : "contact", speed: params.get("speed") || "1" };
     if (!data.domains.speeds.some((s) => s.id === w.domains.speed)) w.domains.speed = "1";
     w.rules.spread = spreadFor(data.domains, w.domains);
     const saved = await store.save(w);
@@ -184,17 +184,18 @@ boot(async (data) => {
       const speed = h("select", { id: "dom-speed" }, D.speeds.map((x) => h("option", { value: x.id, selected: world.domains.speed === x.id }, x.label)));
       speed.addEventListener("change", () => { world.domains.speed = speed.value; ensureSpread(); save(); paintTables(); });
       const tables = h("div", { id: "domTables", "aria-live": "polite" });
-      b.append(h("div", { class: "tune" }, sel("rewind", D.rewind, "Time: can it rewind?"), sel("lifeReach", D.lifeReach, "Life: how does it reach?"), h("label", { class: "field" }, h("span", { class: "mono-label" }, "Mastery speed multiplier"), speed, h("span", { class: "small-note" }, "Multiplies the years each domain takes to master. The first step never takes less than one day."))), tables,
+      b.append(h("div", { class: "tune" }, sel("reality", D.realityModes, "Physics"), sel("rewind", D.rewind, "Time: can it rewind?"), sel("lifeReach", D.lifeReach, "Life: how does it reach?"), h("label", { class: "field" }, h("span", { class: "mono-label" }, "Mastery speed multiplier"), speed, h("span", { class: "small-note" }, "Multiplies the years each domain takes to master. The first step never takes less than one day."))), tables,
         h("p", { class: "small-note" }, h("a", { href: url("laws/timelines.html") }, "Timelines at the general rate"), " \u00b7 ", h("a", { href: url("choices/") }, "What a story chooses")));
       function paintTables() {
         const a = analyze(D, world.domains);
-        $("#note-rewind").textContent = D.rewind[world.domains.rewind].note;
-        $("#note-lifeReach").textContent = D.lifeReach[world.domains.lifeReach].note;
+        $("#note-reality", b).textContent = a.reality.note;
+        $("#note-rewind", b).textContent = D.rewind[world.domains.rewind].note;
+        $("#note-lifeReach", b).textContent = D.lifeReach[world.domains.lifeReach].note;
         tables.replaceChildren(
           h("p", {}, h("strong", {}, a.summary)),
           h("div", { class: "tbl" }, h("table", { class: "ref mid" },
             h("thead", {}, h("tr", {}, ["Place", "Domain", "Intermediate", "Advanced", "Expert", "Master"].map((t, i) => h("th", { class: i > 1 ? "n" : null }, t)))),
-            h("tbody", {}, a.rankRows.map((d) => h("tr", {}, h("td", {}, d.rank), h("td", {}, h("strong", {}, d.n)), d.c.map((y) => h("td", { class: "n" }, fmt(y)))))))),
+            h("tbody", {}, a.rankRows.map((d) => h("tr", {}, h("td", {}, d.rank), h("td", {}, h("strong", {}, d.n), d.outside ? " (outside physics)" : ""), d.c.map((y) => h("td", { class: "n" }, fmt(y)))))))),
           ...a.notes.map((t) => h("p", { class: "small-note" }, t)),
           h("p", { class: "small-note" }, "Skill spread is set to ", h("strong", {}, a.spread === "even" ? "Evens out" : "Stratifies"), a.spread === "even" ? " because Reality takes under a year." : " because Reality takes a year or more."));
       }

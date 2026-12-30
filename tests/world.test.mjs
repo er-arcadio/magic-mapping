@@ -14,6 +14,7 @@ function randomWorld(rnd) {
   w.rules = normalizeRules(w.rules);
   for (const b of data.turning.bends) w.turning[b.key] = b.options[Math.floor(rnd() * b.options.length)].value;
   w.domains = {
+    reality: rnd() < 0.5 ? "keep" : "suspend",
     enabled: rnd() > 0.5, rewind: rnd() > 0.5 ? "back" : "fwd", lifeReach: rnd() > 0.5 ? "contact" : "sight",
     speed: data.domains.speeds[Math.floor(rnd() * data.domains.speeds.length)].id,
   };
@@ -113,4 +114,12 @@ test("report and markdown for the sample world and an empty world", () => {
   const empty = buildReport(newWorld(), data);
   assert.equal(empty.undecided.length, 12);
   assert.ok(reportToMarkdown(empty).includes("undecided"));
+});
+
+test("share codes and worlds from before the reality setting still open, as suspended", () => {
+  const w = newWorld();
+  const old = encodeShare(w, data).slice(0, -1);
+  assert.equal(decodeShare(old, data).domains.reality, "suspend");
+  assert.throws(() => decodeShare(old + "7", data));
+  assert.equal(validateWorld({ version: 1, rules: {}, domains: { enabled: true } }, data).domains.reality, "suspend");
 });

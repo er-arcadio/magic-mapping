@@ -18,7 +18,7 @@ export function newWorld(now = new Date().toISOString()) {
   return {
     version: CURRENT_VERSION, id: uuid(), name: "", author: "", premise: "",
     rules: {}, turning: defaultTurning(),
-    domains: { enabled: false, rewind: "back", lifeReach: "contact", speed: "1" },
+    domains: { enabled: false, reality: "keep", rewind: "back", lifeReach: "contact", speed: "1" },
     tools: "", institutions: "", openQuestions: [], notes: "",
     createdAt: now, updatedAt: now,
   };
@@ -63,7 +63,9 @@ export function validateWorld(input, data) {
   if (d.rewind !== undefined && !(d.rewind in data.domains.rewind)) throw new Error(`Unknown rewind setting "${d.rewind}".`);
   if (d.lifeReach !== undefined && !(d.lifeReach in data.domains.lifeReach)) throw new Error(`Unknown life reach setting "${d.lifeReach}".`);
   if (d.speed !== undefined && !data.domains.speeds.some((s) => s.id === d.speed)) throw new Error(`Unknown speed setting "${d.speed}".`);
-  w.domains = { enabled: !!d.enabled, rewind: d.rewind || "back", lifeReach: d.lifeReach || "contact", speed: d.speed || "1" };
+  if (d.reality !== undefined && !(d.reality in data.domains.realityModes)) throw new Error(`Unknown reality setting "${d.reality}".`);
+  // Worlds saved before this setting existed used the suspended numbers
+  w.domains = { enabled: !!d.enabled, reality: d.reality || "suspend", rewind: d.rewind || "back", lifeReach: d.lifeReach || "contact", speed: d.speed || "1" };
   if (doc.openQuestions !== undefined && !Array.isArray(doc.openQuestions)) throw new Error('"openQuestions" must be a list.');
   w.openQuestions = (doc.openQuestions || []).map((q) => str(q, "openQuestions")).filter((q) => q.trim()).slice(0, 200);
   for (const k of ["createdAt", "updatedAt"]) if (typeof doc[k] === "string" && !isNaN(Date.parse(doc[k]))) w[k] = doc[k];
@@ -109,7 +111,7 @@ export function sampleWorld(data, now = new Date().toISOString()) {
   w.author = "Sample";
   w.premise = "Magic is caught like an infection. Nobody is born with it. Once caught, the mark appears and an unlimited source lives in the carrier for life.";
   w.rules = { ...data.domains.preset };
-  w.domains = { enabled: true, rewind: "back", lifeReach: "contact", speed: "0.11" };
+  w.domains = { enabled: true, reality: "suspend", rewind: "back", lifeReach: "contact", speed: "0.11" };
   w.rules.spread = spreadFor(data.domains, w.domains);
   w.rules = normalizeRules(w.rules);
   w.tools = "Wands: required for every Beginner and Intermediate, enchanted by 3 to 6 people.\nPotions and enchanted food: temporary, ingredients plus instructions from a book.\nEnchanted items: indefinite, made by 3 to 6 people from a book. Three is weak, six is strong and lasting.\nReality and Time can be held in items only as one very specific fixed application.";

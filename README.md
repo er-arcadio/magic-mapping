@@ -10,7 +10,7 @@ A static website that teaches a way of thinking about magic: restrictions create
 - **Narratives:** 22 stories placed on the same rules, a compare view, famous characters matched to the seven domains, and "Where does your idea sit?"
 - **Explore:** the interactive explorer, with the "Has this been done?" panel.
 - **Build:** a seven-step survey, saved in the browser, with import and export, a share link, and a printable sheet (Print, Save as PDF, Download Markdown).
-- **Laws:** the seven domains and what holds in any story: their order, limits, power ladders, years to master, and teaching.
+- **Laws:** the seven domains and what holds in any story: their order, limits, power ladders, years to master, and teaching. A switch keeps or suspends known physics and changes the years, levels and limits to match.
 - **Choices:** what each story decides: versions of Life and Time, learning speed, adjustable variables, tendencies, tools, and an example school.
 
 No framework, no build step, no analytics, no outside requests.
