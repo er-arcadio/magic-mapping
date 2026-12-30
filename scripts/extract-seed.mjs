@@ -88,16 +88,7 @@ json("data/narratives.json", {
   stories: works.WORKS.map((w) => ({ id: slug(w.n), title: w.n, medium: media[w.n] || "", outcome: w.o, rules: w.r, notes: "" })),
 });
 
-json("data/domains.json", {
-  domains: dom.DOMS.map((d) => ({ name: d.n, score: d.s, color: d.col, hex: d.hex, governs: d.gov })),
-  shares: dom.SHARES, base: dom.BASE, startAge: dom.START, lifespan: dom.LIFESPAN, graduationYears: dom.GRAD,
-  openDomains: dom.OPEN, selectedDomains: dom.SELECTED,
-  rewind: dom.REWIND, lifeReach: dom.LIFE,
-  speeds: dom.SPEEDS.map(([id, label, multiplier]) => ({ id, label, multiplier })),
-  defaults: dom.DEFAULTS,
-  levels: ["Beginner", "Intermediate", "Advanced", "Expert", "Master"],
-  preset: core.SEVEN,
-});
+// data/domains.json and the laws-* and choices-* fragments are maintained apart from the prototype: see docs/DECISIONS.md.
 
 /* ---------- prose into content/ ---------- */
 const clean = (s) => s
@@ -122,21 +113,5 @@ frag("turning", withoutIntro(body("turning")));
   frag("stages-faults", find(/Fault lines in stability/));
 }
 frag("responses", withoutIntro(body("responses")));
-
-/* domains: split on h3 headings so each piece can be placed */
-const dsec = body("domains");
-const parts = dsec.split(/(?=<h3 class="sub")/);
-const domIntro = withoutIntro(parts[0]);
-const pick = (re) => { const p = parts.find((x) => re.test(x)); if (!p) throw new Error("domains part missing " + re); return p.trim(); };
-frag("domains-tune", pick(/id="tune"/));
-frag("domains-why", pick(/<h3[^>]*>Why this order/));
-frag("domains-subpowers", pick(/<h3[^>]*>Sub-powers by domain/));
-frag("domains-mastery", pick(/<h3[^>]*>Mastery</));
-frag("domains-tools", pick(/id="tools"/));
-frag("domains-school", pick(/<h3[^>]*>How a school could be structured/));
-frag("domains-boundary", pick(/<h3[^>]*>Boundary cases and open questions/));
-frag("domains-intro", `<p class="section-intro">${intro("domains")}</p>`);
-frag("domains-applied", withoutIntro(body("applied")).replace(/<div class="preset-row"><button class="solid-btn" id="presetBtn">[\s\S]*?<\/div>/, "<!--preset-->"));
-frag("domains-applied-intro", `<p class="section-intro">${intro("applied")}</p>`);
 
 console.log("extracted: rules", core.AXES.length, "responses", Object.keys(core.RESP).length, "arrivals", core.ONSET_ORDER.length, "stories", works.WORKS.length);

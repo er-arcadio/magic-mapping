@@ -49,3 +49,13 @@ export function placementTable(data, story, mine) {
     h("thead", {}, h("tr", {}, h("th", {}, "Rule"), h("th", {}, story.title), mine ? h("th", {}, "Your world") : null)),
     h("tbody", {}, body)));
 }
+
+/** Characters with their domains and rough levels. */
+export function characterTable(list) {
+  return h("div", { class: "tbl", tabindex: "0" }, h("table", { class: "ref mid" },
+    h("thead", {}, h("tr", {}, ["Character", "Domains and rough level", "Why"].map((t) => h("th", {}, t)))),
+    h("tbody", {}, list.map((c) => h("tr", {},
+      h("td", {}, h("strong", {}, c.name), h("div", { class: "small-note" }, c.storyId ? h("a", { href: url("narratives/story.html?id=" + c.storyId) }, c.from) : c.from)),
+      h("td", {}, c.domains.map((d) => h("div", {}, h("a", { href: url(`laws/${d.domain.toLowerCase()}.html`) }, d.domain), `, about ${d.level}`))),
+      h("td", {}, c.why))))));
+}

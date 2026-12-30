@@ -100,7 +100,6 @@ export const SAMPLE_QUESTIONS = [
   "What do 4 or 5 enchanters produce, and do weak three-person enchantments fade?",
   "A wand's exact length and narrowness, and whether a wand can be disenchanted.",
   "Who owns and copies the enchanting books?",
-  "Should Life's rank be revisited? The owner said to leave it as it is.",
 ];
 
 export function sampleWorld(data, now = new Date().toISOString()) {
@@ -110,7 +109,7 @@ export function sampleWorld(data, now = new Date().toISOString()) {
   w.author = "Sample";
   w.premise = "Magic is caught like an infection. Nobody is born with it. Once caught, the mark appears and an unlimited source lives in the carrier for life.";
   w.rules = { ...data.domains.preset };
-  w.domains = { enabled: true, rewind: "back", lifeReach: "contact", speed: "1" };
+  w.domains = { enabled: true, rewind: "back", lifeReach: "contact", speed: "0.11" };
   w.rules.spread = spreadFor(data.domains, w.domains);
   w.rules = normalizeRules(w.rules);
   w.tools = "Wands: required for every Beginner and Intermediate, enchanted by 3 to 6 people.\nPotions and enchanted food: temporary, ingredients plus instructions from a book.\nEnchanted items: indefinite, made by 3 to 6 people from a book. Three is weak, six is strong and lasting.\nReality and Time can be held in items only as one very specific fixed application.";

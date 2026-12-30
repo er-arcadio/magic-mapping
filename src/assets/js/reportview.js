@@ -71,15 +71,13 @@ export function renderReport(r) {
   let n = 6;
   if (r.domains) {
     const d = r.domains;
-    out.append(section(n++, "Domain system: the Seven Domains",
-      h("p", { class: "small-note" }, "One application of the framework, not part of it."),
+    out.append(section(n++, "Domains: this world\u2019s choices",
+      h("p", { class: "small-note" }, "The seven domains and their order are general laws. The settings below are this world\u2019s choices."),
       h("p", {}, h("strong", {}, "Settings: "), `${d.rewind.title}; ${d.life.title}; ${d.speed.title}. `, d.summary),
-      table(["Rank", "Domain", { label: "Dominance", n: 1 }, { label: "Years to master", n: 1 }, "Color"],
-        d.rankRows.map((x) => h("tr", {}, h("td", {}, x.rank), h("td", {}, h("strong", {}, x.n)), h("td", { class: "n" }, x.pct + "%"), h("td", { class: "n" }, fmt(x.tot)), h("td", {}, x.col)))),
+      table(["Place", "Domain", { label: "Intermediate", n: 1 }, { label: "Advanced", n: 1 }, { label: "Expert", n: 1 }, { label: "Master", n: 1 }],
+        d.rankRows.map((x) => h("tr", {}, h("td", {}, x.rank), h("td", {}, h("strong", {}, x.n)), x.c.map((y) => h("td", { class: "n" }, fmt(y)))))),
       ...d.notes.map((t) => h("p", { class: "small-note" }, t)),
-      h("p", {}, d.yearsAges),
-      h("h3", {}, "School"),
-      h("p", {}, d.schoolRestricted), h("p", {}, d.gradWand)));
+      h("p", {}, d.lifetime)));
   }
 
   /* 8 free text */

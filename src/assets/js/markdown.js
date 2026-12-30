@@ -50,11 +50,11 @@ export function reportToMarkdown(r) {
 
   if (r.domains) {
     const d = r.domains;
-    add("## Domain system: the Seven Domains (one application of the framework)", "");
+    add("## Domains: this world\u2019s choices", "", "_The seven domains and their order are general laws. The settings are this world\u2019s choices._", "");
     add(`Settings: ${d.rewind.title}; ${d.life.title}; ${d.speed.title}.`, "", d.summary, "");
-    add("| Rank | Domain | Dominance | Years to master |", "| --- | --- | --- | --- |");
-    for (const x of d.rankRows) add(`| ${x.rank} | ${x.n} | ${x.pct}% | ${fmt(x.tot)} |`);
-    add("", d.yearsAges, "", d.schoolRestricted, "");
+    add("| Place | Domain | Intermediate | Advanced | Expert | Master |", "| --- | --- | --- | --- | --- | --- |");
+    for (const x of d.rankRows) add(`| ${x.rank} | ${x.n} | ${x.c.map(fmt).join(" | ")} |`);
+    add("", d.lifetime, "");
   }
 
   for (const [title, text] of [["Tools", r.tools], ["Institutions", r.institutions]]) if (text) add(`## ${title}`, "", text, "");

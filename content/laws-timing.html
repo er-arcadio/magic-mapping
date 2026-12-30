@@ -1,0 +1,193 @@
+<h3 class="sub">Speeds and timing</h3>
+<ul class="doc-list">
+<li><strong>Sensing.</strong> Every caster senses their whole domain almost instantly. Acting on a part of it needs focus, set out below.</li>
+<li><strong>No separate effect speed.</strong> Effects follow the physics of what they act on.</li>
+<li><strong>Grabbing is quick, driving follows physics.</strong> A Master can grab an object instantly. Driving it afterwards follows the laws of physics of that object or target. Lower levels take focus time to grab. A more skilled caster knows those physics better and can find a clever, more effortless way to work with them.</li>
+<li><strong>Distance adds no delay of its own</strong> to Matter, Energy, Mind and Life. What takes time is focus, the target's own physics, and any distance the driven object itself has to travel.</li>
+</ul>
+<p><strong>Time to land = T_act + focus + grab + physics</strong></p>
+<ul class="doc-list">
+<li>T_act: the caster's own effect time, default 1 second.</li>
+<li>Focus: how long it takes to lock onto the target, set out below.</li>
+<li>Grab: only for Time and Space when they take an area, set out below.</li>
+<li>Physics: the target's response time t_r plus how long a driven object takes to travel. t_r is t_base for its type × (1 + 9 × ρ), where ρ is the target's mass divided by the heaviest mass the caster can handle at their tier (Matter's ladder, as with cargo). A target at the caster's limit responds 10 times slower than a light one.</li>
+</ul>
+<div class="tbl" tabindex="0"><table class="ref "><thead><tr><th>Target</th><th>Default t_base</th></tr></thead><tbody>
+<tr><td>Energy</td><td>0.01 s</td></tr>
+<tr><td>Space (a place)</td><td>0 s (see the rates below)</td></tr>
+<tr><td>Time (a region)</td><td>0 s (see the rates below)</td></tr>
+<tr><td>Mind</td><td>0.1 s</td></tr>
+<tr><td>Matter</td><td>0.1 s</td></tr>
+<tr><td>Life (a body)</td><td>Life force is instant. Growth spreads at the growth speed (see Life's speed)</td></tr>
+<tr><td>Reality (a place for a rule)</td><td>0 s (see the rates below)</td></tr>
+</tbody></table></div>
+<p>The test in <a href="../laws/chain.html">The chain</a> is at close range with a human-sized target, so ρ is near 0 and nothing but T_act and the reaction window matters. The result there doesn't change.</p>
+<h3 class="sub">Reaction, instinct and focus</h3>
+<p>Two uses of the word focus: <strong>hold time</strong> is how long a caster can keep focus (2 s at Beginner up to a week at Master, in <a href="../choices/variables.html">Variables</a>), and <strong>focus time</strong> is how long it takes to lock onto a target. This section is about the second.</p>
+<p>These are three different things, and each has its own time.</p>
+<ul class="doc-list">
+<li><strong>Reaction</strong> is an impulse in response to something, once willpower comes into play. A fly lands on your face and you take a moment to swat it. This is the reaction time below (0.25 s at Beginner down to 0.05 s at Master).</li>
+<li><strong>Instinct</strong> is faster than reaction and automatic, with no decision. The eye closes or flutters when the fly lands on it. This is the reflexes (Mantles) in <a href="../choices/tendencies.html">Tendencies</a>.</li>
+<li><strong>Focus</strong> is deliberately locking attention onto something. You hear the fly and decide to look at it, and your eyes take time to lock on. If the target is moving and small, focus takes long.</li>
+</ul>
+<p><strong>Every domain senses its whole domain at once, and focuses to act.</strong></p>
+<ul class="doc-list">
+<li>A caster senses their domain everywhere almost instantly: all matter, all energy, all minds, all life, all of reality, all of space, all of time. They can hold it in mind as a whole.</li>
+<li>To act on one part, they must focus on that part. Focusing on one part means not focusing on the others, as a person can't attend to several sensations in the body at once. A Time caster focuses on one branch of time, a Mind caster on one or a few minds, a Matter caster on one or a few pieces of matter.</li>
+<li>A caster can instead think about the domain holistically, as one system, instead of focusing on parts.</li>
+<li>Skill makes this easier. A Master is better at seeing many things as one system and understanding how the parts work together, so they can take in more at once.</li>
+</ul>
+<p><strong>What makes focus hard is density, not distance.</strong> The analogy is keeping track of a ball under a cup.</p>
+<ul class="doc-list">
+<li>With two cups and one ball it is easy. The more empty cups there are, the harder it is to keep track of the one with the ball. That is <strong>static</strong>, and finding clarity in static is a skill that grows with level.</li>
+<li>The more balls there are, the harder it is. That is the number of targets.</li>
+<li>If each ball is a different colour and the colours must be remembered, it is harder still. That is the variety of kinds.</li>
+<li>So finding one mind in a faraway galaxy is a little trickier than finding one across the room, because there is more static to sift through. It is far easier than sensing or controlling a whole stadium of people while looking for that mind at the same time.</li>
+</ul>
+<p><strong>Focus load.</strong> A rough formula for the analogy, kept as variables:</p>
+<p>M = (N × V × S) ^ (1 − g), where g = 0.225c</p>
+<ul class="doc-list">
+<li>N is the number of targets held at once, V is the number of kinds to tell apart, and S is the static: the number of competing similar things in the region the caster has to sift. Distance matters only through S. A long stretch of empty space adds almost nothing and a crowded one adds a lot.</li>
+<li>g is how well the caster sees many things as one system. It runs from 0 at Beginner to 0.9 at Master.</li>
+<li>Focus time = the time for one still target × the moving-target factor × M.</li>
+<li>Fatigue of an effect is also multiplied by M. Fatigue comes with more load.</li>
+</ul>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th class="n">Beginner</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th></tr></thead><tbody>
+<tr><td>Focus time on one still target</td><td class="n">0.5 s</td><td class="n">0.22 s</td><td class="n">0.10 s</td><td class="n">0.045 s</td><td class="n">0.02 s</td></tr>
+<tr><td>Extra for a moving target</td><td class="n">×4</td><td class="n">×2.8</td><td class="n">×2</td><td class="n">×1.4</td><td class="n">×1</td></tr>
+<tr><td>M for a load of 10</td><td class="n">×10</td><td class="n">×6</td><td class="n">×3.6</td><td class="n">×2.1</td><td class="n">×1.3</td></tr>
+<tr><td>M for a load of 70,000 (a stadium)</td><td class="n">×70,000</td><td class="n">×5,700</td><td class="n">×460</td><td class="n">×38</td><td class="n">×3</td></tr>
+</tbody></table></div>
+<ul class="doc-list">
+<li>One still target follows 0.5 s × 0.04^(c/4). It takes a fraction of a second to think about one's breath or big toe.</li>
+<li>A moving target multiplies by 4^(1 − c/4). Beginner focus on a small moving target is about 2 s, which is "quite long".</li>
+<li>A Master seeing a stadium as one system, or a volley of bullets as one wall, barely slows.</li>
+</ul>
+<p><strong>Free sensing range R(c)</strong> is the range inside which a caster can focus at no extra cost from the surroundings. It grows with level to everywhere by Master: about 10 m at Beginner, 30,000 km, 630 AU (0.01 light years), 30,000 light years, and then the whole universe. The values between follow about ×3 million per level in length (3.1 million between the stated anchors). Beyond R(c), the static in the extra stretch counts in S. It is not charged for the distance itself.</p>
+<p><strong>Attention and spotting an attack elsewhere.</strong> While a caster is busy with a load M, the chance of spotting an attack somewhere else is the knowledge value K for the level divided by M (<a href="../choices/variables.html">Variables</a>), as a default. A Beginner busy with 10 bullets has 10% / 10 = 1%. A Master who sees the bullets as one system has M of about 1 and spots at nearly 98%.</p>
+<p>An illustration, not a law: a Master has stopped a barrage of bullets in front of them and a dagger is thrown from behind. The Master sees the bullets as one wall, or puts up a force field, may already have a second field behind them, or senses everything moving around them within a radius, and so spots the dagger. A Beginner or Intermediate sees each bullet separately, stops them one at a time and misses the dagger.</p>
+<h3 class="sub">Effect rate by domain</h3>
+<p>The rules below apply to Reality, Space and Time. Matter, Energy, Mind and Life are discussed after the table.</p>
+<p><strong>Reality.</strong> Reality is a concept, not a location, so all of it is reachable at once. Space, distance and time are constructs under it.</p>
+<ul class="doc-list">
+<li>The caster senses all of reality instantly and needs only focus time to pick the part to change. That is focus, not reach. It doesn't depend on distance.</li>
+<li>The change is instant once focused.</li>
+<li>Reality defines what is real, and time is part of what it defines. So Reality works outside and around time. A caster can rule that someone doesn't exist, that they can no longer control time, or that everything moves in slow motion. A Master's change can take effect before the request is made.</li>
+</ul>
+<p><strong>Space.</strong> The caster senses all of space at once, and any area instantly as soon as they focus on it.</p>
+<ul class="doc-list">
+<li>Moving the caster's own self anywhere is instant. So is making a pocket or wormhole for the caster's own use.</li>
+<li>Taking control of an area to manipulate it takes the time light needs to cross the area: <strong>size of the area / c</strong>. Only the size counts, not the distance to the caster.</li>
+<li>Moving something else is like making a door for it to go through. The size of the door is set by what goes through it, and the distance between the two ends doesn't matter. A dog needs a door about 3 feet across, a refrigerator a wider one, an 18-wheeler a very large one.</li>
+<li>A door is needed at each end, one where the object is and one where it is going. Making each takes the time light needs to cross the door. The total is <strong>2 × size / c</strong>.</li>
+<li>The trip through is a very small distance whatever the real distance, since the portals shorten it to almost nothing.</li>
+<li>An extension or a pinch spreads through space at light speed, so a change reaching distance x takes x / c.</li>
+</ul>
+<p><strong>Time.</strong> Time is everywhere and sensed instantly.</p>
+<ul class="doc-list">
+<li>Willing something on all of time everywhere is instant, as soon as the thought is conjured.</li>
+<li>A local effect first needs the caster to isolate the time of that area. Isolating takes the time light needs to cross it: <strong>size of the area / c</strong>. Then the caster wills the effect, and it is instant.</li>
+<li>A time caster stopping a whole city takes the city's length / c, probably under a second. Isolating something dagger-sized takes about a nanosecond.</li>
+<li>Time acts on what is inside the area it isolates, so what gets held depends on the area. Isolating only a dagger stops its own changes (it won't rust) but doesn't stop it flying, because its motion is carried by the air and space around it. To hold it still, the caster must isolate the dagger and a margin of about a foot or two around it. That makes the area about 1.2–1.5 m across for a dagger, and isolating it takes about 4–5 ns.</li>
+<li>Rewinding and fast-forwarding also need an awareness of what is being moved, set out under rewind awareness below.</li>
+</ul>
+<div class="tbl" tabindex="0"><table class="ref mid"><thead><tr><th>Domain and effect</th><th>Focus</th><th>Sense</th><th>Grab or isolate</th><th>Spread or build</th></tr></thead><tbody>
+<tr><td>Reality, any change</td><td>Focus time</td><td>None (instant)</td><td>None</td><td>None</td></tr>
+<tr><td>Space, move own self, pocket or own wormhole</td><td>Focus time</td><td>None</td><td>None</td><td>None</td></tr>
+<tr><td>Space, control an area</td><td>Focus time</td><td>None</td><td>Size of the area / c</td><td>None</td></tr>
+<tr><td>Space, move something else</td><td>Focus time on both ends</td><td>None</td><td>None</td><td>2 × size of the object / c</td></tr>
+<tr><td>Space, extend or pinch away from the caster</td><td>Focus time</td><td>None</td><td>None</td><td>Spreads at light speed (x / c)</td></tr>
+<tr><td>Time, all of time everywhere</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+<tr><td>Time, a local area</td><td>Focus on one branch</td><td>None</td><td>Size of the area / c</td><td>None</td></tr>
+<tr><td>Time, rewind or fast-forward</td><td>Focus on one branch</td><td>None</td><td>Size of the area / c if local</td><td>The awareness time below</td></tr>
+</tbody></table></div>
+<p>Examples:</p>
+<ul class="doc-list">
+<li>Reality, change a planet from a still target: 1 s + focus. That is 1.5 s at Beginner and 1.02 s at Master. No light delay.</li>
+<li>Space, move a human (2 feet, about 0.6 m) to Mars: 2 × 0.6 m / c is about 4 ns. Move a dog: 6 ns. A refrigerator: 12 ns. An 18-wheeler about 22 m long: about 150 ns. A city 10 km across: 67 µs. A planet: 85 ms. A sun: 9 s. The distance moved doesn't matter, so the trip to Mars costs the same as moving across the room.</li>
+<li>Time, isolate a dagger alone (0.3 m): 1 ns, which stops its rusting but not its flight. Isolate the dagger and a foot or two of air around it (about 1.5 m across): 5 ns, which holds it. A city 10 km across: 33 µs. A planet (12,742 km): 43 ms. All of time everywhere: nothing.</li>
+</ul>
+<p>A battle example: a Matter caster sees a dagger on the floor and feels it instantly. After a human-timed decision they throw it with telekinesis, and it flies as quickly as it can through air, given air pressure. Meanwhile the Time caster, who senses time everywhere, decides to stop all time. As soon as it is ruled, it is done instantly. If the Time caster wanted only a city, they would isolate it first.</p>
+<p><strong>Rewind and fast-forward awareness</strong> is a variable with the default 5 s at Beginner, 1.6 s, 0.5 s, 0.16 s, and a reflex of 0.05 s at Master (5 s × 0.01^(c/4)). A story can set it by scenario.</p>
+<h3 class="sub">Matter, Energy, Mind and Life</h3>
+<p>These four follow the laws of physics, so their manipulation takes physical time.</p>
+<ul class="doc-list">
+<li>A Master can grab an object instantly, but driving it follows the physics of the object. Throwing something takes time for a Matter caster. A Master can cleverly arrange the matter around a thrown object so it looks easy, but it still follows physics.</li>
+<li>A Mind caster can change a mind only as fast as neurons fire.</li>
+<li>A Life caster can grow a branch only as fast as cells can move.</li>
+<li>Energy follows physics in the same way.</li>
+<li>Otherwise there is no delay.</li>
+</ul>
+<p>So for these four, time to land = T_act + focus + the physics of the target and any travel of the driven object. A dagger flies as fast as the force driving it and the air allow.</p>
+<h3 class="sub">Life's speed</h3>
+<p><strong>Life creates from nothing.</strong> Life is the only physical domain that creates from thin air. Matter and Energy only rearrange what exists. Life makes life directly by magic, not by cells dividing, which would be far too slow. (Reality's creation is a different thing. It rewrites what is real.)</p>
+<p><strong>Two speeds.</strong></p>
+<ul class="doc-list">
+<li><strong>Life force</strong> (adding it, removing it) is instant once the caster has the target, by touch in the default version or by will in the sense version.</li>
+<li><strong>Growth and creation</strong> spread at a speed. The bounds: slower than the speed of sound and of light, and faster than a human can run. This is a wide range and a starting point.</li>
+</ul>
+<p><strong>Natural speeds, for reference only.</strong> Real growth is far below the range: the fastest bamboo grows about a metre a day (about 0.00001 m/s), an epidemic spreads through a population over days to weeks, and an octopus arm regrows over weeks to months. A human sprint tops out at about 12 m/s. The speed of sound is 343 m/s.</p>
+<p><strong>Growth speed.</strong> The speed is set by a worked case: a 30 m tree takes 1.25 seconds at Master and 8 seconds at Beginner, if the Beginner can hold focus that long. That gives 24 m/s at Master and about 3.75 m/s at Beginner. The levels between follow about × 1.59 per level. Where these differ from the first bounds above (a Beginner's 3.75 m/s is below a sprint), the tree numbers win.</p>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Expert</th><th>Master</th></tr></thead><tbody>
+<tr><td>Growth speed</td><td>3.75 m/s</td><td>6.0 m/s</td><td>9.5 m/s</td><td>15 m/s</td><td>24 m/s</td></tr>
+<tr><td>Grow a 3 m branch</td><td>0.8 s</td><td>0.5 s</td><td>0.3 s</td><td>0.2 s</td><td>0.12 s</td></tr>
+<tr><td>Grow a 30 m tree</td><td>8 s</td><td>5 s</td><td>3.2 s</td><td>2 s</td><td>1.25 s</td></tr>
+<tr><td>Cover 1 km with a forest</td><td>4.4 min</td><td>2.8 min</td><td>1.8 min</td><td>1.1 min</td><td>42 s</td></tr>
+<tr><td>Cover 100 km</td><td>7.4 hours</td><td>4.7 hours</td><td>2.9 hours</td><td>1.8 hours</td><td>1.2 hours</td></tr>
+</tbody></table></div>
+<p>A Beginner's hold time is only 2 seconds, so an 8-second growth runs past it. By the slip rule (<a href="../choices/variables.html">Variables</a>) the chance of landing is multiplied by 2 / 8, about 25%. An Intermediate holds for 47 seconds and finishes without trouble.</p>
+<p>Creation starts where the caster touches (default) or sees (the sense version, which creates only through line of sight), then spreads at this speed. Big things take seconds to minutes, and small things are near instant. Covering a country is a matter of hours.</p>
+<h3 class="sub">Worked example: shape-shifting</h3>
+<p>Changing a body's shape is Life's (<a href="../laws/">The seven domains</a>). The caster's own body counts as touched. Time to shape-shift = focus time + the size of the body or the new form divided by the growth speed. The change spreads across the body as one front, so the parts change together.</p>
+<p>Assumptions, all variables:</p>
+<ul class="doc-list">
+<li>The body is one still target made of about 20 parts and kinds (skeleton, muscle, skin, organs, nerves and so on). So the load is N × V × S = 20 and M = 20^(1 − 0.225c).</li>
+<li>Total time = focus time (the 0.5 s Beginner base × M) + size / growth speed. The tree numbers above are taken as total times, so the default effect time of 1 second is not added.</li>
+<li>A skilled Life caster learns to see the body as a smaller, familiar system, so a body's real load falls well below 20 and fatigue is much less than the baseline here. The nuance isn't detailed. The numbers below are therefore on the high side for skilled casters.</li>
+</ul>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th class="n">Expert</th><th class="n">Master</th></tr></thead><tbody>
+<tr><td>Load M for a whole body</td><td>×20</td><td>×10</td><td>×5.2</td><td class="n">×2.7</td><td class="n">×1.4</td></tr>
+<tr><td>Focus time</td><td>10 s</td><td>2.3 s</td><td>0.52 s</td><td class="n">0.12 s</td><td class="n">0.03 s</td></tr>
+<tr><td>Effort cost (budget is 100)</td><td>400</td><td>102</td><td>26</td><td class="n">6.6</td><td class="n">1.7</td></tr>
+<tr><td>Become another human-sized form (1.8 m)</td><td>10.5 s</td><td>2.6 s</td><td>0.71 s</td><td class="n">0.24 s</td><td class="n">0.10 s</td></tr>
+<tr><td>Become a bear-sized form (3 m)</td><td>10.8 s</td><td>2.8 s</td><td>0.84 s</td><td class="n">0.32 s</td><td class="n">0.15 s</td></tr>
+<tr><td>Become a giant (30 m)</td><td>18 s</td><td>7.3 s</td><td>3.7 s</td><td class="n">2.1 s</td><td class="n">1.3 s</td></tr>
+<tr><td>Time to recover the effort</td><td>13 hours</td><td>52 min</td><td>3.4 min</td><td class="n">13 s</td><td class="n">0.9 s</td></tr>
+</tbody></table></div>
+<p>What follows:</p>
+<ul class="doc-list">
+<li>A Beginner can't shape-shift at all. The effort is 400 units against a budget of 100, and the focus alone is 10 seconds against a 2-second hold.</li>
+<li>An Intermediate is right at the edge: 102 units of a 100-unit budget and about 2.6 seconds, so only a simple change is possible.</li>
+<li>An Advanced caster can shape-shift in under a second (about 0.7 s), and recovers in a few minutes.</li>
+<li>An Expert does it in about a quarter of a second, and a Master in about a tenth of a second, almost as a reflex.</li>
+<li>Becoming a much larger form adds the growth time. A 30 m giant takes about 1.3 s at Master and about 3.7 s at Advanced.</li>
+<li>Becoming smaller removes life. The default is that it takes the same time as growing, which is flagged in <a href="../choices/open-questions.html">Open questions</a>.</li>
+</ul>
+<h3 class="sub">Fatigue</h3>
+<p>Fatigue is human fatigue in a caster with inhuman abilities. It comes from inefficiency, and the inefficiency falls with time and skill acquisition. So fatigue does not scale with how powerful the effect is. It scales with how inefficient the caster still is, and with the focus load M.</p>
+<ul class="doc-list">
+<li>The caster's body stays human, so the capacity is a fixed human budget: 100 effort units.</li>
+<li>Cost of an effect = 20 units × 0.5^c × M. That is 20 at Beginner, 10, 5, 2.5 and 1.25 at Master, when the load is 1.</li>
+<li>Effects before exhaustion at load 1: 5, 10, 20, 40 and 80.</li>
+<li>Recovery: a Beginner takes 2 minutes to recover 1 unit and a Master takes 0.5 seconds. The levels between follow 120 s × 0.254^c, about 3.9 times faster per level: 120 s, 30 s, 7.8 s, 2.0 s and 0.5 s per unit.</li>
+<li>Recovery runs whenever the caster isn't using their ability. A caster doesn't need to empty their budget before recharging, and may recharge a little between uses depending on the circumstance.</li>
+<li>Refractory period: the time to recover the cost of the effect just made, which is the cost times the time per unit. That is 40 minutes at Beginner, 5 minutes at Intermediate, 39 seconds at Advanced, 5 seconds at Expert and 0.6 seconds at Master. Emptied from 100 units it takes 3.3 hours at Beginner and 50 seconds at Master.</li>
+<li>A load that costs more than the whole budget can't be done. A Beginner with a load of 10 would need 200 units, so they can't hold it. A Master with a stadium of 70,000 (M about 3) pays about 4 units.</li>
+</ul>
+<p>The end points and the direction (fatigue as inefficiency that falls with skill) are fixed. The middle values are variables.</p>
+<h3 class="sub">Sensing time travel</h3>
+<p>Someone travelling through time is effectively a four-dimensional creature. A Time caster can sense that travel, and what they catch might then alter the branches of time.</p>
+<ul class="doc-list">
+<li>A Beginner misses most of it. What they catch is slow and sloppy and only while focusing.</li>
+<li>Time is everywhere, so the reaction to what is sensed is uniform. It doesn't depend on distance. It uses the reaction time below, 0.25 s at Beginner down to 0.05 s at Master.</li>
+</ul>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th class="n">Beginner</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th></tr></thead><tbody>
+<tr><td>Caught while focusing</td><td class="n">10%</td><td class="n">25%</td><td class="n">60%</td><td class="n">85%</td><td class="n">99%</td></tr>
+<tr><td>Caught by instinct</td><td class="n">1%</td><td class="n">10%</td><td class="n">40%</td><td class="n">70%</td><td class="n">90%</td></tr>
+</tbody></table></div>
+<p>A traveller who knows a Master is near has to expect to be noticed. A Beginner Time caster can be passed by a traveller without noticing. How a caught traveller changes the branches of time depends on how the story treats branches.</p>
+<h3 class="sub">Reaction time</h3>
+<p>A caster's reaction time starts at the time a human takes to react to a bug, and ends at human reflex speed at Master. The default shrinks smoothly: L(c) = 0.25 s × 0.2^(c / 4).</p>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th class="n">Beginner</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th></tr></thead><tbody>
+<tr><td>Reaction time L</td><td class="n">0.25 s</td><td class="n">0.17 s</td><td class="n">0.11 s</td><td class="n">0.075 s</td><td class="n">0.05 s</td></tr>
+</tbody></table></div>

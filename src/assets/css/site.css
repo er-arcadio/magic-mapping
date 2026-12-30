@@ -500,3 +500,10 @@ table.works-table { min-width: 1300px; }
   .sheet-foot { border-top: 1px solid #000; }
 }
 /* On-screen preview of the sheet layout is just the screen view; print rules apply on print only. */
+
+/* ---------- choices ---------- */
+.tune input { width: 100%; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.tune:has(> :nth-child(4)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.creator-note { border: 1px dashed var(--pine); background: var(--pine-soft); border-radius: 10px; padding: 12px 16px; margin: 16px 0; max-width: 860px; }
+.creator-note .mono-label { color: var(--pine); }
+.creator-note p { margin: 4px 0 0; }

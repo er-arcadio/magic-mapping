@@ -26,3 +26,31 @@ A running log of choices this file's setup brief left open, or where the build d
 | **System fonts only.** Georgia-style serif headings, a monospace for labels, the platform sans for text. | No external requests at runtime. Keeps the seed's feel without self-hosting font files. |
 | **No licence file yet.** | The brief says default to none until the owner chooses. |
 | **The brief's open design questions** (section 13) are pre-filled as open questions in the sample world and are not decided. | As briefed. |
+
+## 2026-12-30
+
+The general laws document ("Power balance across the domains", `seed/laws.md`) is now the source of truth for the domains. It overrides the prototype, `SETUP.md` and earlier entries here where they conflict.
+
+| Decision | Reason |
+| --- | --- |
+| **The Domains page is replaced by two tabs, Laws and Choices.** `domains/` redirects to `laws/`. | The owner asked for a clear split between what is objective and what is a choice. |
+| **What goes where follows the document's own labels.** Definitions, chain, timelines, levels, knock-on effects and teaching are Laws. The school speed, tendencies, storyteller variables and open questions are Choices, and so are tools, wardens, colors and the choice of Life and Time version. | The document says which parts are laws and which are settings. |
+| **Wands are removed from every Laws table.** | The document leaves this open and defaults to "general tendency"; the owner's instruction puts choices in their own tab. |
+| **Dominance scores out of 30 and the 60-year base are gone.** Each domain has its own years to Master. Mind is stored as 99.93 so that its rounded years match the published 55.0 and 99.9. | Superseded by the document. |
+| **The ×0.11 speed is added at the end of the speed list.** The example world now uses it. | Share codes store the position in the list, so reordering would break old codes. |
+| **Saved worlds and share links still open, but show the new years.** | The settings keep their names; only the numbers behind them changed. |
+| **Figures that disagreed inside the document were corrected to its formulas or its later rule:** Reality's reach after 73.3 years (15 m to about 440 m) and its place at the Life-Master moment (Intermediate 50% to 28%, reach 170 m); Time's span after 73.3 years (11 seconds to about 5 hours); the effect of moving Matter's anchor (20% to about 9%); Life's shapeshifting (animal traits at Advanced, any creature at Expert); and "at every level" to "from Advanced up" for the chain. | The edits are listed at the top of `scripts/extract-laws.mjs`, and a changed source makes them fail loudly. |
+| **Notes about sources and earlier drafts are left out of the published pages.** | They are working notes, not laws. |
+
+### Owner's answers, same day
+
+| Decision | Reason |
+| --- | --- |
+| **The chain is ordered by what each domain can do at Master.** This replaces "from Advanced up". | Owner's answer. Lower levels may line up differently. |
+| **Timing, focus and fatigue moved from Choices to Laws,** with a creator's note that they can be changed but shouldn't be. | Owner leans toward law where a value rests on physics. |
+| **Creator's notes** mark advice inside a page. They are never law. | Owner's request. |
+| **Revival restores life and brain health, not lost memories.** The table states findings; its last column is an estimate. | Owner's answer, plus published studies linked on the Life page. |
+| **Mind can copy another caster's power in theory.** Reading times are 2.5 petabytes divided by the bandwidth ladder. Mind's place in the chain is unchanged. | Owner's answer. Its place is still being discussed. |
+| **An Expert in Reality can try to overwrite a Master, who usually holds.** | Owner's answer. |
+| **Characters live under Narratives,** in `data/characters.json`. Levels are guesses. | Owner's answer: not in a law tab. |
+| **Mind stays third, and its page says why copying could move it up.** At tier 4 the reading may take 0.2 seconds, but learning still runs at the speed of the brain. | Owner's answer, with the condition that no tier breaks physics in a new way. |

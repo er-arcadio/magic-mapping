@@ -1,0 +1,53 @@
+<h3 class="sub">Other variables and defaults</h3>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Variable</th><th>Default</th><th>How it grows with skill</th></tr></thead><tbody>
+<tr><td>Effect time, T_act</td><td>1 second for every domain</td><td>Does not grow. It is the test variable.</td></tr>
+<tr><td>Hold time, H(c) (how long focus can be kept)</td><td>2 s at Beginner, up to 1 week at Master</td><td>× 23.4 per level: 2 s, 47 s, 18 min, 7.2 hours, 7 days.</td></tr>
+<tr><td>Meditation</td><td>None</td><td>A long meditation lifts hold time above the level's cap: about a month (× 4.3 at Master) or a year (× 52 at Master). A variable, not a law.</td></tr>
+<tr><td>Sensing range at no extra cost, R(c)</td><td>10 m at Beginner (an area of about 100 m², 10 m on a side), everywhere at Master</td><td>About × 3 million per level in length (3.1 million between the stated anchors): 10 m, 30,000 km, 630 AU, 30,000 light years, the whole universe. Beyond it the static counts in the focus load M. See the focus section.</td></tr>
+<tr><td>Fatigue per effect</td><td>20 of 100 human effort units at Beginner (default)</td><td>Halves with each level, and is multiplied by the load M.</td></tr>
+<tr><td>Recovery rate</td><td>2 minutes per effort unit at Beginner, 0.5 seconds at Master</td><td>About 3.9 times faster per level.</td></tr>
+<tr><td>Knowledge, chance an attack is spotted in time</td><td>In the caster's own domain: 10% at Beginner, 98% at Master. Out of domain: 5% at Beginner, 84% at Master.</td><td>In domain: 1 − 0.9 × 0.386^c. Out of domain: 1 − 0.95 × 0.641^c.</td></tr>
+<tr><td>Focus tool (wand)</td><td>Worth one extra level at Beginner, fading to nothing by Advanced</td><td>A world setting, not a law (<a href="../choices/open-questions.html">Open questions</a>).</td></tr>
+<tr><td>Resistance</td><td>None by default, except will against Mind (<a href="../laws/">The seven domains</a>)</td><td>A story can add it.</td></tr>
+<tr><td>Environment</td><td>Open ground, no cover</td><td>Cover, vacuum, lifeless decoys and absent energy sources exploit blind spots: Life on lifeless targets, Mind on mindless ones, Energy with no source near.</td></tr>
+<tr><td>How long created effects last</td><td>Out of scope</td><td>Story-specific.</td></tr>
+<tr><td>Number of casters</td><td>Two, one against one</td><td>More casters favour domains with breadth, such as Mind.</td></tr>
+<tr><td>Effect speed</td><td>The physics of what is acted on</td><td>No tier table. A Master knows the physics better and works with them more elegantly.</td></tr>
+</tbody></table></div>
+<p>Knowledge by level:</p>
+<div class="tbl" tabindex="0"><table class="ref wide"><thead><tr><th>Level</th><th class="n">Beginner</th><th class="n">Intermediate</th><th class="n">Advanced</th><th class="n">Expert</th><th class="n">Master</th></tr></thead><tbody>
+<tr><td>Knowledge, in domain</td><td class="n">10%</td><td class="n">65%</td><td class="n">87%</td><td class="n">95%</td><td class="n">98%</td></tr>
+<tr><td>Knowledge, out of domain</td><td class="n">5%</td><td class="n">39%</td><td class="n">61%</td><td class="n">75%</td><td class="n">84%</td></tr>
+</tbody></table></div>
+<p>Each skill-growth rule has the form base × rate^c, with the base and rate as variables. The end points are fixed: Beginner focus of a couple of seconds, a week at Master, 10 m of free sensing at Beginner and everywhere at Master, and Master's knowledge of 98% and 84%. The rates between them are fitted to those end points.</p>
+<p>An effect longer than the hold time, T &gt; H(c), slips. Multiply its chance of landing by H(c) / T. With the default hold time of 2 s or more at every level, this only bites if a story sets T above 2 seconds for a Beginner.</p>
+<h3 class="sub">Experience multiplier</h3>
+<p>Level and tier both come from c, so both progress with experience. A multiplier m sets how fast.</p>
+<ul class="doc-list">
+<li>Effective practice, Y = years of study × m. The default m = 1 gives the x1 timelines of <a href="../laws/timelines.html">Timelines</a>.</li>
+<li>A domain's total time to Master is T_d (56.4 years for Life (touch), and so on from <a href="../laws/timelines.html">Timelines</a>). Let s = Y / T_d.</li>
+<li>Skill: c = s / 0.15 if s &lt; 0.15; 1 + (s − 0.15) / 0.40 if s &lt; 0.55; 2 + (s − 0.55) / 0.25 if s &lt; 0.80; 3 + (s − 0.80) / 0.20 if s &lt; 1; and 4 after that. These are the fixed 15/40/25/20 shares from <a href="../laws/timelines.html">Timelines</a>.</li>
+<li>Tier: c squared over 4 for c up to 2, and c − 1 from 2 to 4. After Master (s above 1), skill stops and power keeps growing. The first tier after Master takes 2 × T_d, the next 3 × T_d, the next 4 × T_d, and so on, so n tiers take n(n + 3)/2 × T_d beyond Master: tier = 3 + (√(9 + 8(s − 1)) − 3) / 2. Tier 4 needs Y = 3 × T_d, tier 5 needs 6 × T_d, tier 6 needs 10 × T_d and tier 7 needs 15 × T_d.</li>
+<li>Examples for Life (touch) (T_d = 56.4): 10 years at m = 1 gives c = 1.07 (just into Intermediate) and tier 0.29. 4 years at m = 9.1 (the school speed) gives c = 2.38 and tier 1.38. 60 years at m = 1 gives c = 4 and tier 3.04.</li>
+<li>Time to tier 4 at m = 1 (3 × T_d): Life (touch) 169 years, Life (line of sight) 225, Matter 230, Energy 245, Space 261, Mind 300, Time (forward and stop) 346, Time (all directions) 409, Reality 642. A higher m shortens these by the same factor.</li>
+<li>The school speed in <a href="../choices/example-world.html">the example world</a> is m = 9.1, since its years are multiplied by 0.11.</li>
+<li>Self-taught or group-taught learning in <a href="../laws/teaching.html">Teaching</a> runs at m = 0.5 of a teacher's rate.</li>
+<li>A story can set a different m for skill and for power if it wants one to lag the other.</li>
+</ul>
+<h3 class="sub">Effect time and how much it separates domains</h3>
+<p>Take a higher domain A and a lower one B. Let D be the answer advantage of A over B, from the table in <a href="../laws/chain.html">The chain</a>. Let T be the time for the effect to land (above) and L the casters' reaction time at their level. The window in which each side can answer is W = T − L. A rough formula for A's chance of winning is:</p>
+<p><strong>P(A wins) = 0.5 + (D / 2) × (1 − e^(−W / L)), with W = 0 if T is below L.</strong></p>
+<p>What this does:</p>
+<ul class="doc-list">
+<li><strong>T at or below L:</strong> the separation is 0 and every pair is a coin flip, so there's no hierarchy.</li>
+<li><strong>Longer T:</strong> the separation rises quickly and is nearly full once T is about 3 times L. For a Beginner (L = 0.25 s) that is about 0.75 s. For a Master (L = 0.05 s) it is about 0.15 s.</li>
+<li><strong>The ceiling:</strong> the most separation any pair can reach is D / 2 above 50%. That is fixed by what the domains can do to each other, and effect time only decides how much of it shows.</li>
+<li><strong>Skill narrows the ramp:</strong> better casters react faster, so they need less time for the hierarchy to show. At the same effect time, Masters sort themselves out sooner than Beginners.</li>
+</ul>
+<p>Example, Energy over Matter (D = 0.4, ceiling 70%):</p>
+<div class="tbl" tabindex="0"><table class="ref mid"><thead><tr><th>Time to land</th><th class="n">Beginners</th><th class="n">Masters</th></tr></thead><tbody>
+<tr><td>0.3 s</td><td class="n">54%</td><td class="n">70%</td></tr>
+<tr><td>0.5 s</td><td class="n">63%</td><td class="n">70%</td></tr>
+<tr><td>1 s</td><td class="n">69%</td><td class="n">70%</td></tr>
+</tbody></table></div>
+<p>So effect time works as a switch with a short ramp, and D does the real separating. A storyteller who wants a flat world sets T near L, and one who wants a strict pecking order sets it to a second or more.</p>

@@ -1,0 +1,378 @@
+{
+  "disclaimer": "A guess, on purpose. Every level here means “about”, and most characters move up and down with the story. Characters belong to their owners.",
+  "characters": [
+    {
+      "name": "Professor X",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Mind",
+          "level": "Expert"
+        }
+      ],
+      "why": "Reads and steers minds at any distance. With Cerebro he can touch nearly every mind on Earth, which is where Expert starts."
+    },
+    {
+      "name": "Magneto",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Master"
+        }
+      ],
+      "why": "Works through magnetic fields, from a single coin to a whole bridge. Fields that wide are a Master's."
+    },
+    {
+      "name": "Jean Grey",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Mind",
+          "level": "Expert"
+        },
+        {
+          "domain": "Matter",
+          "level": "Expert"
+        }
+      ],
+      "why": "Telepathy and telekinesis together. As the Phoenix she goes well past Master in power."
+    },
+    {
+      "name": "Storm",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Expert"
+        }
+      ],
+      "why": "Moves heat and charge through the sky, so weather follows."
+    },
+    {
+      "name": "Wolverine",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Life",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Constant self-healing, on his own body only. One Life ability, held very reliably."
+    },
+    {
+      "name": "Mystique",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Life",
+          "level": "Expert"
+        }
+      ],
+      "why": "Takes the form of any person in moments."
+    },
+    {
+      "name": "Nightcrawler",
+      "from": "X-Men",
+      "storyId": "x-men",
+      "domains": [
+        {
+          "domain": "Space",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Short, reliable jumps, and he can carry a passenger."
+    },
+    {
+      "name": "Scarlet Witch",
+      "from": "Marvel films and comics",
+      "domains": [
+        {
+          "domain": "Reality",
+          "level": "Expert"
+        },
+        {
+          "domain": "Mind",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Rewrites a whole town and everyone in it. Her largest changes in the comics reach Master."
+    },
+    {
+      "name": "Doctor Strange",
+      "from": "Doctor Strange",
+      "storyId": "doctor-strange",
+      "domains": [
+        {
+          "domain": "Space",
+          "level": "Expert"
+        },
+        {
+          "domain": "Time",
+          "level": "Advanced"
+        },
+        {
+          "domain": "Reality",
+          "level": "Intermediate"
+        }
+      ],
+      "why": "Opens portals to anywhere he can picture. His Time magic leans on a borrowed relic."
+    },
+    {
+      "name": "Thanos with all six stones",
+      "from": "Marvel films",
+      "storyId": "the-infinity-stones",
+      "domains": [
+        {
+          "domain": "Reality",
+          "level": "Past Master"
+        },
+        {
+          "domain": "Life",
+          "level": "Past Master"
+        },
+        {
+          "domain": "Space",
+          "level": "Master"
+        },
+        {
+          "domain": "Time",
+          "level": "Master"
+        },
+        {
+          "domain": "Mind",
+          "level": "Expert"
+        },
+        {
+          "domain": "Energy",
+          "level": "Master"
+        }
+      ],
+      "why": "The power sits in the stones, not in him. A single act reaches half of all life."
+    },
+    {
+      "name": "Doctor Manhattan",
+      "from": "Watchmen",
+      "domains": [
+        {
+          "domain": "Matter",
+          "level": "Master"
+        },
+        {
+          "domain": "Space",
+          "level": "Expert"
+        },
+        {
+          "domain": "Time",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Takes matter apart and rebuilds it, steps to Mars, and sees his own past and future at once."
+    },
+    {
+      "name": "The Flash",
+      "from": "DC comics",
+      "domains": [
+        {
+          "domain": "Time",
+          "level": "Expert"
+        }
+      ],
+      "why": "Speed read as haste: his own clock runs fast. At his peak he runs into the past."
+    },
+    {
+      "name": "Superman",
+      "from": "DC comics",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Expert"
+        },
+        {
+          "domain": "Life",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Stores sunlight and turns it into strength, flight and heat. His body heals and resists on its own."
+    },
+    {
+      "name": "Doc Brown and Marty",
+      "from": "Back to the Future",
+      "domains": [
+        {
+          "domain": "Time",
+          "level": "Expert"
+        }
+      ],
+      "why": "The machine holds the ability, not the people. Jumps of about a century sit just inside Expert."
+    },
+    {
+      "name": "Eleven",
+      "from": "Stranger Things",
+      "domains": [
+        {
+          "domain": "Matter",
+          "level": "Intermediate"
+        },
+        {
+          "domain": "Mind",
+          "level": "Intermediate"
+        }
+      ],
+      "why": "Throws a van, finds people from far away, and pays for it with exhaustion. Early seasons are a clear Intermediate."
+    },
+    {
+      "name": "Matilda",
+      "from": "Matilda",
+      "domains": [
+        {
+          "domain": "Matter",
+          "level": "Beginner"
+        }
+      ],
+      "why": "Tips a glass and lifts chalk by staring hard at it. A Beginner with unusual focus."
+    },
+    {
+      "name": "Lord Voldemort",
+      "from": "Harry Potter",
+      "storyId": "harry-potter",
+      "domains": [
+        {
+          "domain": "Life",
+          "level": "Expert"
+        },
+        {
+          "domain": "Mind",
+          "level": "Expert"
+        }
+      ],
+      "why": "Kills at a word, breaks into minds, and ties his own life to objects."
+    },
+    {
+      "name": "Edward Elric",
+      "from": "Fullmetal Alchemist",
+      "storyId": "fullmetal-alchemist",
+      "domains": [
+        {
+          "domain": "Matter",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Reshapes what is already there and never makes more. His law of equal exchange is Matter's own limit."
+    },
+    {
+      "name": "Katara",
+      "from": "Avatar: The Last Airbender",
+      "storyId": "avatar-the-last-airbender",
+      "domains": [
+        {
+          "domain": "Matter",
+          "level": "Advanced"
+        },
+        {
+          "domain": "Life",
+          "level": "Intermediate"
+        }
+      ],
+      "why": "Moves water and ice, and heals wounds by touch."
+    },
+    {
+      "name": "Vin",
+      "from": "Mistborn",
+      "storyId": "mistborn",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Pushes and pulls on metal, much as a magnetic field would. She also has a light touch on emotions, which is Mind."
+    },
+    {
+      "name": "Kvothe",
+      "from": "The Kingkiller Chronicle",
+      "storyId": "the-kingkiller-chronicle",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Intermediate"
+        }
+      ],
+      "why": "Links two things and moves heat or force between them. Nothing is made, and the losses hurt."
+    },
+    {
+      "name": "Light Yagami",
+      "from": "Death Note",
+      "storyId": "death-note",
+      "domains": [
+        {
+          "domain": "Life",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Ends a life at any distance, but only through the notebook. The tool has the power and he has the plan."
+    },
+    {
+      "name": "Satoru Gojo",
+      "from": "Jujutsu Kaisen",
+      "storyId": "jujutsu-kaisen",
+      "domains": [
+        {
+          "domain": "Space",
+          "level": "Expert"
+        }
+      ],
+      "why": "Puts endless distance between himself and an attack, and collapses the space around a target."
+    },
+    {
+      "name": "Hiro Nakamura",
+      "from": "Heroes",
+      "storyId": "heroes",
+      "domains": [
+        {
+          "domain": "Time",
+          "level": "Expert"
+        },
+        {
+          "domain": "Space",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Stops time, travels centuries, and steps across the world. His control lags far behind his power."
+    },
+    {
+      "name": "Elsa",
+      "from": "Frozen",
+      "storyId": "frozen",
+      "domains": [
+        {
+          "domain": "Energy",
+          "level": "Expert"
+        },
+        {
+          "domain": "Life",
+          "level": "Advanced"
+        }
+      ],
+      "why": "Pulls heat out of a whole kingdom, and wakes a snowman who has a mind of his own."
+    },
+    {
+      "name": "Bruno Madrigal",
+      "from": "Encanto",
+      "storyId": "encanto",
+      "domains": [
+        {
+          "domain": "Time",
+          "level": "Intermediate"
+        }
+      ],
+      "why": "Sees pieces of the future and cannot steer what he sees."
+    }
+  ]
+}

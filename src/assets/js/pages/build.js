@@ -7,7 +7,7 @@ import { analyze, fmt, spreadFor } from "../domains.js";
 import { buildReport } from "../report.js";
 import { renderReport } from "../reportview.js";
 
-const STEPS = ["Basics", "Rules", "Turning points", "Domain system", "Tools and institutions", "Open questions", "Review"];
+const STEPS = ["Basics", "Rules", "Turning points", "Domain choices", "Tools and institutions", "Open questions", "Review"];
 
 boot(async (data) => {
   const root = $("#buildRoot");
@@ -131,7 +131,7 @@ boot(async (data) => {
       const done = h("div", { class: "done-panel", "aria-live": "polite" });
       const box = h("div", { class: "controls" });
       b.append(h("p", { class: "section-intro" }, "Twelve questions, in four groups. Each option explains itself. Anything you leave undecided is left out of scoring and comparison, and shows as a blank box on the printed sheet."),
-        world.domains.enabled ? notice(`The domain system sets Skill spread to \u201c${world.rules.spread === "even" ? "Evens out" : "Stratifies"}\u201d from the mastery speed. You can still change it here, and changing the domain settings sets it again.`) : null,
+        world.domains.enabled ? notice(`Your domain choices set Skill spread to \u201c${world.rules.spread === "even" ? "Evens out" : "Stratifies"}\u201d from the mastery speed. You can still change it here, and changing the domain settings sets it again.`) : null,
         h("div", { class: "explorer" }, box, h("div", { class: "output" }, done)));
       mountRulePicker(box, { data, allowUnset: true, get: () => world.rules, set: (r) => { world.rules = r; changed(); renderDonePanel(done, world.rules, data); } });
       renderDonePanel(done, world.rules, data);
@@ -169,11 +169,11 @@ boot(async (data) => {
       const on = h("input", { type: "checkbox", id: "domOn", checked: world.domains.enabled });
       on.addEventListener("change", () => { world.domains.enabled = on.checked; ensureSpread(); save(); paint(); });
       b.append(
-        h("p", { class: "section-intro" }, "Optional. The Seven Domains is one worked example of a magic taxonomy. It is an application of the framework, not part of it. Skip it if you have your own system."),
-        h("label", { class: "check" }, on, h("span", {}, "Use a domain system")),
+        h("p", { class: "section-intro" }, "Optional. The seven domains and their order are general laws. Which version of Life and Time your world uses, and how fast people learn, are yours to choose."),
+        h("label", { class: "check" }, on, h("span", {}, "Set domain choices for this world")),
         h("p", { class: "small-note" }, "Off by default. Leaving it off changes nothing else in the survey."));
       if (!world.domains.enabled) {
-        b.append(h("div", { class: "preset-row" }, h("button", { class: "ghost-btn", type: "button", onclick: () => { step = 5; paint(); window.scrollTo(0, 0); } }, "Skip this step"), h("a", { class: "ghost-btn", href: url("domains/") }, "Read about the Seven Domains")));
+        b.append(h("div", { class: "preset-row" }, h("button", { class: "ghost-btn", type: "button", onclick: () => { step = 5; paint(); window.scrollTo(0, 0); } }, "Skip this step"), h("a", { class: "ghost-btn", href: url("laws/") }, "Read the laws")));
         return;
       }
       const sel = (key, map, label) => {
@@ -184,8 +184,8 @@ boot(async (data) => {
       const speed = h("select", { id: "dom-speed" }, D.speeds.map((x) => h("option", { value: x.id, selected: world.domains.speed === x.id }, x.label)));
       speed.addEventListener("change", () => { world.domains.speed = speed.value; ensureSpread(); save(); paintTables(); });
       const tables = h("div", { id: "domTables", "aria-live": "polite" });
-      b.append(h("div", { class: "tune" }, sel("rewind", D.rewind, "Time: can it rewind?"), sel("lifeReach", D.lifeReach, "Life: how does it reach?"), h("label", { class: "field" }, h("span", { class: "mono-label" }, "Mastery speed multiplier"), speed, h("span", { class: "small-note" }, "Multiplies the base of 60 years times dominance. The first step never takes less than one day."))), tables,
-        h("p", { class: "small-note" }, h("a", { href: url("domains/") }, "Full Seven Domains reference")));
+      b.append(h("div", { class: "tune" }, sel("rewind", D.rewind, "Time: can it rewind?"), sel("lifeReach", D.lifeReach, "Life: how does it reach?"), h("label", { class: "field" }, h("span", { class: "mono-label" }, "Mastery speed multiplier"), speed, h("span", { class: "small-note" }, "Multiplies the years each domain takes to master. The first step never takes less than one day."))), tables,
+        h("p", { class: "small-note" }, h("a", { href: url("laws/timelines.html") }, "Timelines at the general rate"), " \u00b7 ", h("a", { href: url("choices/") }, "What a story chooses")));
       function paintTables() {
         const a = analyze(D, world.domains);
         $("#note-rewind").textContent = D.rewind[world.domains.rewind].note;
@@ -193,8 +193,8 @@ boot(async (data) => {
         tables.replaceChildren(
           h("p", {}, h("strong", {}, a.summary)),
           h("div", { class: "tbl" }, h("table", { class: "ref mid" },
-            h("thead", {}, h("tr", {}, ["Rank", "Domain", "Dominance", "Years to master", "Beginner \u2192 Intermediate"].map((t) => h("th", {}, t)))),
-            h("tbody", {}, a.rankRows.map((d) => h("tr", {}, h("td", {}, d.rank), h("td", {}, h("span", { class: "dot", style: `background:${d.hex}` }), h("strong", {}, d.n)), h("td", { class: "n" }, d.pct + "%"), h("td", { class: "n" }, fmt(d.tot)), h("td", { class: "n" }, fmt(d.stg[0]))))))),
+            h("thead", {}, h("tr", {}, ["Place", "Domain", "Intermediate", "Advanced", "Expert", "Master"].map((t, i) => h("th", { class: i > 1 ? "n" : null }, t)))),
+            h("tbody", {}, a.rankRows.map((d) => h("tr", {}, h("td", {}, d.rank), h("td", {}, h("strong", {}, d.n)), d.c.map((y) => h("td", { class: "n" }, fmt(y)))))))),
           ...a.notes.map((t) => h("p", { class: "small-note" }, t)),
           h("p", { class: "small-note" }, "Skill spread is set to ", h("strong", {}, a.spread === "even" ? "Evens out" : "Stratifies"), a.spread === "even" ? " because Reality takes under a year." : " because Reality takes a year or more."));
       }

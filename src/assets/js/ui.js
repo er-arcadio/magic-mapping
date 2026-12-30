@@ -27,7 +27,7 @@ export const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChil
 let dataPromise;
 export function loadData() {
   if (!dataPromise) {
-    const names = { rules: "rules", turning: "turning-points", stages: "stages", arrivals: "arrivals", responses: "responses", narratives: "narratives", domains: "domains" };
+    const names = { rules: "rules", turning: "turning-points", stages: "stages", arrivals: "arrivals", responses: "responses", narratives: "narratives", characters: "characters", domains: "domains" };
     dataPromise = Promise.all(Object.entries(names).map(async ([k, f]) => {
       const r = await fetch(url(`data/${f}.json`));
       if (!r.ok) throw new Error(`Could not load data/${f}.json (${r.status}).`);
@@ -71,12 +71,22 @@ export function currentTheme() {
 
 /* ---------- layout ---------- */
 export const NAV = [
-  ["learn/", "Learn"], ["narratives/", "Narratives"], ["explore/", "Explore"], ["build/", "Build"], ["domains/", "Domains"],
+  ["learn/", "Learn"], ["narratives/", "Narratives"], ["explore/", "Explore"], ["build/", "Build"], ["laws/", "Laws"], ["choices/", "Choices"],
 ];
 export const LEARN = [
   ["learn/", "How to use the map"], ["learn/why.html", "Why restrictions make stories"], ["learn/categories.html", "Three categories of restriction"],
   ["learn/rules.html", "The twelve rules"], ["learn/turning-points.html", "Turning points"], ["learn/stages.html", "From arrival to stability"],
   ["learn/responses.html", "The nineteen responses"], ["learn/fault-lines.html", "Fault lines in stability"], ["learn/glossary.html", "Glossary"],
+];
+export const LAWS = [
+  ["laws/", "The seven domains"], ["laws/skill.html", "Skill and power"], ["laws/chain.html", "The chain"], ["laws/timelines.html", "Timelines"],
+  ["laws/life.html", "Life"], ["laws/matter.html", "Matter"], ["laws/energy.html", "Energy"], ["laws/space.html", "Space"], ["laws/mind.html", "Mind"],
+  ["laws/time.html", "Time"], ["laws/reality.html", "Reality"], ["laws/timing.html", "Timing, focus and fatigue"], ["laws/teaching.html", "Teaching and learning"],
+];
+export const CHOICES = [
+  ["choices/", "What a story chooses"], ["choices/variables.html", "Other variables"],
+  ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/tools.html", "Tools: wands, potions, items"],
+  ["choices/example-world.html", "Example: the Seven Domains school"], ["choices/open-questions.html", "Open questions"],
 ];
 
 export function mountLayout() {
@@ -98,10 +108,24 @@ export function mountLayout() {
   if (footer) {
     footer.className = "site-foot";
     footer.append(
-      h("p", {}, "Magic Mapping teaches a way of thinking about magic. Judgment scores are labelled as judgment. Titles of books, films and shows belong to their owners, and this site is unaffiliated with them."),
+      h("p", {}, "Magic Mapping teaches a way of thinking about magic. Laws are general. Choices belong to each story. Judgment is labelled as judgment. Titles of books, films and shows belong to their owners, and this site is unaffiliated with them."),
       h("p", {}, "No analytics, no trackers, no outside requests. Your worlds stay in this browser unless you export them."),
     );
   }
+}
+
+/** Contents list (#sectionList) and previous/next links (#pager) for a run of pages. */
+export function mountPager(pages, after) {
+  const file = (href) => href.split("/").pop() || "index.html";
+  const here = location.pathname.split("/").pop() || "index.html";
+  const i = pages.findIndex(([href]) => file(href) === here);
+  const list = $("#sectionList");
+  if (list) pages.slice(1).forEach(([href, label]) => list.append(h("li", {}, h("a", { href: url(href) }, label))));
+  const pager = $("#pager");
+  if (!pager || i < 0) return;
+  if (i > 0) pager.append(h("a", { class: "ghost-btn", href: url(pages[i - 1][0]) }, "\u2190 " + pages[i - 1][1]));
+  const next = pages[i + 1] || after;
+  pager.append(h("a", { class: "solid-btn", href: url(next[0]) }, next[1] + " \u2192"));
 }
 
 /* ---------- download helper ---------- */
