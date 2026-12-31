@@ -53,7 +53,7 @@ export function reportToMarkdown(r) {
     add("## Domains: this world\u2019s choices", "", "_The seven domains and their order are general laws. The settings are this world\u2019s choices._", "");
     add(`Settings: ${d.reality.title}; ${d.rewind.title}; ${d.life.title}; ${d.speed.title}.`, "", d.summary, "");
     add("| Place | Domain | Intermediate | Advanced | Expert | Master |", "| --- | --- | --- | --- | --- | --- |");
-    for (const x of d.rankRows) add(`| ${x.rank} | ${x.n}${x.outside ? " (outside physics)" : ""} | ${x.c.map(fmt).join(" | ")} |`);
+    for (const x of d.rankRows) add(`| ${x.rank} | ${x.n}${x.tag ? " (" + x.tag + ")" : ""} | ${x.c.map(fmt).join(" | ")} |`);
     add("", d.lifetime, "");
   }
 

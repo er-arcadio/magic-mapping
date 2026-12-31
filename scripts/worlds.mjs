@@ -38,9 +38,9 @@ export const WORLDS = {
   Time: { fit: "Full of deadlines, regrets and history.", blind: "What the caster doesn’t notice, and choices with no good outcome.", rows: [
     ["A duelling town / A gambling house / A racing circuit", "A faster, better-trained fighter / A debt due at midnight / A falling child", "Relying on the extra second / Cheating where people watch closely", "Train the body too / Act early, not fast", "Loses the duel / Caught cheating and beaten / A second too late"],
     ["A city of heists / An emergency room / A court with assassins", "A planner whose trap was set days ago / A slow poison / A hostage deadline", "Fixing small mistakes and missing the big one / Freezing one threat and forgetting the rest", "Think before the moment, not during it / Ask who gains", "The trap closes / Exhausted mid-rescue / Jailed for a crime they were set up for"],
-    ["A single terrible day / A city under siege / An expedition with supplies for a week", K("A bomber with a backup for every rewind", "A bomber with a second device already counting down") + " / A disaster with several causes / An enemy who only needs to wait", K("Repeating the day until people stop feeling real", "Skipping ahead to avoid a hard choice") + " / Ageing themselves with constant haste", "Find the cause, not the last step / Tell someone, and let them help", "Old before their time / The day ends the same way / Breaks down from strain"],
-    ["A dynasty across generations / A ruined city with a long memory / A monastery outside the years", K("A rival editing the hero’s family history", "A rival who sleeps through centuries and plans ahead") + " / A prophecy everyone acts on / A Reality caster who ignores time", K("Changing the past for love", "Leaving their own age for love") + " / Treating a forecast as fate", "Accept one loss / Leave messages and allies across the years", K("Is never born", "Wakes in an age that has forgotten them") + " / Causes the war they foresaw / Loses everyone they knew"],
-    ["An empire across the ages / The last city at the end of time / A library of possible futures", "The hero’s older self / " + K("A loop with no way out", "An ending that can be delayed, never stopped") + " / Boredom after a thousand years", "Deciding what history should be / Living outside everyone else’s time", "Choose one timeline and live in it / Listen to people who only have one life", K("History comes apart", "Arrives after everyone is gone") + " / Becomes the villain they fought / Alone, for ever"]] },
+    ["A single terrible day / A city under siege / An expedition with supplies for a week", K("A bomber with a backup for every rewind", "An attack that has already happened, and can’t be prevented") + " / A disaster with several causes / An enemy who only needs to wait", K("Repeating the day until people stop feeling real", "Going back to change it, and making it happen") + " / Ageing themselves with constant haste", "Find the cause, not the last step / Tell someone, and let them help", "Old before their time / The day ends the same way / Breaks down from strain"],
+    ["A dynasty across generations / A ruined city with a long memory / A monastery outside the years", K("A rival editing the hero’s family history", "A rival who was in the past first, and left traps there") + " / A prophecy everyone acts on / A Reality caster who ignores time", K("Changing the past for love", "Going back to save someone history has already lost") + " / Treating a forecast as fate", "Accept one loss / Leave messages and allies across the years", K("Is never born", "Learns they caused the thing they went back to stop") + " / Causes the war they foresaw / Loses everyone they knew"],
+    ["An empire across the ages / The last city at the end of time / A library of possible futures", "The hero’s older self / " + K("A loop with no way out", "A loop where every move was already made") + " / Boredom after a thousand years", "Deciding what history should be / Living outside everyone else’s time", "Choose one timeline and live in it / Listen to people who only have one life", K("History comes apart", "Trapped in the past when the door closes") + " / Becomes the villain they fought / Alone, for ever"]] },
   Reality: { fit: "One with strong, clear rules, so that breaking one means something.", blind: "What the caster can’t sense, and the cost of being wrong.", rows: [
     ["A normal town where one thing is off / A strict religious village / A stage magician’s theatre", "Someone who notices and wants the power / A priest who calls it a curse / A change that won’t stay changed", "Telling people what is true and expecting belief / Changing the ground they stand on", "Change one small thing and watch / Keep a record of how it was", "Called mad / Driven out of town / Hurt when the change snaps back"],
     ["A city of contracts and curses / A casino / A courthouse where oaths bind", "A trickster who bends the wording of rules / A curse with a loophole / A run of bad luck they caused", "Vague wording / Holding more than one rule at once", "Think like a lawyer / Say exactly what they mean, and for how long", "Bound by their own rule / Loses a year, a name or a voice / A friend pays the debt"],
@@ -49,9 +49,56 @@ export const WORLDS = {
     ["A world the hero has already rewritten / A court that judges gods / The blank place before a world", "The person that rewrite erased / An equal who wants a different world / Their own certainty", "Erasing a problem instead of solving it / Undoing grief", "Give someone else the last word / Live with a flaw", "Erased, and nobody remembers / A perfect world with no one real in it / Has to start again from nothing"]] },
 };
 
+// Two complete worlds, each with a place for every domain. Villains are left out on purpose.
+const world = (id, name, intro, head, rows, after) => `<section id="${id}"><h3 class="sub">${name}</h3>
+${intro}
+<table class="ref stack"><thead><tr><th scope="col">Domain</th>${head.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>
+${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, j) => `<td data-label="${head[j]}">${c}</td>`).join("")}</tr>`).join("\n")}
+</tbody></table>
+${after}</section>`;
+const HOLLOW = world("hollow", "The Hollow", `<p>A cult lives in a storm-struck forest valley, beside an abandoned mine and dam. A deep ravine cuts it off from everyone else. Magic is secret, wild and learned by trial. Nobody outside knows, and nobody inside is sure what they have found.</p>`,
+  ["Where they learn", "Beginner", "Intermediate", "Advanced"], [
+    ["Life", "The old forest", "Revive a seedling", "Cure or cause an illness", "Raise a grove"],
+    ["Matter", "The mine and quarry", "Crack a stone", "Hold up a tunnel", "Move the dam"],
+    ["Energy", "Lightning ridge and the dam", "Catch a spark", "Steer a bolt", "Swallow a storm"],
+    ["Mind", "The cult’s gatherings", "Sense a mood", "Break a weak will", "Sway a whole city"],
+    ["Space", "The ravine", "Reach across a gap", "Blink over it", "Open a door to the outside"],
+    ["Time", "Ruins where days run unevenly", "Slow a falling leaf", "Slow or speed up a person", "Hold a target still, or see years into the past of the ruins"],
+    ["Reality", "A boundary stone where rules slip", "Stand on air", "Make a small lie true for minutes", "Turn the valley sideways"],
+  ], `<ul class="doc-list">
+<li><strong>Beyond Advanced</strong> the valley is too small. The story grows outward, from valley to country to planet to sky.</li>
+<li><strong>Pace.</strong> At the standard rate Advanced Reality takes 118 years. Use the ×0.11 school speed, which makes it about 13, or make the elders very old.</li>
+<li><strong>Realistic version.</strong> Take out the boundary stone, and let the ruins show the past without letting anyone change it.</li>
+</ul>`);
+const BRINK = world("brink", "The Brink", `<p>A ring city of forty million people circles a giant black hole. Magic is a licensed trade here, taught in public, taxed, insured and advertised. Everyone knows what everyone can do. The city was built where physics is already strange, so each domain has a district and a job.</p>`,
+  ["District and job", "Beginner", "Advanced", "Master"], [
+    ["Life", "The garden decks: food, air and hospitals", "Keep a tray of seedlings alive", "Regrow a failing farm deck", "Turn a dead moon into a second garden"],
+    ["Matter", "The shipyards and the hull", "Patch a cracked panel", "Reshape a freighter from scrap", "Catch a moon and mine it whole"],
+    ["Energy", "The collectors, fed by the glowing gas around the hole", "Balance one lamp circuit", "Soak up a flare before it hits the ring", "Tap the spin of the black hole"],
+    ["Mind", "The exchange and the courts", "Tell that a buyer is nervous", "Calm a deck in a panic, with a warrant", "Hold a treaty meeting between star systems"],
+    ["Space", "The docks", "Pass a tool across a gap", "Keep a doorway open between two decks", "Hold the gate to the next star"],
+    ["Time", "The low vaults, where clocks run slow near the hole", "Slow a dropped cup", "Keep a patient waiting years for a cure", "Bring one age’s people to meet another’s"],
+    ["Reality", "The last deck, facing the place where known physics stops", "Make one breath of air solid", "Hold a room where gravity points sideways", "Rewrite what falling in means"],
+  ], `<ul class="doc-list">
+<li><strong>Beyond Advanced</strong> nothing has to move. The ring already sits beside something bigger than any Master, so all five levels fit in one place.</li>
+<li><strong>Pace.</strong> Clocks run slow in the low vaults, so a patron there can wait a few years while an apprentice up on the ring trains for a lifetime.</li>
+<li><strong>Realistic version.</strong> Clocks really do run slow near a black hole, and a spinning one really does hold energy that could be drawn off. Close the last deck, and the rest stands.</li>
+</ul>`);
+const compare = [["Size", "One valley", "A city of forty million"], ["Magic is", "A secret, half understood", "A licensed job"], ["People learn", "By trial, from elders", "In classes, with exams"], ["The setting feels", "Close, old and dark", "Bright, crowded and modern"], ["Power is limited by", "Isolation and ignorance", "Law, money and danger outside the hull"], ["The story grows", "Outward, by leaving", "Inward, toward the black hole"], ["The main question", "What have we found?", "Who gets to use it?"]];
+
 const list = (cell) => `<ul>${cell.split(" / ").map((x) => `<li>${x}</li>`).join("")}</ul>`;
 export const worldsPage = () => `
-<p class="section-intro">What kind of world, and what kind of trouble, suits each caster? Mix one item from each column, or use them to find your own.</p>
+<p class="section-intro">What kind of world, and what kind of trouble, suits each caster? Start with two worlds that hold every domain, then look at each domain alone.</p>
+<h2 class="sub" id="shared">Two worlds for all seven domains</h2>
+<p>One world can hold every domain if each has a place that calls for it. These two are as different as possible, to show that the setting is yours to choose. Villains are left out.</p>
+<nav class="preset-row" aria-label="Example worlds"><a class="ghost-btn" href="#hollow">The Hollow</a><a class="ghost-btn" href="#brink">The Brink</a></nav>
+${HOLLOW}
+${BRINK}
+<h3 class="sub">Side by side</h3>
+<table class="ref stack"><thead><tr><th scope="col">Question</th><th scope="col">The Hollow</th><th scope="col">The Brink</th></tr></thead><tbody>
+${compare.map(([q, a, b]) => `<tr><th scope="row">${q}</th><td data-label="The Hollow">${a}</td><td data-label="The Brink">${b}</td></tr>`).join("\n")}
+</tbody></table>
+<div class="notice"><strong>Build your own.</strong> Give each domain a place, a reason to practise there, and something it can’t do alone. If a domain has nowhere to be useful, change the map or leave the domain out.</div>
 <h2 class="sub">What makes a good fit</h2>
 <ul class="doc-list">
 <li><strong>The world supplies the problem.</strong> Batman is a detective, and Gotham never runs out of crime.</li>
@@ -67,6 +114,8 @@ export const worldsPage = () => `
 <li><strong>Master:</strong> the question changes from “can they win?” to “should they, and what will it cost?”</li>
 <li><strong>Past Master:</strong> only an equal, or the caster’s own choices, can still threaten them.</li>
 </ul>
+<h2 class="sub">Trouble for each domain</h2>
+<p>Mix one item from each column, or use them to find your own.</p>
 <nav class="preset-row" aria-label="Domains">${Object.keys(WORLDS).map((n) => `<a class="ghost-btn" href="#${n.toLowerCase()}">${n}</a>`).join("")}</nav>
 ${Object.entries(WORLDS).map(([n, d]) => `<section id="${n.toLowerCase()}"><h2 class="sub">${n}</h2>
 <p><strong>World:</strong> ${d.fit} <strong>Blind spot:</strong> ${d.blind}</p>${n === "Reality" ? '\n<p class="if-keep">Reality steps outside physics, so a realistic story leaves it out.</p>' : ""}

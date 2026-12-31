@@ -31,7 +31,7 @@ export function build(D, settings) {
     const tot = Math.max(floorYears(), base * m);
     let sum = 0;
     const c = D.shares.map((s) => (sum += s) * tot);
-    return { n: d.name, rank: i + 1, outside: settings.reality === "keep" && (d.name === "Reality" || (d.name === "Time" && settings.rewind === "back")), tot, c, col: d.color, hex: d.hex, gov: d.governs };
+    return { n: d.name, rank: i + 1, tag: settings.reality !== "keep" ? "" : d.name === "Reality" ? "outside physics" : d.name === "Time" && settings.rewind === "back" ? "theoretical" : "", tot, c, col: d.color, hex: d.hex, gov: d.governs };
   });
 }
 export const byName = (list, n) => list.find((d) => d.n === n);
@@ -75,17 +75,18 @@ export function analyze(D, settings) {
 
   const spread = spreadFor(D, settings);
   const row = `Reality takes ${fmt(R.tot)} to master and Life ${fmt(LF.tot)}.`;
+  const keep = settings.reality === "keep";
   const rw = D.rewind[settings.rewind], lf = D.lifeReach[settings.lifeReach];
   return {
     rankRows: L, lifetime, schoolRestricted, gradWand, schoolRows, schoolGap, spread,
     notes: [
       settings.speed === "floor" ? "At this speed every domain takes the same time, because the one-day minimum for the first step sets the total." : null,
-      settings.reality === "keep" ? `${settings.rewind === "back" ? "Rewinding time and Reality step" : "Reality steps"} outside physics. To stay realistic, leave ${settings.rewind === "back" ? "both" : "it"} out of this world.` : null,
+      settings.reality === "keep" ? `Reality steps outside physics. To stay realistic, leave it out of this world.${settings.rewind === "back" ? " Going back in time is allowed in theory, but nobody has done it, and the past can't be changed." : ""}` : null,
     ].filter(Boolean),
     reality: { title: D.realityModes[settings.reality].t, note: D.realityModes[settings.reality].note },
     brYears: row,
     spreadYears: `Mastery takes ${fmt(LF.tot)} to ${fmt(R.tot)}.`,
-    rewind: { title: rw.t, row: rw.row }, life: { title: lf.t, row: lf.row }, speed: { title: sp.label, row },
+    rewind: { title: rw.t, row: (keep && rw.keepRow) || rw.row, note: (keep && rw.keepNote) || rw.note }, life: { title: lf.t, row: lf.row }, speed: { title: sp.label, row },
     summary: "At these settings " + row + (spread === "even" ? " The Skill spread rule is set to Evens out." : ""),
   };
 }

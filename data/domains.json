@@ -15,7 +15,7 @@
       "yearsToMaster": {
         "keep": {
           "fwd": 102.5,
-          "back": 136.3
+          "back": 120.0
         },
         "suspend": {
           "fwd": 115.3,
@@ -40,7 +40,7 @@
     {
       "name": "Space",
       "yearsToMaster": {
-        "keep": 84.5,
+        "keep": 85.8,
         "suspend": 87.1
       },
       "color": "Deep blue",
@@ -107,8 +107,10 @@
   "rewind": {
     "back": {
       "t": "All directions (default)",
-      "note": "Time can rewind, stop, skip ahead and loop, so it can undo an outcome. This steps outside physics.",
-      "row": "Time can rewind, stop and skip ahead, so it can undo any outcome."
+      "note": "Time can rewind, stop, skip ahead and loop, so it can undo an outcome.",
+      "row": "Time can rewind, stop and skip ahead, so it can undo any outcome.",
+      "keepNote": "Time can restore things and, in theory, visit the past, but what already happened stays as it was.",
+      "keepRow": "Time can restore things and visit the past, but can’t change what already happened."
     },
     "fwd": {
       "t": "Forward and stop",
@@ -213,7 +215,7 @@
   "realityModes": {
     "keep": {
       "t": "Keep reality",
-      "note": "Known physics holds. Nothing outruns light, comes from nothing or goes back in time."
+      "note": "Known physics holds. Nothing outruns light through space, comes from nothing, or changes what has already happened."
     },
     "suspend": {
       "t": "Suspend reality",

@@ -211,6 +211,8 @@ write("choices-open-questions", render(under("12. Open questions")).replace(/<p>
     ["- Hand a skill or memory to a student at once (Expert).", "- Hand a skill or memory to a student (Expert). It takes minutes to settle and still needs practice."],
     ["- Teleport anywhere the caster can sense, with the same cost across a room or across a planet.", "- Teleport anywhere the caster can sense" + mark(", with the same cost across a room or across a planet.", ". No jump beats light, and climbing costs energy.")],
     ["so a Nightcrawler-like power is a jump with no light delay.", "so a Nightcrawler-like power is " + mark("a jump with no light delay.", "a jump at the speed of light, too quick to notice on Earth.")],
+    ["- Rewind the caster's own mistakes or injuries (all directions only).", "- Rewind the caster's own " + mark("mistakes or injuries", "injuries, though not the mistakes that caused them") + " (all directions only)."],
+    ["rewinds the caster's mistakes or an event.", mark("rewinds the caster's mistakes or an event.", "restores the caster or a place to how it was. What happened still happened.")],
     ["- Make a moment repeat for them until the caster is ready.", "- Make a moment repeat for them until the caster is ready (all directions only)."],
     ["- Rewind a shattered vase into the whole piece.", "- Rewind a shattered vase into the whole piece (all directions only)."],
     [", and it still needs a wand early on.", "." + mark("", " All of it steps outside physics.")],
@@ -218,7 +220,6 @@ write("choices-open-questions", render(under("12. Open questions")).replace(/<p>
     ["- **Time stop:** Time isolates an area and holds it, which copies a time-stopper.", "- **Time stop:** Time isolates an area and holds it" + mark("", " almost still") + ", which copies a time-stopper."],
   ];
   for (const [a, b] of USES) { if (u.split(a).length !== 2) throw new Error("Uses edit: " + a.slice(0, 60)); u = u.replace(a, () => b); }
-  u = u.replaceAll("(all directions only)", "(all directions only" + mark("", ", outside physics") + ")");
   const parts = u.split(/^## /m), names = parts.slice(1).map((x) => x.split("\n")[0].trim());
   const body = parts.slice(1).map((x, i) => {
     const ls = x.split("\n").slice(1).map((l) => l.replace(/^### /, "#### ").replace(/^\*\*(Self|Others|Objects and world|Showpieces)\*\*$/, "#### $1"));

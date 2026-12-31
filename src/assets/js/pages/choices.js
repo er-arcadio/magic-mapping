@@ -30,8 +30,8 @@ function calculator(D) {
     st.reality = realityMode();
     const a = analyze(D, st);
     const y = Math.max(0, Number(practice.value) || 0);
-    $("#yearsTable tbody").innerHTML = a.rankRows.map((d) => `<tr><td><strong>${esc(d.n)}</strong>${d.outside ? " (outside physics)" : ""}</td>${d.c.map((x) => cell(fmt(x))).join("")}<td>${esc(levelAt(y, d.tot))}</td></tr>`).join("");
-    $("#tRewindNote").textContent = D.rewind[st.rewind].note;
+    $("#yearsTable tbody").innerHTML = a.rankRows.map((d) => `<tr><td><strong>${esc(d.n)}</strong>${d.tag ? " (" + d.tag + ")" : ""}</td>${d.c.map((x) => cell(fmt(x))).join("")}<td>${esc(levelAt(y, d.tot))}</td></tr>`).join("");
+    $("#tRewindNote").textContent = a.rewind.note;
     $("#tLifeNote").textContent = D.lifeReach[st.lifeReach].note;
     $("#tuneSummary").textContent = [a.summary, ...a.notes].join(" ");
     $("#useInBuilder").href = url(`build/?new=domains&reality=${st.reality}&rewind=${st.rewind}&life=${st.lifeReach}&speed=${encodeURIComponent(st.speed)}`);

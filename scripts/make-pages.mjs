@@ -267,7 +267,7 @@ ${frags("laws-overlaps")}
 <li><strong>Gravity</strong> is not a Space power. Space bypasses it. Changing gravity in a place is Reality, from Advanced.</li>
 <li><strong>Magnetism</strong> is Energy, because electricity and magnetism are one field. Moving stone, wood or a body with no field is Matter.</li>
 <li><strong>Conjuring from nothing</strong> is Reality. Matter, Energy and Life build from what already exists. <span class="if-suspend">With reality suspended a story can let Life create from nothing too, and then it should allow the same for every domain.</span></li>
-<li><strong>Undoing an event</strong> by rewinding is Time. Making it never have happened is Reality.</li>
+<li><strong>Undoing <span class="if-suspend">an event</span><span class="if-keep">damage</span></strong> by rewinding is Time. Making it never have happened is Reality.</li>
 <li><strong>Raising the dead and giving a soul</strong> are Life. Reading or changing what a mind holds is Mind. Life can heal a brain without bringing back the memories it lost.</li>
 </ul>
 <h3 class="sub">All the laws</h3>
@@ -362,7 +362,7 @@ ${YEARS("<th>After that practice</th>")}
 choice("variables.html", "Other variables", "Hold time, knowledge, environment, learning speed and effect time, each with a default.", frags("choices-variables"));
 choice("tendencies.html", "Tendencies and reflexes", "Habits, blind spots and costs a story can lean on. None of them is a rule.", frags("choices-tendencies"));
 choice("uses.html", "Creative uses", "Ideas for every domain: on yourself, on others, on the world, and for the screen. Pick what suits your story.", frags("choices-uses"));
-choice("worlds.html", "Worlds, villains and obstacles", "Settings and troubles that suit each domain at each level, what to avoid, how to win, and what losing costs.", worldsPage());
+choice("worlds.html", "Worlds, villains and obstacles", "Two complete worlds that hold every domain, then settings and troubles that suit each domain at each level.", worldsPage());
 choice("tools.html", "Tools: wands, potions, items", "One world\u2019s answer to how people cast before they are ready. Your story may have none of these.", note("A focus tool gives a beginner something to practise on while they learn to feel a domain\u2019s energy. It is one good idea, never a requirement.") + frags("choices-tools"));
 choice("example-world.html", "Example: the Seven Domains school", "One world built on the laws, with its own school, wardens, colors and learning speed.", `
 ${note("A school is only one way to train. Yours could be a cult in a forest, a society on Mars or a class held underground. It might take four to eight years in place of high school or college, or work in some other way entirely.")}
