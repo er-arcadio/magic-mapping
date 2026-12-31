@@ -66,3 +66,20 @@ The general laws document ("Power balance across the domains", `seed/laws.md`) i
 | **Worlds and share codes made before this setting open as suspended.** New codes have one more character. | Their numbers don't change under them. |
 | **Creative uses is a Choices page,** built from `seed/uses.md`. Where it clashed with the laws, the laws won: rewinding needs all directions, revival doesn't restore lost memories, and Mind can copy powers in theory. The mention of a wand was dropped. | Ideas to pick from, not laws. |
 | **The differing text and numbers live in `scripts/reality.mjs` and `scripts/physics.mjs`.** The extractor stops if a published figure doesn't match its formula. | Both forms stay in step. |
+
+## Worlds, villains and obstacles
+
+| Decision | Reason |
+| --- | --- |
+| **A Choices page with 35 rows (seven domains, five levels), kept in `scripts/worlds.mjs`.** Each cell has 2 or 3 examples. | Owner's request. They are ideas, not laws. |
+| **The Hollow and The Brink open the page,** as two opposite worlds that hold all seven domains. | Owner's request. |
+| **Time's examples change with the reality switch.** | Rewinding is outside physics. |
+
+### Portals and going back, with reality kept (replaces the earlier rows on Space and rewinding)
+
+| Decision | Reason |
+| --- | --- |
+| **Setting up a portal is bound by light; crossing a standing one isn't.** Space moves from 84.5 to 85.8 years (placement 2.43). | Owner's point that space can fold. A change to space still spreads at light speed. |
+| **Time in all directions is "theoretical", not outside physics.** It takes 120.0 years (placement 1.80). Only Reality is outside physics. | Owner's request, with sources on `laws/physics.html`. |
+| **The past can be visited and things restored, but events can't be changed.** | This is the self-consistent version the owner described, and it matches the document's rule that changing an event is Reality. |
+| **The page says going back is debated and unobserved.** | It is allowed by theory, not established. |

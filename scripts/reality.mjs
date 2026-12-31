@@ -38,7 +38,7 @@ export function dualRows(head, body) {
     if (!key) throw new Error("Unknown domain row " + r[0]);
     const { suspend, keep } = master[key];
     return r.map((cell, i) => {
-      if (!i) return /^(Time \(all|Reality)/.test(cell) ? mark(cell, cell + " (outside physics)") : cell;
+      if (!i) return /^Time \(all/.test(cell) ? mark(cell, cell + " (theoretical)") : /^Reality/.test(cell) ? mark(cell, cell + " (outside physics)") : cell;
       const was = cols[i - 1](suspend), now = cols[i - 1](keep);
       if (!close(cell, was)) throw new Error(`${r[0]}: published ${cell}, formula ${was}`);
       return suspend === keep ? cell : mark(cell, now);
@@ -62,12 +62,13 @@ export const DUAL = [
   ["Stops the Mind caster at a resolution far below 0.2 s (53 µs at tier 1), before Mind acts", "Slows the Mind caster almost to a stop, before Mind acts"],
   ["Nothing. A stopped brain can't read or shield.", "Very little. A brain that slow can't read or shield in time, but it is never fully stopped."],
   ["| 0.4 | 70% |", "| 0.5 | 75% |"], ["| 0.2 | 60% |", "| 0.15 | 58% |"], ["| 0.3 | 65% |", "| 0.2 | 60% |"], ["| 0.8 | 90% |", "| 0.6 | 80% |"],
-  ["Energy 0.15 (58%), Space 0.3 (65%), Mind 0.6 (80%), Time 0.8 (90%), Reality 0.7 (85%).", "Energy 0.15 (58%), Space 0.25 (63%), Mind 0.5 (75%), Time (forward and stop) 0.6 (80%)."],
-  ["The top of the chain is clear: Time and Reality win at 80% to 95%. The bottom is not: Matter over Life is 55%, and Space over Energy 60%. Mind over Space is 65%.", "The order survives, but the gaps shrink. Matter over Life is 55%, Space over Energy 58% and Mind over Space 60%. Energy over Matter grows to 75%, because every push Matter makes needs energy from somewhere. Time (forward and stop) still wins at 80%."],
+  ["Energy 0.15 (58%), Space 0.3 (65%), Mind 0.6 (80%), Time 0.8 (90%), Reality 0.7 (85%).", "Energy 0.15 (58%), Space 0.25 (63%), Mind 0.5 (75%), Time 0.6 (80%)."],
+  ["The top of the chain is clear: Time and Reality win at 80% to 95%. The bottom is not: Matter over Life is 55%, and Space over Energy 60%. Mind over Space is 65%.", "The order survives, but the gaps shrink. Matter over Life is 55%, Space over Energy 58% and Mind over Space 60%. Energy over Matter grows to 75%, because every push Matter makes needs energy from somewhere. Time still wins at 80%."],
   // Where each domain stands
   ["| Advanced, 81% through | 2.81 | 1.81 |", "| Advanced, 90% through | 2.90 | 1.90 |"],
   ["| Advanced, 75% through | 2.75 | 1.75 |", "| Advanced, 80% through | 2.80 | 1.80 |"],
-  ["| Advanced, 39% through | 2.39 | 1.39 |", "| Advanced, 47% through | 2.47 | 1.47 |"],
+  ["| Advanced, 39% through | 2.39 | 1.39 |", "| Advanced, 43% through | 2.43 | 1.43 |"],
+  ["| Intermediate, 66% through | 1.66 | 0.69 |", "| Intermediate, 80% through | 1.80 | 0.81 |"],
   ["| Advanced, 6% through | 2.06 | 1.06 |", "| Advanced, 22% through | 2.22 | 1.22 |"],
   ["| Intermediate, 85% through | 1.85 | 0.86 |", "| Advanced, just reached | 2.00 | 1.00 |"],
   ["such as Matter at Advanced 75% or Reality at Intermediate 28%.", "such as Matter at Advanced 80% or Mind at Advanced 22%."],
@@ -81,7 +82,7 @@ export const DUAL = [
   ["and sensing is near-instant.", "and sensing travels at the speed of light."],
   ["the caster senses all minds almost instantly. Distance adds no delay.", "the caster senses minds only as fast as light brings the signal, and changes them only as fast as neurons work. Anyone on Earth is within about 0.07 seconds."],
   ["the caster senses all of space instantly.", "the caster senses space only as fast as light brings the news."],
-  ["Moving the caster's own self is instant,", "A jump arrives no sooner than light would,"],
+  ["Moving the caster's own self is instant,", "Setting up a jump or a door takes the time light needs to reach the far end, and stepping through a door that already stands doesn't,"],
   // Timing
   ["Every caster senses their whole domain almost instantly.", "Sensing travels at the speed of light. Within a planet that feels instant, and between planets it doesn't."],
   ["**Distance adds no delay of its own** to Matter, Energy, Mind and Life. What takes time is focus,", "**Distance adds the time light needs:** distance / c to sense, and the same again to act on what was sensed. On Earth that is under a tenth of a second. What takes most of the time is focus,"],
@@ -90,14 +91,14 @@ export const DUAL = [
   ["A caster senses their domain everywhere almost instantly: all matter, all energy, all minds, all life, all of reality, all of space, all of time. They can hold it in mind as a whole.", "A caster senses their whole domain as far as light has had time to travel, and always as it was when that light left. They can hold it in mind as a whole."],
   ["It is not charged for the distance itself.", "Distance also costs the time light takes to cross it."],
   ["The caster senses all of space at once, and any area instantly as soon as they focus on it.", "The caster senses space out to where light has had time to arrive."],
-  ["Moving the caster's own self anywhere is instant. So is making a pocket or wormhole for the caster's own use.", "Moving the caster's own self takes at least distance / c, because nothing arrives before light would. Moving uphill against gravity also costs the energy of the climb."],
+  ["Moving the caster's own self anywhere is instant. So is making a pocket or wormhole for the caster's own use.", "Nothing outruns light through space, but space itself can fold. Making a new door takes at least distance / c, because a change to space spreads at the speed of light. Once the door stands, stepping through it is a step, however far it leads. A single jump is a new door each time. Moving uphill against gravity also costs the energy of the climb."],
   ["Time is everywhere and sensed instantly.", "Time is everywhere, but there is no single \"now\" shared by all of it, so it can't be sensed or changed everywhere at once."],
   ["Willing something on all of time everywhere is instant, as soon as the thought is conjured.", "An effect on time spreads outward from the caster at the speed of light. A planet takes about 43 ms and the distance to the Sun 8.3 minutes. All of time everywhere can't be reached."],
   ["Then the caster wills the effect, and it is instant.", "Then the caster wills the effect, and it holds across the area."],
   ["| Time, all of time everywhere | None | None | None | None |", "| Time, all of time everywhere | Not possible | Not possible | Not possible | Not possible |"],
-  ["| Space, move own self, pocket or own wormhole | Focus time | None | None | None |", "| Space, move own self, pocket or own wormhole | Focus time | Distance / c | None | Distance / c |"],
+  ["| Space, move own self, pocket or own wormhole | Focus time | None | None | None |", "| Space, move own self, pocket or own wormhole | Focus time | Distance / c for a new door, none for a standing one | None | Distance / c the first time |"],
   ["All of time everywhere: nothing.", "All of time everywhere: not possible."],
-  ["The distance moved doesn't matter, so the trip to Mars costs the same as moving across the room.", "These are the doors alone. The trip still takes as long as light would, so Mars is 3 to 22 minutes away."],
+  ["The distance moved doesn't matter, so the trip to Mars costs the same as moving across the room.", "These are the doors alone. Setting up the first one takes as long as light would, so a door to Mars needs 3 to 22 minutes. After that, crossing is a step."],
   ["feels it instantly.", "feels it at once."],
   ["Meanwhile the Time caster, who senses time everywhere, decides to stop all time. As soon as it is ruled, it is done instantly. If the Time caster wanted only a city, they would isolate it first.", "Meanwhile the Time caster slows the street almost to a stop. The effect crosses it in well under a millisecond, so the dagger hangs in the air."],
   ["Otherwise there is no delay.", "Light's travel time comes on top, and matters only beyond a planet."],
@@ -105,6 +106,17 @@ export const DUAL = [
   ["is instant once the caster has the target,", "moves at once when the caster has the target,"],
   ["**Growth and creation** spread at a speed.", "**Growth and creation** spread at a speed, and only as fast as material, energy and heat allow. The table below is the ceiling with a full supply."],
   ["Time is everywhere, so the reaction to what is sensed is uniform. It doesn't depend on distance.", "News of the travel reaches the caster at the speed of light. On one planet that is too quick to matter."],
+  // Backward time: things can be restored and the past visited, but events stand
+  ["Rewind undoes anything forward-and-stop does, and the all-directions caster can also stop and skip ahead.", "Rewind repairs most of what forward-and-stop does, and the all-directions caster can also stop and skip ahead."],
+  ["| Rewinds the stop and the effect | Nothing. The all-directions caster also stops and skips ahead. | 0.9 | 95% |", "| Restores what the effect did | The event still happened, and the time spent is gone. | 0.6 | 80% |"],
+  ["| Rewind a mission, fast-forward a day or freeze a local area. Watch", "| Return a room to how it was hours ago, fast-forward a day or slow a local area almost to a stop. Watch"],
+  ["undo the last minutes of a fight on themselves.", "restore their own body to how it was minutes ago."],
+  ["build loops and accelerated chambers, and read", "build accelerated chambers and doors into the past that history allows, and read"],
+  ["Rewinding a body to before it died. This overlaps", "Returning a body to how it was before it died. The death still happened. This overlaps"],
+  ["The caster rewinds themselves out of any loss, which", "The caster can restore their body after a fight, though the loss still happened. That"],
+  ["| Loops | Repeating a short span until a result is right. |", "| Loops | Going round a loop that always comes out the same way. The caster can take part in the past and can't change its result. |"],
+  ["because rewinding undoes everything it does.", "because restoring things repairs most of what it does."],
+  ["rewind is insurance against any loss, so", "being able to restore what was damaged is insurance, so"],
   // Forward time
   ["stop, slow, speed up, skip ahead, preserve and predict forward.", "slow almost to a stop, speed up, skip ahead, preserve and predict forward. A full stop can be approached and never reached, just as nothing with mass reaches the speed of light."],
   ["The sense version below reaches the same levels at 11.2, 41.2, 59.9 and 74.9 years.", "The sense version below reaches the same levels at 10.9, 40.0, 58.2 and 72.8 years."],
@@ -121,13 +133,14 @@ export function keptLifetime() {
     ["Life (line of sight)", "The same at a distance. Regrowing an arm still costs about 4 kg of material and four days' food."],
     ["Matter", "Handles billions of tonnes, if something supplies the energy. Lifting a mountain one metre takes about as much as a large bomb."],
     ["Energy", "Moves nuclear-scale energy from sources nearby. Drawing on the Sun means a round trip of nearly 17 minutes."],
-    ["Space", "Steps between continents in under a tenth of a second, and to Mars in minutes."],
+    ["Space", "Opens a door to another continent in under a tenth of a second, and to Mars in minutes. Standing doors take a step."],
     ["Mind", "Holds a crowd or a city at once. Lasting changes to a mind take minutes to settle."],
     ["Time (forward and stop)", "Slows a room almost to a stop, preserves the wounded and skips ahead. Can't undo anything."],
+    ["Time (all directions)", "Mends broken things and wounds, sees what happened in a place, and could in theory step back through a standing door. Can't change what happened."],
   ];
   const level = (k, y) => levelAt(y, master[k].keep);
-  const mastered = (y) => Object.keys(master).filter((k) => !/Reality|all dir/.test(k) && y >= master[k].keep);
-  return `<div class="if-keep"><p>With an average lifetime of practice, ${mastered(73.3).join(" and ")} reach Master, and Matter comes close. The longest life masters every domain that stays inside physics.</p>
+  const mastered = (y) => Object.keys(master).filter((k) => !/Reality/.test(k) && y >= master[k].keep);
+  return `<div class="if-keep"><p>With an average lifetime of practice, ${mastered(73.3).join(" and ")} reach Master, and Matter comes close. The longest life masters every domain except Reality.</p>
 <h3 class="sub">What a caster can do after 73.3 years of practice</h3>
 <div class="tbl" tabindex="0"><table class="ref mid"><thead><tr><th>Domain</th><th>Level</th><th>What they can do</th></tr></thead><tbody>
 ${rows.map(([k, t]) => `<tr><td>${k}</td><td>${level(k, 73.3)}</td><td>${t}</td></tr>`).join("\n")}
