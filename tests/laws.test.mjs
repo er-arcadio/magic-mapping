@@ -6,12 +6,13 @@ import { join } from "node:path";
 import { data, root_ } from "./helpers.mjs";
 import { CUMULATIVE, coordFromShare, tierFromCoord, tierFromShare, levelAt, winChance, reactionTime } from "../src/assets/js/laws.js";
 
-const read = (n) => readFileSync(join(root_, "content", n), "utf8");
+// The published, reality-suspended figures. scripts/reality.mjs checks the kept ones against the same formulas.
+const read = (n) => readFileSync(join(root_, "content", n), "utf8").replace(/<span class="if-keep">.*?<\/span>/g, "").replace(/<div class="if-keep">[\s\S]*?<\/table><\/div><\/div>/g, "");
 const text = (h) => h.replace(/<[^>]+>/g, "").trim();
 const rows = (name) => [...read(name).matchAll(/<tr>(.*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].map((c) => text(c[1])));
 const time = data.domains.domains.find((d) => d.name === "Time").yearsToMaster, life = data.domains.domains.find((d) => d.name === "Life").yearsToMaster;
-const master = (label) => /^Life \(line/.test(label) ? life.sight : /^Life/.test(label) ? life.contact : /^Time \(f/.test(label) ? time.fwd : /^Time/.test(label) ? time.back
-  : data.domains.domains.find((d) => label.startsWith(d.name))?.yearsToMaster;
+const master = (label) => /^Life \(line/.test(label) ? life.suspend.sight : /^Life/.test(label) ? life.suspend.contact : /^Time \(f/.test(label) ? time.suspend.fwd : /^Time/.test(label) ? time.suspend.back
+  : data.domains.domains.find((d) => label.startsWith(d.name))?.yearsToMaster.suspend;
 
 test("years table matches the master years and the 15/40/25/20 split", () => {
   const list = rows("laws-timelines.html").filter((r) => r.length >= 5 && master(r[0]) && r.slice(1, 5).every((x) => /^[\d.]+$/.test(x)));

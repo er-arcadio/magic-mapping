@@ -43,6 +43,8 @@ export async function fragment(name) {
 }
 export async function fillFragments(scope = document) {
   await Promise.all([...scope.querySelectorAll("[data-fragment]")].map(async (el) => { el.innerHTML = await fragment(el.dataset.fragment); }));
+  // The browser looked for the #section before it was loaded
+  if (/^#[\w-]+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 let store;
@@ -69,6 +71,26 @@ export function currentTheme() {
   return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 }
 
+/* ---------- keep or suspend reality ---------- */
+export const realityMode = () => (document.documentElement.dataset.reality === "suspend" ? "suspend" : "keep");
+export function setReality(mode) {
+  if (mode === "suspend") document.documentElement.dataset.reality = "suspend"; else delete document.documentElement.dataset.reality;
+  try { localStorage.setItem("mm-reality", mode); } catch { /* storage blocked: lasts for this page */ }
+  document.dispatchEvent(new CustomEvent("mm-reality"));
+}
+function realityBar() {
+  const text = h("span", { role: "status" });
+  const make = (mode, label) => h("button", { type: "button", onclick: () => { setReality(mode); paint(); } }, label);
+  const buttons = { keep: make("keep", "Keep reality"), suspend: make("suspend", "Suspend reality") };
+  function paint() {
+    const now = realityMode();
+    for (const [m, b] of Object.entries(buttons)) b.setAttribute("aria-pressed", String(m === now));
+    text.textContent = now === "keep" ? "Numbers and limits follow known physics." : "Magic can go past known physics.";
+  }
+  paint();
+  return h("div", { class: "reality-bar" }, h("div", { class: "seg", role: "group", "aria-label": "Physics" }, buttons.keep, buttons.suspend), text, h("a", { href: url("laws/physics.html") }, "What changes"));
+}
+
 /* ---------- layout ---------- */
 export const NAV = [
   ["learn/", "Learn"], ["narratives/", "Narratives"], ["explore/", "Explore"], ["build/", "Build"], ["laws/", "Laws"], ["choices/", "Choices"],
@@ -79,13 +101,13 @@ export const LEARN = [
   ["learn/responses.html", "The nineteen responses"], ["learn/fault-lines.html", "Fault lines in stability"], ["learn/glossary.html", "Glossary"],
 ];
 export const LAWS = [
-  ["laws/", "The seven domains"], ["laws/skill.html", "Skill and power"], ["laws/chain.html", "The chain"], ["laws/timelines.html", "Timelines"],
+  ["laws/", "The seven domains"], ["laws/physics.html", "Keep or suspend reality"], ["laws/skill.html", "Skill and power"], ["laws/chain.html", "The chain"], ["laws/timelines.html", "Timelines"],
   ["laws/life.html", "Life"], ["laws/matter.html", "Matter"], ["laws/energy.html", "Energy"], ["laws/space.html", "Space"], ["laws/mind.html", "Mind"],
   ["laws/time.html", "Time"], ["laws/reality.html", "Reality"], ["laws/timing.html", "Timing, focus and fatigue"], ["laws/teaching.html", "Teaching and learning"],
 ];
 export const CHOICES = [
   ["choices/", "What a story chooses"], ["choices/variables.html", "Other variables"],
-  ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/tools.html", "Tools: wands, potions, items"],
+  ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/uses.html", "Creative uses"], ["choices/tools.html", "Tools: wands, potions, items"],
   ["choices/example-world.html", "Example: the Seven Domains school"], ["choices/open-questions.html", "Open questions"],
 ];
 
@@ -104,6 +126,7 @@ export function mountLayout() {
       toggle,
     );
   }
+  if (page === "laws" || page === "choices") document.getElementById("main").prepend(realityBar());
   const footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "site-foot";

@@ -54,3 +54,15 @@ The general laws document ("Power balance across the domains", `seed/laws.md`) i
 | **An Expert in Reality can try to overwrite a Master, who usually holds.** | Owner's answer. |
 | **Characters live under Narratives,** in `data/characters.json`. Levels are guesses. | Owner's answer: not in a law tab. |
 | **Mind stays third, and its page says why copying could move it up.** At tier 4 the reading may take 0.2 seconds, but learning still runs at the speed of the brain. | Owner's answer, with the condition that no tier breaks physics in a new way. |
+
+## Keep or suspend reality, and creative uses
+
+| Decision | Reason |
+| --- | --- |
+| **Every law has two forms: reality kept (the default) and reality suspended.** The switch is on every Laws and Choices page and is remembered on the device. The builder stores it per world. | Owner's request. The suspended form is the laws document as written. |
+| **With reality kept, nothing outruns light, comes from nothing or goes back in time.** Domains that relied on breaking those limits are placed further along when a touch Life caster masters, so they take fewer years: Life by sight 72.8, Matter 75.2, Space 84.5, Mind 93.2, forward Time 102.5. Energy and Life by touch don't move. | The placements (2.90, 2.80, 2.47, 2.22, 2.00) are judgments, like the document's own. The order is unchanged. |
+| **Reality and rewinding Time are marked as outside physics, keep their suspended years, and carry advice to leave them out of a realistic story.** | Owner's answer. |
+| **Rewriting or teaching a mind takes minutes to settle, in both forms.** | Owner agreed. |
+| **Worlds and share codes made before this setting open as suspended.** New codes have one more character. | Their numbers don't change under them. |
+| **Creative uses is a Choices page,** built from `seed/uses.md`. Where it clashed with the laws, the laws won: rewinding needs all directions, revival doesn't restore lost memories, and Mind can copy powers in theory. The mention of a wand was dropped. | Ideas to pick from, not laws. |
+| **The differing text and numbers live in `scripts/reality.mjs` and `scripts/physics.mjs`.** The extractor stops if a published figure doesn't match its formula. | Both forms stay in step. |

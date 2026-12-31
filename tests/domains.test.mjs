@@ -4,15 +4,15 @@ import { data } from "./helpers.mjs";
 import { build, fmt, defaultSettings, analyze, spreadFor, byName } from "../src/assets/js/domains.js";
 
 const D = data.domains;
-const at = (o) => build(D, { ...defaultSettings(), ...o });
+const at = (o) => build(D, { ...defaultSettings(), reality: "suspend", ...o });
 
 test("chain order and default years to Master", () => {
   assert.deepEqual(at({}).map((d) => [d.n, d.tot]), [["Reality", 214.1], ["Time", 136.3], ["Mind", 99.93], ["Space", 87.1], ["Energy", 81.5], ["Matter", 76.5], ["Life", 56.4]]);
 });
 
 test("the order holds for every version of Life and Time", () => {
-  for (const rewind of Object.keys(D.rewind)) for (const lifeReach of Object.keys(D.lifeReach)) {
-    const t = at({ rewind, lifeReach }).map((d) => d.tot);
+  for (const reality of ["keep", "suspend"]) for (const rewind of Object.keys(D.rewind)) for (const lifeReach of Object.keys(D.lifeReach)) {
+    const t = at({ reality, rewind, lifeReach }).map((d) => d.tot);
     assert.deepEqual(t, t.slice().sort((a, b) => b - a));
   }
   assert.equal(byName(at({ rewind: "fwd" }), "Time").tot, 115.3);
@@ -47,8 +47,22 @@ test("spread hand-off", () => {
 });
 
 test("analysis: an average lifetime masters only Life (touch)", () => {
-  const a = analyze(D, defaultSettings());
+  const a = analyze(D, { ...defaultSettings(), reality: "suspend" });
   assert.match(a.lifetime, /can master Life\. The rest stop at: Matter, Expert 79%; .*Reality, Intermediate 48%\./);
   assert.equal(a.schoolRows.length, 7);
   assert.match(analyze(D, { ...defaultSettings(), speed: "0.11" }).gradWand, /^Graduates in Life, Matter reach Advanced/);
+});
+
+test("keeping reality shortens every domain that relied on breaking physics, and flags the two outside it", () => {
+  const L = at({ reality: "keep" });
+  assert.deepEqual(L.map((d) => d.tot), [214.1, 136.3, 93.2, 84.5, 81.5, 75.2, 56.4]);
+  assert.deepEqual(L.filter((d) => d.outside).map((d) => d.n), ["Reality", "Time"]);
+  assert.deepEqual(at({ reality: "keep", rewind: "fwd" }).filter((d) => d.outside).map((d) => d.n), ["Reality"]);
+  assert.equal(byName(at({ reality: "keep", rewind: "fwd" }), "Time").tot, 102.5);
+  assert.ok(at({}).every((d) => !d.outside));
+});
+
+test("kept years follow from each domain's place when a touch Life caster masters", () => {
+  const share = (c) => 0.55 + (c - 2) * 0.25;
+  for (const [years, c] of [[72.8, 2.9], [75.2, 2.8], [84.5, 2.47], [93.2, 2.22], [102.5, 2]]) assert.ok(Math.abs(56.4 / share(c) - years) < 0.06, String(years));
 });

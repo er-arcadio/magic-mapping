@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PHYSICS, physicsPage } from "./physics.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
 const SITE = "Magic Mapping";
@@ -17,7 +18,7 @@ function shell({ path, title, page, main, script, desc, wide }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}${path === "index.html" ? "" : " · " + SITE}</title>
 <meta name="description" content="${desc || "A way of thinking about magic that produces plot, with famous stories placed on the same rules and a builder for your own world."}">
-<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mm-reality")==="suspend")document.documentElement.dataset.reality="suspend"}catch(e){}</script>
 <link rel="stylesheet" href="${r}assets/css/site.css">
 </head>
 <body data-root="${r}" data-page="${page}">
@@ -235,7 +236,8 @@ const ESTIMATE = `<div class="notice">Years are at the general rate (×1), with 
 law("index.html", "The seven domains", "Seven domains make up most, if not all, supernatural occurrences. Any hero or villain fits one or more of them to some degree.", `
 <p class="section-intro">These are general laws: they hold for magic in any story, whatever its society, schools or tools. Anything a storyteller decides is kept apart, under <a href="../choices/">Choices</a>.</p>
 <h3 class="sub">The domains, highest to lowest</h3>
-<div class="tbl" tabindex="0"><table class="ref" id="domainTable"><thead><tr><th class="n">Place</th><th>Domain</th><th>Governs</th></tr></thead><tbody></tbody></table></div>
+<div class="tbl" tabindex="0"><table class="ref" id="domainTable"><thead><tr><th class="n">Place</th><th>Domain</th><th>Governs</th><th class="n">Years to Master</th></tr></thead><tbody></tbody></table></div>
+<p class="small-note" id="domainNote"></p>
 <p>The order compares what each domain can do at Master. Lower down, two domains may draw level or trade places. <a href="chain.html">The chain</a> gives the reasons.</p>
 <h3 class="sub">Casters start weak and get better</h3>
 <p>Every caster begins inconsistent and grows more reliable with practice. The stronger the domain, the longer it takes to master. How people practise is up to the story.</p>
@@ -263,7 +265,7 @@ ${frags("laws-overlaps")}
 <ul class="doc-list">
 <li><strong>Gravity</strong> is not a Space power. Space bypasses it. Changing gravity in a place is Reality, from Advanced.</li>
 <li><strong>Magnetism</strong> is Energy, because electricity and magnetism are one field. Moving stone, wood or a body with no field is Matter.</li>
-<li><strong>Conjuring from nothing</strong> is Reality, with one exception: Life creates living things from nothing. Matter and Energy only rearrange what already exists.</li>
+<li><strong>Conjuring from nothing</strong> is Reality. Matter, Energy and Life build from what already exists. <span class="if-suspend">With reality suspended a story can let Life create from nothing too, and then it should allow the same for every domain.</span></li>
 <li><strong>Undoing an event</strong> by rewinding is Time. Making it never have happened is Reality.</li>
 <li><strong>Raising the dead and giving a soul</strong> are Life. Reading or changing what a mind holds is Mind. Life can heal a brain without bringing back the memories it lost.</li>
 </ul>
@@ -319,7 +321,7 @@ ${note("Freezing someone at the moment of death is a race worth writing: the fas
 <p>Mind sits third, below Time and Reality. The speed of copying is the best case for moving it up: a caster who could take any power in an instant would answer every domain. That case runs into physics.</p>
 <ul class="doc-list">
 <li><strong>What physics allows.</strong> Reading a lifetime of memory in 0.2 seconds breaks no known limit on energy or information.</li>
-<li><strong>What it doesn\u2019t.</strong> Using that memory just as fast would need a brain to rewire quicker than its cells can. Copying a distant mind in an instant would also need a signal faster than light.</li>
+<li><strong>What it doesn\u2019t.</strong> Using that memory just as fast would need a brain to rewire quicker than its cells can. Copying a distant mind in an instant would also need a signal faster than light. See <a href="physics.html">Keep or suspend reality</a>.</li>
 </ul>
 <p>So Mind stays third. A story that ignores these limits could place it higher.</p>
 ${note("Is magic already in everyone, or does it come from outside? If it comes from outside, copying a mind copies the skill and not the source. That is your call, and it changes how tempting this is.")}`,
@@ -332,7 +334,8 @@ for (const [id, name, lede] of [
   ["mind", "Mind", "Thought, perception and memory in anything with a mind."],
   ["time", "Time", "Sequence, duration and rate of change."],
   ["reality", "Reality", "The rules themselves: what is true, and what the other domains are allowed to do."],
-]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}${EXTRA[id] || ""}`);
+]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}${PHYSICS[id]}${EXTRA[id] || ""}\n<p>For things to do with ${name}, see <a href="../choices/uses.html#${id}">Creative uses</a>.</p>`);
+law("physics.html", "Keep or suspend reality", "What known physics allows, what it costs each domain, and what changes when a story lets it go.", physicsPage(note));
 law("timing.html", "Timing, focus and fatigue", "How fast effects land, what focus costs, and why casters tire. Most of this follows from physics.", `${note("You can change these numbers to serve the story. We don\u2019t recommend it, because it breaks the physics and gets unrealistic fast. But hey, it is sci-fi after all.")}\n${frags("laws-timing")}`);
 law("teaching.html", "Teaching and learning", "Who can teach whom, how long each step takes, and what a caster can reach alone.", frags("laws-teaching"));
 
@@ -341,7 +344,7 @@ choice("index.html", "What a story chooses", "Nothing in this tab is a law. Each
 <h3 class="sub">Which version of Life and Time</h3>
 ${frags("choices-versions")}
 <h3 class="sub" id="tune">Try the settings</h3>
-<p>The order of the domains is the same at every setting here. What changes is the years, and what a caster reaches.</p>
+<p>The order of the domains is the same at every setting here, with reality kept or suspended. What changes is the years, and what a caster reaches.</p>
 <div class="tune">
   <label><span class="mono-label">Time</span><select id="tRewind"></select><span class="small-note" id="tRewindNote"></span></label>
   <label><span class="mono-label">Life</span><select id="tLife"></select><span class="small-note" id="tLifeNote"></span></label>
@@ -357,10 +360,12 @@ ${YEARS("<th>After that practice</th>")}
 <ul class="doc-list" id="sectionList"></ul>`);
 choice("variables.html", "Other variables", "Hold time, knowledge, environment, learning speed and effect time, each with a default.", frags("choices-variables"));
 choice("tendencies.html", "Tendencies and reflexes", "Habits, blind spots and costs a story can lean on. None of them is a rule.", frags("choices-tendencies"));
+choice("uses.html", "Creative uses", "Ideas for every domain: on yourself, on others, on the world, and for the screen. Pick what suits your story.", frags("choices-uses"));
 choice("tools.html", "Tools: wands, potions, items", "One world\u2019s answer to how people cast before they are ready. Your story may have none of these.", note("A focus tool gives a beginner something to practise on while they learn to feel a domain\u2019s energy. It is one good idea, never a requirement.") + frags("choices-tools"));
 choice("example-world.html", "Example: the Seven Domains school", "One world built on the laws, with its own school, wardens, colors and learning speed.", `
 ${note("A school is only one way to train. Yours could be a cult in a forest, a society on Mars or a class held underground. It might take four to eight years in place of high school or college, or work in some other way entirely.")}
 <h3 class="sub">Years at the school speed (×0.11)</h3>
+<p>This world suspends reality, because its wardens guard rewinding and Reality.</p>
 ${YEARS()}
 <h3 class="sub">Colors</h3>
 <p>This world gives each domain a color, set by what it feels like to use.</p>

@@ -73,9 +73,9 @@ export function renderReport(r) {
     const d = r.domains;
     out.append(section(n++, "Domains: this world\u2019s choices",
       h("p", { class: "small-note" }, "The seven domains and their order are general laws. The settings below are this world\u2019s choices."),
-      h("p", {}, h("strong", {}, "Settings: "), `${d.rewind.title}; ${d.life.title}; ${d.speed.title}. `, d.summary),
+      h("p", {}, h("strong", {}, "Settings: "), `${d.reality.title}; ${d.rewind.title}; ${d.life.title}; ${d.speed.title}. `, d.summary),
       table(["Place", "Domain", { label: "Intermediate", n: 1 }, { label: "Advanced", n: 1 }, { label: "Expert", n: 1 }, { label: "Master", n: 1 }],
-        d.rankRows.map((x) => h("tr", {}, h("td", {}, x.rank), h("td", {}, h("strong", {}, x.n)), x.c.map((y) => h("td", { class: "n" }, fmt(y)))))),
+        d.rankRows.map((x) => h("tr", {}, h("td", {}, x.rank), h("td", {}, h("strong", {}, x.n), x.outside ? " (outside physics)" : ""), x.c.map((y) => h("td", { class: "n" }, fmt(y)))))),
       ...d.notes.map((t) => h("p", { class: "small-note" }, t)),
       h("p", {}, d.lifetime)));
   }

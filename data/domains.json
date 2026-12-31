@@ -2,7 +2,10 @@
   "domains": [
     {
       "name": "Reality",
-      "yearsToMaster": 214.1,
+      "yearsToMaster": {
+        "keep": 214.1,
+        "suspend": 214.1
+      },
       "color": "White (prismatic)",
       "hex": "#FFFFFF",
       "governs": "What is true, and what could be"
@@ -10,38 +13,56 @@
     {
       "name": "Time",
       "yearsToMaster": {
-        "by": "rewind",
-        "fwd": 115.3,
-        "back": 136.3
+        "keep": {
+          "fwd": 102.5,
+          "back": 136.3
+        },
+        "suspend": {
+          "fwd": 115.3,
+          "back": 136.3
+        }
       },
       "color": "Amber",
       "hex": "#E8912D",
-      "governs": "Sequence, duration, rate of change"
+      "governs": "Sequence, duration, rate of change",
+      "by": "rewind"
     },
     {
       "name": "Mind",
-      "yearsToMaster": 99.93,
+      "yearsToMaster": {
+        "keep": 93.2,
+        "suspend": 99.93
+      },
       "color": "Violet",
       "hex": "#7B4FBF",
       "governs": "Thought, perception, information"
     },
     {
       "name": "Space",
-      "yearsToMaster": 87.1,
+      "yearsToMaster": {
+        "keep": 84.5,
+        "suspend": 87.1
+      },
       "color": "Deep blue",
       "hex": "#2F5DA8",
       "governs": "Position, distance, geometry"
     },
     {
       "name": "Energy",
-      "yearsToMaster": 81.5,
+      "yearsToMaster": {
+        "keep": 81.5,
+        "suspend": 81.5
+      },
       "color": "Red",
       "hex": "#D93A2B",
       "governs": "Force and radiation"
     },
     {
       "name": "Matter",
-      "yearsToMaster": 76.5,
+      "yearsToMaster": {
+        "keep": 75.2,
+        "suspend": 76.5
+      },
       "color": "Stone brown",
       "hex": "#7A5C3E",
       "governs": "What things are made of and how it is arranged"
@@ -49,13 +70,19 @@
     {
       "name": "Life",
       "yearsToMaster": {
-        "by": "lifeReach",
-        "contact": 56.4,
-        "sight": 74.9
+        "keep": {
+          "contact": 56.4,
+          "sight": 72.8
+        },
+        "suspend": {
+          "contact": 56.4,
+          "sight": 74.9
+        }
       },
       "color": "Green",
       "hex": "#3E9B4F",
-      "governs": "Living bodies and their processes"
+      "governs": "Living bodies and their processes",
+      "by": "lifeReach"
     }
   ],
   "shares": [
@@ -80,24 +107,24 @@
   "rewind": {
     "back": {
       "t": "All directions (default)",
-      "note": "Time can rewind, stop, skip ahead and loop, so it can undo an outcome. 136.3 years to Master at ×1.",
+      "note": "Time can rewind, stop, skip ahead and loop, so it can undo an outcome. This steps outside physics.",
       "row": "Time can rewind, stop and skip ahead, so it can undo any outcome."
     },
     "fwd": {
       "t": "Forward and stop",
-      "note": "Time can stop, slow, speed up and skip ahead but can’t undo anything already done. 115.3 years to Master at ×1.",
+      "note": "Time can slow almost to a stop, speed up and skip ahead, but can’t undo anything already done.",
       "row": "Time can stop and skip ahead but can’t undo an outcome."
     }
   },
   "lifeReach": {
     "contact": {
       "t": "Touch (default)",
-      "note": "Life works only on what the caster is touching. 56.4 years to Master at ×1.",
+      "note": "Life works only on what the caster is touching.",
       "row": "Life works only on someone the caster is touching."
     },
     "sight": {
       "t": "Line of sight or sense",
-      "note": "Life works on any living thing the caster can sense, so it has reach. 74.9 years to Master at ×1.",
+      "note": "Life works on any living thing the caster can sense, so it has reach and takes longer to master.",
       "row": "Life works on anyone the caster can sense."
     }
   },
@@ -182,5 +209,15 @@
     "spread": "stratified",
     "cost": "free",
     "awaken": "taught"
+  },
+  "realityModes": {
+    "keep": {
+      "t": "Keep reality",
+      "note": "Known physics holds. Nothing outruns light, comes from nothing or goes back in time."
+    },
+    "suspend": {
+      "t": "Suspend reality",
+      "note": "Magic can sense everywhere at once and create from nothing. Whatever you allow one domain, allow them all."
+    }
   }
 }

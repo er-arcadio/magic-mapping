@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reality · Magic Mapping</title>
 <meta name="description" content="The rules themselves: what is true, and what the other domains are allowed to do.">
-<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mm-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mm-reality")==="suspend")document.documentElement.dataset.reality="suspend"}catch(e){}</script>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body data-root="../" data-page="laws">
@@ -14,7 +14,11 @@
 <main id="main">
 <div class="doc"><header class="page"><div class="kicker"><a href="./">General laws</a></div><h1>Reality</h1><p class="lede">The rules themselves: what is true, and what the other domains are allowed to do.</p></header>
 <div class="notice">Years are at the general rate (×1), with a suitable teacher, give or take 20%.</div>
-<div data-fragment="laws-domain-reality"></div>
+<div data-fragment="laws-domain-reality"></div><div class="if-keep">
+<h3 class="sub">Limits when reality is kept</h3>
+<div class="notice"><strong>Reality is outside physics.</strong> It changes the rules, so no physical limit applies to it. Its numbers are the same in both modes. A realistic story should leave it out.</div>
+</div>
+<p>For things to do with Reality, see <a href="../choices/uses.html#reality">Creative uses</a>.</p>
 <nav class="pager" id="pager" aria-label="More pages"></nav></div>
 </main>
 <div id="site-footer"></div>

@@ -507,3 +507,13 @@ table.works-table { min-width: 1300px; }
 .creator-note { border: 1px dashed var(--pine); background: var(--pine-soft); border-radius: 10px; padding: 12px 16px; margin: 16px 0; max-width: 860px; }
 .creator-note .mono-label { color: var(--pine); }
 .creator-note p { margin: 4px 0 0; }
+
+/* ---------- keep or suspend reality ---------- */
+:root[data-reality="suspend"] .if-keep, :root:not([data-reality="suspend"]) .if-suspend { display: none; }
+.reality-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 22px; font-size: 0.9rem; color: var(--muted); }
+.reality-bar a { color: var(--rubric); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; color: var(--ink); padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--rubric); color: var(--rubric-fg); font-weight: 600; }
+.seg button:focus-visible { outline-offset: -4px; }
+.preset-row a.ghost-btn { display: inline-flex; align-items: center; }
