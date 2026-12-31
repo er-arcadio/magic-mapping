@@ -66,3 +66,10 @@ The general laws document ("Power balance across the domains", `seed/laws.md`) i
 | **Worlds and share codes made before this setting open as suspended.** New codes have one more character. | Their numbers don't change under them. |
 | **Creative uses is a Choices page,** built from `seed/uses.md`. Where it clashed with the laws, the laws won: rewinding needs all directions, revival doesn't restore lost memories, and Mind can copy powers in theory. The mention of a wand was dropped. | Ideas to pick from, not laws. |
 | **The differing text and numbers live in `scripts/reality.mjs` and `scripts/physics.mjs`.** The extractor stops if a published figure doesn't match its formula. | Both forms stay in step. |
+
+## Worlds, villains and obstacles
+
+| Decision | Reason |
+| --- | --- |
+| **A Choices page with 35 rows (seven domains, five levels), kept in `scripts/worlds.mjs`.** Each cell has 2 or 3 examples. | Owner's request. They are ideas, not laws. |
+| **Time's examples change with the reality switch.** | Rewinding is outside physics. |

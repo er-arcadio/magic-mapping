@@ -107,7 +107,7 @@ export const LAWS = [
 ];
 export const CHOICES = [
   ["choices/", "What a story chooses"], ["choices/variables.html", "Other variables"],
-  ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/uses.html", "Creative uses"], ["choices/tools.html", "Tools: wands, potions, items"],
+  ["choices/tendencies.html", "Tendencies and reflexes"], ["choices/uses.html", "Creative uses"], ["choices/worlds.html", "Worlds, villains and obstacles"], ["choices/tools.html", "Tools: wands, potions, items"],
   ["choices/example-world.html", "Example: the Seven Domains school"], ["choices/open-questions.html", "Open questions"],
 ];
 

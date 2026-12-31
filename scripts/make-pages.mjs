@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PHYSICS, physicsPage } from "./physics.mjs";
+import { worldsPage } from "./worlds.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
 const SITE = "Magic Mapping";
@@ -334,7 +335,7 @@ for (const [id, name, lede] of [
   ["mind", "Mind", "Thought, perception and memory in anything with a mind."],
   ["time", "Time", "Sequence, duration and rate of change."],
   ["reality", "Reality", "The rules themselves: what is true, and what the other domains are allowed to do."],
-]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}${PHYSICS[id]}${EXTRA[id] || ""}\n<p>For things to do with ${name}, see <a href="../choices/uses.html#${id}">Creative uses</a>.</p>`);
+]) law(id + ".html", name, lede, `${ESTIMATE}\n${frags("laws-domain-" + id)}${PHYSICS[id]}${EXTRA[id] || ""}\n<p>For things to do with ${name}, see <a href="../choices/uses.html#${id}">Creative uses</a>. For settings and enemies, see <a href="../choices/worlds.html#${id}">Worlds, villains and obstacles</a>.</p>`);
 law("physics.html", "Keep or suspend reality", "What known physics allows, what it costs each domain, and what changes when a story lets it go.", physicsPage(note));
 law("timing.html", "Timing, focus and fatigue", "How fast effects land, what focus costs, and why casters tire. Most of this follows from physics.", `${note("You can change these numbers to serve the story. We don\u2019t recommend it, because it breaks the physics and gets unrealistic fast. But hey, it is sci-fi after all.")}\n${frags("laws-timing")}`);
 law("teaching.html", "Teaching and learning", "Who can teach whom, how long each step takes, and what a caster can reach alone.", frags("laws-teaching"));
@@ -361,6 +362,7 @@ ${YEARS("<th>After that practice</th>")}
 choice("variables.html", "Other variables", "Hold time, knowledge, environment, learning speed and effect time, each with a default.", frags("choices-variables"));
 choice("tendencies.html", "Tendencies and reflexes", "Habits, blind spots and costs a story can lean on. None of them is a rule.", frags("choices-tendencies"));
 choice("uses.html", "Creative uses", "Ideas for every domain: on yourself, on others, on the world, and for the screen. Pick what suits your story.", frags("choices-uses"));
+choice("worlds.html", "Worlds, villains and obstacles", "Settings and troubles that suit each domain at each level, what to avoid, how to win, and what losing costs.", worldsPage());
 choice("tools.html", "Tools: wands, potions, items", "One world\u2019s answer to how people cast before they are ready. Your story may have none of these.", note("A focus tool gives a beginner something to practise on while they learn to feel a domain\u2019s energy. It is one good idea, never a requirement.") + frags("choices-tools"));
 choice("example-world.html", "Example: the Seven Domains school", "One world built on the laws, with its own school, wardens, colors and learning speed.", `
 ${note("A school is only one way to train. Yours could be a cult in a forest, a society on Mars or a class held underground. It might take four to eight years in place of high school or college, or work in some other way entirely.")}

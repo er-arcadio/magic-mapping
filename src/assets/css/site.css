@@ -517,3 +517,20 @@ table.works-table { min-width: 1300px; }
 .seg button[aria-pressed="true"] { background: var(--rubric); color: var(--rubric-fg); font-weight: 600; }
 .seg button:focus-visible { outline-offset: -4px; }
 .preset-row a.ghost-btn { display: inline-flex; align-items: center; }
+
+/* ---------- worlds table: rows become cards on narrow screens ---------- */
+table.stack { table-layout: fixed; width: 100%; font-size: 0.86rem; }
+table.stack th:first-child { width: 6.6rem; }
+table.stack tbody th { text-align: left; vertical-align: top; }
+table.stack td { vertical-align: top; overflow-wrap: break-word; }
+table.stack ul { margin: 0; padding: 0; list-style: none; }
+table.stack li + li { margin-top: 0.6em; }
+@media (max-width: 820px) {
+  table.stack, table.stack tbody, table.stack tr, table.stack tbody th, table.stack td { display: block; width: auto; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.stack tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; background: var(--surface); }
+  table.stack tbody th:first-child { width: auto; border-top: 0; }
+  table.stack td::before { content: attr(data-label); display: block; font-weight: 600; margin-bottom: 4px; }
+  table.stack ul { list-style: disc; padding-left: 1.2em; }
+  table.stack li + li { margin-top: 0.2em; }
+}
