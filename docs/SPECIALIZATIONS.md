@@ -2,6 +2,8 @@
 
 Status: thinking in progress. Nothing here is on the website yet, and every weight is a first guess to argue with. When this is final, we find it a place on the site.
 
+This document states what follows from the general laws. It doesn't balance, limit or repair anything for a story. Those are the artist's choices.
+
 ## The idea
 
 A caster doesn't have to learn a whole domain. They can specialize in one part of it, and master that part in a fraction of the time.
@@ -13,7 +15,13 @@ A caster doesn't have to learn a whole domain. They can specialize in one part o
 
 ## How the time adds up
 
-Every specialization in a domain shares the same basics: sensing it, focusing on it, and controlling the strain. Those basics are the **core**, set at 20% of the domain. The other 80% is divided among the six specializations.
+Some of what a caster learns is the same whichever specialization they pick. That shared part is the **core**:
+
+- **Sensing** the domain at all: feeling matter, energy, minds and so on.
+- **Focusing** on one target and holding it.
+- **Handling the strain** of casting without collapsing.
+
+A telekinetic and a transmuter both need these before they can do anything different from each other, much as every musician learns rhythm and pitch before an instrument. The core is set at 20% of the domain's years. In Matter, that is 15.3 of 76.5 years. The other 80% is divided among the six specializations.
 
 > Years to Master a specialization = years for the full domain × (core + its own weight + the part of each prerequisite needed)
 
@@ -27,16 +35,12 @@ Every specialization in a domain shares the same basics: sensing it, focusing on
 
 Where there are prerequisites, the total includes them. The level ratio applies to the years left once they're done.
 
-## Skill comes fast, power doesn't (proposed)
+## Skill and power grow separately (settled)
 
-There is a balance problem. By these numbers someone masters Telekinesis in 29 years. If that gave them a Master's full strength, they could move two Moons almost 50 years before a full Matter Master could.
+- **Skill** grows with the specialization: control, reliability and techniques.
+- **Power** grows with total years in the domain: how much force, energy or reach those techniques carry.
 
-The laws already treat skill and power as separate. So:
-
-- **Skill** follows the specialization: control, reliability and techniques.
-- **Power** follows total years in the whole domain, as it does now.
-
-After 29 years the telekinetic has a Master's control with the strength of someone 38% of the way through Matter, which is mid-Intermediate. They're precise, not planet-moving. If they keep practising, power catches up.
+**Example.** After 29 years a telekinetic has a Master's control of Telekinesis, with the strength of someone 38% of the way through Matter, which is mid-Intermediate. Their power keeps growing for as long as they practise.
 
 ## The seven domains
 
@@ -150,32 +154,30 @@ Reality can imitate any domain. Which branch it uses depends on the claim.
 | Space | Law | "This room has no edge" | Changes the rules of distance |
 | Time | Causality, or Law for its pace | "That never happened" | Changes the event, not only the thing |
 
-## The cop-out: "I am a Master Matter caster"
+## "I am a Master Matter caster"
 
-If one sentence gives a Reality caster every other domain, the other six stop mattering. The claim is mainly **Essence**, because it changes what the caster is. These rules keep it costly (proposed):
+This is a valid Reality claim, and it belongs to **Essence**, because it changes what the caster is. What the laws already say about it:
 
-1. **It grants power, not skill.** They get the strength and none of the practice. They can lift a mountain with a Beginner's control.
-2. **It can't pass their own level.** The borrowed power sits one level below their Essence level. A Master borrows Expert power, and a Beginner borrows nothing.
-3. **It takes up their Reality.** While the claim holds, it uses the focus they'd need for anything else. Below Expert, they can hold only one.
-4. **It ends when their focus slips.** So does everything it was holding up.
-5. **Real skill needs Causality.** "I trained in Matter for 76 years" changes the past, so only a Causality Master can claim it. Those years have to come from somewhere: lost time, lost people, or a self they no longer recognize.
+- Reality can state that the caster has a power, for a time, at high levels.
+- The result follows the caster's own level and tier in Reality. A Beginner's version is brief, small and weak.
 
-So the sentence works, but it makes a strong amateur. Against a real Matter Master, the amateur usually loses a contest of Matter, and should have used Reality instead.
-
-With reality kept, history can't be changed and Reality is outside physics, so none of this applies.
+Nothing in the laws forbids it. Whether a story limits it, and how, is up to the artist.
 
 ## Open questions
 
-1. Is 20% right for the core? A higher number makes specialists slower and second skills cheaper.
+1. Is 20% right for the core (the shared sensing, focus and strain)? A higher number makes specialists slower and second skills cheaper.
 2. Should the core differ by domain? Mind and Reality may need more groundwork than Matter.
-3. Does power follow total years in the domain, as proposed?
-4. Does a specialist Master beat a generalist with the same number of years? They'd have more control and fewer answers.
-5. Does the order of the seven domains still apply between specialists? A Chance Master and a full Life Master take about the same time.
-6. Are six each the right number, and are any missing or misplaced?
-7. Are the prerequisites right? Concept is the strictest and takes 66% of Reality.
-8. Should some specializations across domains help each other, such as Matter's Transmutation and Energy's Absorption?
-9. Is rule 2 of the cop-out (one level below) fair?
+3. Does a specialist Master beat a generalist with the same number of years? They'd have more control and fewer answers.
+4. Does the order of the seven domains still apply between specialists? A Chance Master and a full Life Master take about the same time.
+5. Are six each the right number, and are any missing or misplaced?
+6. Are the prerequisites right? Concept is the strictest and takes 66% of Reality.
+7. Should some specializations across domains help each other, such as Matter's Transmutation and Energy's Absorption?
 
 ## Changes
 
 - First draft: core and weight model, 42 specializations, Reality's branches, the cop-out rules.
+- Skill and power growing separately is settled. The rules limiting "I am a Master Matter caster" are removed, since limits belong to the artist. The core is explained.
+
+## To do
+
+- [ ] Redesign the look and feel of the website so it's more user friendly and easier to navigate. (Reminder only. No action for now.)
